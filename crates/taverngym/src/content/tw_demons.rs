@@ -37,7 +37,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 on_event: Some(|c, me, e| {
                     if hero_hit(me, e) {
                         c.rewind_hero_damage(me.side);
-                        buff_demons(c, me.side, 0, 2 * me.g());
+                        buff_demons(c, me.side, 0, me.g());
                     }
                 }),
                 listens: ev::HERO_DAMAGED,
@@ -53,7 +53,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             Script {
                 on_fill_shop: Some(|c, me| {
                     let n = c.minion(me.eid).map_or(0, |m| m.counter);
-                    let v = 7i32.saturating_mul(me.g().saturating_add(n));
+                    let v = 11i32.saturating_mul(me.g().saturating_add(n));
                     let tier = c.tier(me.side);
                     for _ in 0..2 {
                         if let Some(sid) = c.add_shop_minion(me.side, 1, tier, Races::DEMON) {
@@ -69,7 +69,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 // "The Tavern offers two extra Demons with +7/+7 whenever it is Refreshed.
                 // (Upgrades each turn!)"
                 shown: Some(|_, sh| {
-                    let v = 7i32.saturating_mul(sh.g().saturating_add(sh.counter()));
+                    let v = 11i32.saturating_mul(sh.g().saturating_add(sh.counter()));
                     vec![v, v]
                 }),
                 flags: flag::IMPROVES,
@@ -192,7 +192,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::Bought { side, .. } if *side == me.side) {
-                        buff_demons(c, me.side, 4 * me.g(), 4 * me.g());
+                        buff_demons(c, me.side, 5 * me.g(), 5 * me.g());
                     }
                 }),
                 listens: ev::BOUGHT,
@@ -206,7 +206,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             Script {
                 on_event: Some(|c, me, e| {
                     gold_counter(c, me, e, 7, |c, me| {
-                        let v = 3 * me.g();
+                        let v = 4 * me.g();
                         if let Some(p) = c.player(me.side) {
                             p.stats.tavern_atk = p.stats.tavern_atk.saturating_add(v);
                             p.stats.tavern_hp = p.stats.tavern_hp.saturating_add(v);
@@ -217,7 +217,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 listens: ev::GOLD_SPENT,
                 // "After you spend 7 Gold, give minions in the Tavern +3/+3 this game.
                 // (7 Gold left!)"
-                shown: Some(|_, sh| vec![7, 3 * sh.g(), 3 * sh.g(), (7 - sh.counter()).max(0)]),
+                shown: Some(|_, sh| vec![7, 4 * sh.g(), 4 * sh.g(), (7 - sh.counter()).max(0)]),
                 ..E
             },
         ),

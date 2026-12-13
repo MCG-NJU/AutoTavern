@@ -106,6 +106,7 @@ fn t05_t06_damage_caps_and_top_four() {
 #[test]
 fn t10_dark_gift_button_limits() {
     let mut g = game(710);
+    g.cfg.dark_gift_unlock_turn = 3; // legacy global button fixture
     g.players[0].gold = 10;
     assert!(!g.can_dark_gift(0), "turn 1");
     end_turn_all(&mut g);
@@ -190,7 +191,8 @@ fn t20_yshaarj_lobby_bans() {
 #[test]
 fn t21_temporary_bans_are_in_no_pool() {
     // Gentle Djinni (BGS_121), banned before, is back in 37.2.
-    for id in ["BG34_Giant_585", "BG34_Giant_585_G", "BG32_MagicItem_300"] {
+    assert!(db().get(cid("BG34_Giant_585")).pools.timewarp); // 37.2 returning Vaelastrasz.
+    for id in ["BG32_MagicItem_300", "BG37_321", "BG37_Giant_233"] {
         let p = db().get(cid(id)).pools;
         assert!(!p.minion && !p.tier7 && !p.trinket && !p.timewarp, "{id}");
     }
@@ -277,9 +279,9 @@ fn t15_t16_trinket_turns_and_early_trinket_heroes() {
         seen
     };
     use CardKind::{TrinketGreater as G, TrinketLesser as L};
-    assert_eq!(offers(None), vec![(6, L), (9, G)]);
-    assert_eq!(offers(Some("BG30_HERO_304p")), vec![(5, L), (6, L), (9, G)]);
-    assert_eq!(offers(Some("BG32_HERO_002p")), vec![(6, L), (8, G), (9, G)]);
+    assert!(offers(None).is_empty());
+    assert_eq!(offers(Some("BG30_HERO_304p")), vec![(5, L)]);
+    assert_eq!(offers(Some("BG32_HERO_002p")), vec![(8, G)]);
 }
 
 /// An effect that triggers a Deathrattle does not kill the minion.
@@ -342,13 +344,13 @@ fn timewarp_offer_follows_the_official_rules() {
             let offer = g.with_recruit(0, |c| timewarp::offer(c, 0, major));
             assert_eq!(offer.len(), 5, "seed {seed} major {major}");
             let costs: Vec<i32> = offer.iter().map(|o| o.1).collect();
-            assert!(costs.windows(2).all(|w| w[0] <= w[1]), "by cost: {costs:?}");
+            assert!(costs.windows(2).all(|w| w[0] >= w[1]), "by cost: {costs:?}");
             assert_eq!(costs.iter().filter(|c| **c == 1).count(), 3, "{costs:?}");
             let minions = offer.iter().filter(|o| o.0.as_minion().is_some()).count();
             assert_eq!(minions, 3);
             let powers = offer
                 .iter()
-                .filter(|o| db().get(o.0.card()).id.starts_with("BG34_HeroPowerSpell_"))
+                .filter(|o| db().get(o.0.card()).id.contains("_HeroPowerSpell_"))
                 .count();
             assert_eq!(powers, usize::from(!major), "seed {seed} major {major}");
             // Two of the three minions are tied to the most common type (the warband is
@@ -413,8 +415,12 @@ fn timewarp_visit_spends_chronum_and_keeps_the_rest() {
     assert!(legal.contains(&Action::Choose(5).encode()), "leave");
     // Buy a 1-Chronum card: it is in hand (no Gold spent), the visit goes on with 1 Chronum.
     let gold = g.players[0].gold;
-    let first = options[0].0.card();
-    g.apply(0, Action::Choose(0)).unwrap();
+    let cheap = options
+        .iter()
+        .position(|o| o.1 == 1 && o.0.as_minion().is_some())
+        .unwrap();
+    let first = options[cheap].0.card();
+    g.apply(0, Action::Choose(cheap)).unwrap();
     assert_eq!(g.players[0].gold, gold);
     assert!(g.players[0].hand.iter().any(|h| h.item.card() == first));
     let (rest, chronum, _) = timewarp(&g, 0).expect("still visiting");
@@ -436,7 +442,7 @@ fn timewarp_visit_spends_chronum_and_keeps_the_rest() {
         assert_eq!(timewarp(&g, 0).map_or(0, |v| v.1), left);
     }
     assert!(timewarp(&g, 0).is_none(), "0 Chronum: the visit is over");
-    // With a full hand the cards wait for space instead of being lost.
+    // A full hand expands. The same learning interface can inspect and play the extra card.
     let mut g = game(851);
     g.cfg.content = taverngym::config::ContentMode::AllVanilla;
     g.cfg.triple_copies = 99;
@@ -453,8 +459,21 @@ fn timewarp_visit_spends_chronum_and_keeps_the_rest() {
         .position(|o| o.0.as_minion().is_some() && o.1 == 1)
         .unwrap();
     g.apply(0, Action::Choose(i)).unwrap();
-    assert_eq!(g.players[0].hand.len(), g.cfg.hand_size);
-    assert_eq!(g.players[0].hand_queue.len(), 1);
+    assert_eq!(g.players[0].hand.len(), g.cfg.hand_size + 1);
+    assert!(g.players[0].hand_queue.is_empty());
+    if let Some(Pending::Timewarp { options, .. }) = g.players[0].pending.last() {
+        g.apply(0, Action::Choose(options.len())).unwrap();
+    }
+    let bought = g.players[0].hand[10].item.card();
+    let first = taverngym::obs::observe(&g, 0);
+    assert!(g.legal_mask(0)[Action::NextHandPage.encode()]);
+    g.apply_index(0, Action::NextHandPage.encode()).unwrap();
+    assert_ne!(first.cards, taverngym::obs::observe(&g, 0).cards);
+    let play = Action::Play { hand: 0, pos: 0 }.encode();
+    assert!(g.legal_mask(0)[play]);
+    g.apply_index(0, play).unwrap();
+    assert!(g.players[0].board.iter().any(|m| m.card == bought));
+    assert_eq!(g.players[0].hand_page, 0);
 }
 
 #[test]

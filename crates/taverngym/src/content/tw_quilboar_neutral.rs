@@ -31,7 +31,9 @@ fn minor_timewarp(c: &Ctx, f: impl Fn(&CardDef) -> bool) -> Vec<CardId> {
     let lobby = c.g.lobby_races;
     db().iter()
         .filter(|d| d.pools.timewarp && d.normal.is_none() && d.tier == 3)
-        .filter(|d| !d.id.starts_with("BG34_HeroPowerSpell_"))
+        .filter(|d| {
+            !d.id.starts_with("BG34_HeroPowerSpell_") && !d.id.starts_with("BG37_HeroPowerSpell_")
+        })
         .filter(|d| d.tw_types.is_none() || d.tw_types.intersects(lobby))
         .filter(|d| all || script(d.cid).is_some())
         .filter(|d| f(d))
@@ -136,7 +138,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         && played.source != me.eid
                         && played.races.intersects(Races::ELEMENTAL)
                     {
-                        tavern_this_game(c, me.side, 5 * me.g(), 5 * me.g());
+                        tavern_this_game(c, me.side, 6 * me.g(), 6 * me.g());
                     }
                 }),
                 listens: ev::PLAYED,
@@ -316,7 +318,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         (
             "BG34_Giant_306",
             Script {
-                deathrattle: Some(|c, me| gem_bonus(c, me.side, 0, 2 * me.g())),
+                deathrattle: Some(|c, me| gem_bonus(c, me.side, 0, 3 * me.g())),
                 ..E
             },
         ),
@@ -410,7 +412,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         (
             "BG34_Giant_605",
             Script {
-                avenge: Some((4, 4, |c, me| {
+                avenge: Some((3, 3, |c, me| {
                     let own = db().normal_of(me.card);
                     let cands = minor_timewarp(c, |d| d.cost == 1 && d.cid != own);
                     for _ in 0..me.g() {
@@ -463,7 +465,11 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     }
                     let own = db().normal_of(me.card);
                     let cands = minor_timewarp(c, |d| {
-                        d.kind == crate::cards::CardKind::Minion && d.cid != own
+                        d.kind == crate::cards::CardKind::Minion
+                            && d.cid != own
+                            && d.id != "BG37_Giant_895"
+                            && !script(d.cid).is_some_and(|s| s.mission.is_some())
+                            && !d.text.contains("Mission:")
                     });
                     let cards =
                         c.g.rng
@@ -564,7 +570,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         return;
                     }
                     for m in c.friendly(me.side) {
-                        gems_on(c, me.side, m, 4 * me.g());
+                        gems_on(c, me.side, m, 3 * me.g());
                     }
                 })),
                 ..E

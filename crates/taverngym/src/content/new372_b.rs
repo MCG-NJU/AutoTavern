@@ -6,10 +6,10 @@ use super::*;
 use crate::script::{Hook, minion_has};
 
 const ECHOING_ROAR: &str = "BG28_814";
-const DRAGONSTORM: &str = "DBF_136015";
+const DRAGONSTORM: &str = "BG37_311";
 const CHROMADRAKES: [&str; 3] = ["BG34_634t", "BG34_635t", "BG34_636t"];
-pub const INVOCATIONS: [&str; 4] = ["DBF_135223", "DBF_135224", "DBF_135225", "DBF_135222"];
-const COMMAND_THE_ELEMENTS: &str = "DBF_135226";
+pub const INVOCATIONS: [&str; 4] = ["BG37_891", "BG37_892", "BG37_893", "BG37_890"];
+const COMMAND_THE_ELEMENTS: &str = "BG37_894";
 const ELEMENTAL_OF_SURPRISE: &str = "BG26_175";
 const AUTOMATON: &str = "BG_TTN_401";
 const SANCTIFY: &str = "BG33_817";
@@ -17,7 +17,7 @@ const BIG_BRANN_PLAY: &str = "BGS_Treasures_030";
 const DEEPWATER_CLAN: &str = "BG35_149";
 const GEM_TAUNT: &str = "BG20_GEM_Taunt";
 const GEM_REBORN: &str = "BG20_GEM_Reborn";
-const UNHOLY_RITUAL: &str = "DBF_135260";
+const UNHOLY_RITUAL: &str = "BG37_900";
 const TOMB_TURNING: &str = "BG34_888";
 const SKELETON: &str = "BG_ICC_026t";
 
@@ -85,7 +85,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // ------------------------------------------------------------------ Dragon
         // Emerald Proto-Whelp: at the end of your turn, gain +1/+1 (+2/+2).
         (
-            "DBF_105523",
+            "BG28_590",
             Script {
                 end_of_turn: Some(|c, me| c.buff(me.eid, me.g(), me.g())),
                 ..E
@@ -94,7 +94,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Future Fighter: at the end of your turn, reduce the cost of the next 1 (2) Battlecry
         // minions you buy by (1) (`PlayerStats::battlecry_discounts`).
         (
-            "DBF_134529",
+            "BG37_009",
             Script {
                 end_of_turn: Some(|c, me| {
                     let n = me.g() as usize;
@@ -110,7 +110,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Reverber Drake: Battlecry: cast Echoing Roar on a friendly Dragon (Golden: twice).
+        // Reverber Drake: Battlecry: cast Echoing Roar on a friendly minion (Golden: twice).
         (
             "BG31_300",
             Script {
@@ -122,13 +122,13 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         c.you_cast(me.side, cid(ECHOING_ROAR), 0, t, 0);
                     }
                 }),
-                battlecry_target: TargetSpec::FriendlyRace(Races::DRAGON),
+                battlecry_target: TargetSpec::Friendly,
                 ..E
             },
         ),
         // Twilight Traverser: at the end of your turn, get 1 (2) random Chromadrakes.
         (
-            "DBF_134535",
+            "BG37_012",
             Script {
                 end_of_turn: Some(|c, me| give_random_of(c, me.side, &CHROMADRAKES, me.g())),
                 ..E
@@ -136,27 +136,27 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Timeless Mount: Deathrattle and Rally: get 1 (2) Echoing Roars.
         (
-            "DBF_135611",
+            "BG37_304",
             Script {
                 deathrattle: Some(|c, me| give_n(c, me.side, ECHOING_ROAR, me.g() as usize)),
                 rally: Some(|c, me, _| give_n(c, me.side, ECHOING_ROAR, me.g() as usize)),
                 ..E
             },
         ),
-        // Nether Drake: at the end of your turn, give your Dragons +2/+2 (+4/+4) and improve
+        // Nether Drake: at the end of your turn, give your Dragons +2/+1 (+4/+2) and improve
         // this (counter = improvements).
         (
             "BG24_003",
             Script {
                 end_of_turn: Some(|c, me| {
                     let n = c.minion(me.eid).map_or(0, |m| m.counter);
-                    let v = 2 * me.g() * (1 + n);
-                    buff_race(c, me.side, Races::DRAGON, v, v);
+                    let v = me.g() * (1 + n);
+                    buff_race(c, me.side, Races::DRAGON, 2 * v, v);
                     c.counter_perm(me.side, me.eid, 1);
                 }),
                 shown: Some(|_, sh| {
-                    let v = 2 * sh.g() * (1 + sh.counter());
-                    vec![v, v]
+                    let v = sh.g() * (1 + sh.counter());
+                    vec![2 * v, v]
                 }),
                 flags: flag::IMPROVES,
                 ..E
@@ -216,7 +216,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Scaled Sovereign: Activate (2): cast Dragonstorm. After you play a Dragon, refresh
         // this (it can be Activated again this turn).
         (
-            "DBF_134533",
+            "BG37_011",
             Script {
                 activate: Some((2, TargetSpec::None, |c, me, _| {
                     c.you_cast(me.side, cid(DRAGONSTORM), 0, 0, 0);
@@ -237,7 +237,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // ------------------------------------------------------------------ Elemental
         // Tsunami Surfer: at the end of your turn, get 1 (2) random Elemental Invocations.
         (
-            "DBF_134541",
+            "BG37_015",
             Script {
                 end_of_turn: Some(|c, me| give_random_of(c, me.side, &INVOCATIONS, me.g())),
                 ..E
@@ -246,7 +246,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Driftaway Djinni: whenever a friendly minion gains a Bonus Keyword, gain +3/+4
         // (Golden: twice).
         (
-            "DBF_135874",
+            "BG37_887",
             Script {
                 on_event: Some(|c, me, e| {
                     if is_friendly_keyword_gain(e, me.side) {
@@ -259,7 +259,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Effusive Dancer: Battlecry and Deathrattle: get 1 (2) random Elemental Invocations.
         (
-            "DBF_134543",
+            "BG37_016",
             Script {
                 battlecry: Some(|c, me, _| give_random_of(c, me.side, &INVOCATIONS, me.g())),
                 deathrattle: Some(|c, me| give_random_of(c, me.side, &INVOCATIONS, me.g())),
@@ -269,7 +269,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Crafty Cookfire: Mission: once friendly minions gain Bonus Keywords 8 times, get 1 (2)
         // Elementals of Surprise.
         (
-            "DBF_135872",
+            "BG37_886",
             Script {
                 on_event: Some(|c, me, e| {
                     if is_friendly_keyword_gain(e, me.side) {
@@ -299,7 +299,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Thunder Knight: when you sell this, get 1 (2) Command the Elements.
         (
-            "DBF_134537",
+            "BG37_013",
             Script {
                 on_sell: Some(|c, me| give_n(c, me.side, COMMAND_THE_ELEMENTS, me.g() as usize)),
                 ..E
@@ -308,34 +308,36 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Wave Watcher: at the end of your turn, give your Elementals +3/+3 (Golden: twice);
         // repeat for each different Bonus Keyword in your warband.
         (
-            "DBF_135215",
+            "BG37_883",
             Script {
                 end_of_turn: Some(|c, me| {
                     let k = me.g() * (1 + distinct_bonus_keywords(c, me.side));
-                    buff_race(c, me.side, Races::ELEMENTAL, 3 * k, 3 * k);
+                    for _ in 0..k {
+                        buff_race(c, me.side, Races::ELEMENTAL, 4, 3);
+                    }
                 }),
                 ..E
             },
         ),
-        // Land Upheaver: Deathrattle: give your Elementals +2/+2 (Golden: twice), improved by
+        // Land Upheaver: Deathrattle: give your Elementals +3/+2 (Golden: twice), improved by
         // each Elemental you played this game.
         (
-            "DBF_134539",
+            "BG37_014",
             Script {
                 deathrattle: Some(|c, me| {
                     let n = c
                         .player_ref(me.side)
                         .map_or(0, |p| p.stats.elementals_played);
-                    let v = 2 * (1 + n);
+                    let v = 1 + n;
                     for _ in 0..me.g() {
-                        buff_race(c, me.side, Races::ELEMENTAL, v, v);
+                        buff_race(c, me.side, Races::ELEMENTAL, 3 * v, 2 * v);
                     }
                 }),
                 shown: Some(|c, sh| {
                     let n = c
                         .player_ref(sh.side)
                         .map_or(0, |p| p.stats.elementals_played);
-                    vec![2 * (1 + n), 2 * (1 + n)]
+                    vec![3 * (1 + n), 2 * (1 + n)]
                 }),
                 ..E
             },
@@ -343,7 +345,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Desert Duelist: whenever a friendly minion gains a Bonus Keyword, give your minions
         // +6/+6 (Golden: twice).
         (
-            "DBF_135876",
+            "BG37_888",
             Script {
                 on_event: Some(|c, me, e| {
                     if is_friendly_keyword_gain(e, me.side) {
@@ -355,7 +357,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
         // ------------------------------------------------------------------ Mech
-        // Ancestral Automaton: +3/+2 (+6/+4) for each other one summoned this game: an aura in
+        // Ancestral Automaton: +4/+2 (+8/+4) for each other one summoned this game: an aura in
         // `engine::bonus_of`; `Ctx::summon` counts them.
         (AUTOMATON, E),
         // Deflect-o-Bot: whenever you summon a Mech during combat, gain +2 (+4) Attack and
@@ -381,7 +383,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Prototype Builder: once you have space each combat, summon an Ancestral Automaton
         // (Golden: a Golden one) with this minion's Bonus Keywords.
         (
-            "DBF_134547",
+            "BG37_018",
             Script {
                 start_of_combat: Some(|c, me| {
                     let kw = c.minion(me.eid).map_or(Kw::NONE, |m| {
@@ -405,7 +407,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Bot Launcher: Mission: once 5 friendly minions lose Divine Shield, get 2 (4) random
         // Magnetic Mechs.
         (
-            "DBF_135699",
+            "BG37_180",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::ShieldLost { side, .. } if *side == me.side) {
@@ -446,7 +448,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Hammer Hero: after a friendly minion loses Divine Shield, give your minions +1/+1
         // (+2/+2). After you Magnetize, improve this (counter = improvements).
         (
-            "DBF_134549",
+            "BG37_019",
             Script {
                 on_event: Some(|c, me, e| match e {
                     Event::ShieldLost { side, .. } if *side == me.side => {
@@ -492,7 +494,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Defense Mechanism: Taunt. Whenever this is attacked, give 1 (2) different friendly
         // minions Divine Shield.
         (
-            "DBF_135916",
+            "BG37_182",
             Script {
                 on_event: Some(|c, me, e| {
                     if !matches!(e, Event::Attacks { defender, .. } if *defender == me.eid) {
@@ -511,7 +513,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Surging Sanctifier: after you cast a spell on this, cast Sanctify (Golden: twice).
         (
-            "DBF_135013",
+            "BG37_173",
             Script {
                 on_event: Some(|c, me, e| {
                     if let Event::SpellCast {
@@ -531,15 +533,15 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
         // Light Generator: after a friendly minion loses Divine Shield, your Tavern spells give
-        // an extra +1 (+2) Attack this game.
+        // an extra +2 (+4) Attack this game.
         (
-            "DBF_135023",
+            "BG37_178",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::ShieldLost { side, .. } if *side == me.side) {
                         let g = me.g();
                         c.bump_player_stat(me.side, |s| {
-                            s.spell_atk = s.spell_atk.saturating_add(g)
+                            s.spell_atk = s.spell_atk.saturating_add(2 * g)
                         });
                     }
                 }),
@@ -548,23 +550,23 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
         // ------------------------------------------------------------------ Murloc
-        // Greymist Infiltrator: Mission: once this takes 20 damage, get 1 (2) Big Brann Plays.
+        // Greymist Infiltrator: Mission: once this deals 15 damage, get 1 (2) Big Brann Plays.
         (
-            "DBF_135473",
+            "BG37_863",
             Script {
                 on_event: Some(|c, me, e| {
-                    if let Event::Damaged { eid, amount, .. } = e
-                        && *eid == me.eid
+                    if let Event::Damaged { source, amount, .. } = e
+                        && *source == me.eid
                         && *amount > 0
                     {
                         c.mission_progress(me.side, me.eid, *amount);
                     }
                 }),
                 listens: ev::DAMAGED,
-                mission: Some((20, |c, me| {
+                mission: Some((15, |c, me| {
                     give_n(c, me.side, BIG_BRANN_PLAY, me.g() as usize)
                 })),
-                shown: Some(|_, sh| vec![20, mission_left(sh, 20)]),
+                shown: Some(|_, sh| vec![15, mission_left(sh, 15)]),
                 ..E
             },
         ),
@@ -594,7 +596,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Ambitious Recruit: Battlecry: give a (random) minion in your hand +6/+6 (+12/+12),
         // improved by the Tavern spells you've cast this turn.
         (
-            "DBF_135940",
+            "BG37_864",
             Script {
                 battlecry: Some(|c, me, _| {
                     let n = c
@@ -628,7 +630,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Gorloc Gardener: after you play 3 minions, get 1 (2) random Tier 3 Tavern spells
         // (counter = minions played toward the next).
         (
-            "DBF_134555",
+            "BG37_022",
             Script {
                 on_event: Some(|c, me, e| {
                     let Event::Played { side, played, .. } = e else {
@@ -664,7 +666,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Bloodfin Scholar: at the end of your turn, cast a copy of the left-most Tavern spell
         // in your hand (on this if it takes a target) (Golden: twice).
         (
-            "DBF_134557",
+            "BG37_023",
             Script {
                 end_of_turn: Some(|c, me| {
                     let spell = c.player_ref(me.side).and_then(|p| {
@@ -707,11 +709,11 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // ------------------------------------------------------------------ Pirate
         // Cut-rate Crewman: Taunt. This costs (2) (`Game::slot_base_price`).
-        ("DBF_136260", E),
+        ("BG37_238", E),
         // Hostile Haggler: at the start of your turn, reduce the cost of two random cards in
         // the Tavern by (1) ((2)).
         (
-            "DBF_134573",
+            "BG37_031",
             Script {
                 start_of_turn: Some(|c, me| {
                     let Some(p) = c.owner[me.side] else { return };
@@ -723,13 +725,13 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Ambitious Cannoneer: Mission: end your turn with this at 7 Attack or higher to
+        // Ambitious Cannoneer: Mission: end your turn with this at 6 Attack or higher to
         // increase your maximum Gold by 1 (2).
         (
-            "DBF_136262",
+            "BG37_314",
             Script {
                 end_of_turn: Some(|c, me| {
-                    if c.minion(me.eid).is_some_and(|m| m.atk >= 7) {
+                    if c.minion(me.eid).is_some_and(|m| m.atk >= 6) {
                         c.mission_progress(me.side, me.eid, 1);
                     }
                 }),
@@ -759,7 +761,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Ruthless Pursuer: when you sell this, Refresh the Tavern with two (four) extra
         // Bounties that cost (1).
         (
-            "DBF_135705",
+            "BG37_232",
             Script {
                 on_sell: Some(|c, me| {
                     c.refresh_shop(me.side);
@@ -779,7 +781,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Crooked Banker: Activate (1): reduce the cost of cards in the Tavern by (1) ((2)).
         (
-            "DBF_135703",
+            "BG37_231",
             Script {
                 activate: Some((1, TargetSpec::None, |c, me, _| {
                     discount_tavern(c, me.side, me.g(), None);
@@ -788,15 +790,16 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
         // Freedom Fighter: whenever you buy a card that costs (2) or less, give your Pirates
-        // +4/+4 (Golden: twice).
+        // +5/+5 (Golden: twice).
         (
-            "DBF_134577",
+            "BG37_033",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::Bought { side, price, .. } if *side == me.side && *price <= 2)
                     {
-                        let v = 4 * me.g();
-                        buff_race(c, me.side, Races::PIRATE, v, v);
+                        for _ in 0..me.g() {
+                            buff_race(c, me.side, Races::PIRATE, 5, 5);
+                        }
                     }
                 }),
                 listens: ev::BOUGHT,
@@ -845,9 +848,9 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
         // Tenacious Thorn-witch: Mission: once 8 spells are cast on this, your Blood Gems give
-        // an extra +2/+3 (+4/+6) this game.
+        // an extra +2/+2 (+4/+4) this game.
         (
-            "DBF_134585",
+            "BG37_037",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::SpellCast { side, target, .. }
@@ -857,8 +860,8 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     }
                 }),
                 listens: ev::SPELL_CAST,
-                mission: Some((8, |c, me| gem_bonus(c, me.side, 2 * me.g(), 3 * me.g()))),
-                shown: Some(|_, sh| vec![8, 2 * sh.g(), 3 * sh.g(), mission_left(sh, 8)]),
+                mission: Some((8, |c, me| gem_bonus(c, me.side, 2 * me.g(), 2 * me.g()))),
+                shown: Some(|_, sh| vec![8, 2 * sh.g(), 2 * sh.g(), mission_left(sh, 8)]),
                 ..E
             },
         ),
@@ -874,7 +877,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Brutal Bristlethorn: after you spend 5 Gold, gain a random Bonus Keyword (Golden:
         // two) until next turn (counter = Gold spent toward the next).
         (
-            "DBF_134587",
+            "BG37_038",
             Script {
                 on_event: Some(|c, me, e| {
                     let Event::GoldSpent { side, amount } = e else {
@@ -916,11 +919,11 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Voidtouched Geopriestess: whenever a friendly minion gains a Bonus Keyword, this plays
         // 2 (4) Blood Gems on all your minions.
         (
-            "DBF_134579",
+            "BG37_034",
             Script {
                 on_event: Some(|c, me, e| {
                     if is_friendly_keyword_gain(e, me.side) {
-                        for t in c.friendly(me.side) {
+                        for t in c.friendly_where(me.side, |m| m.eid != me.eid) {
                             gems_on(c, me.side, t, 2 * me.g());
                         }
                     }
@@ -929,20 +932,21 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Dauntless Adventurer: Battlecry: this plays 2 (4) Blood Gems on a friendly Quilboar,
+        // Dauntless Adventurer: Activate (1) plays 2 (4) Blood Gems on another minion,
         // improved by each different Bonus Keyword in your warband.
         (
-            "DBF_134581",
+            "BG37_035",
             Script {
-                battlecry: Some(|c, me, t| {
-                    if c.minion(t).is_none() {
+                activate: Some((1, TargetSpec::AnyOther, |c, me, t| {
+                    if c.find_any(t).is_none() {
                         return;
                     }
                     let n = 2 * me.g() * (1 + distinct_bonus_keywords(c, me.side));
                     gems_on(c, me.side, t, n);
+                })),
+                shown: Some(|c, sh| {
+                    vec![1, 2 * sh.g() * (1 + distinct_bonus_keywords(c, sh.side))]
                 }),
-                battlecry_target: TargetSpec::FriendlyRace(Races::QUILBOAR),
-                shown: Some(|c, sh| vec![2 * sh.g() * (1 + distinct_bonus_keywords(c, sh.side))]),
                 ..E
             },
         ),
@@ -967,14 +971,14 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
         // Earthsong Shaman: Windfury. At the end of your turn, this plays a Blood Gem (Golden:
-        // 2) on your minions; repeat for each Bonus Keyword this has.
+        // 2) on your other minions; repeat for each Bonus Keyword this has.
         (
             "BG35_431",
             Script {
                 end_of_turn: Some(|c, me| {
                     let k = c.minion(me.eid).map_or(0, bonus_count);
                     let n = me.g() * (1 + k);
-                    for t in c.friendly(me.side) {
+                    for t in c.friendly_where(me.side, |m| m.eid != me.eid) {
                         gems_on(c, me.side, t, n);
                     }
                 }),
@@ -984,16 +988,16 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // ------------------------------------------------------------------ Undead
         // Patrolling Gargoyle: Battlecry: get 1 (2) Unholy Rituals.
         (
-            "DBF_134593",
+            "BG37_041",
             Script {
                 battlecry: Some(|c, me, _| give_n(c, me.side, UNHOLY_RITUAL, me.g() as usize)),
                 ..E
             },
         ),
-        // Crypt Crawler: Mission: once 18 friendly minions die, your Undead have +10 (+20)
+        // Crypt Crawler: Mission: once 15 friendly minions die, your Undead have +10 (+20)
         // Attack this game, wherever they are.
         (
-            "DBF_134595",
+            "BG37_042",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::Died { side, eid, .. } if *side == me.side && *eid != me.eid)
@@ -1002,17 +1006,17 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     }
                 }),
                 listens: ev::DIED,
-                mission: Some((18, |c, me| {
+                mission: Some((15, |c, me| {
                     let v = 10 * me.g();
                     c.bump_player_stat(me.side, |s| s.undead_atk = s.undead_atk.saturating_add(v));
                 })),
-                shown: Some(|_, sh| vec![18, 10 * sh.g(), mission_left(sh, 18)]),
+                shown: Some(|_, sh| vec![15, 10 * sh.g(), mission_left(sh, 15)]),
                 ..E
             },
         ),
         // Graveyard Skulker: Activate (0): destroy another friendly Undead to gain 2 (4) Gold.
         (
-            "DBF_135242",
+            "BG37_870",
             Script {
                 activate: Some((
                     0,
@@ -1033,9 +1037,9 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
         // Saronite Colossus: whenever you would summon an excess minion, give your
-        // highest-Health minion +10/+10 (+20/+20).
+        // highest-Health minion +12/+12 (+24/+24).
         (
-            "DBF_134589",
+            "BG37_039",
             Script {
                 on_event: Some(|c, me, e| {
                     if !matches!(e, Event::SummonFailed { side, .. } if *side == me.side) {
@@ -1047,7 +1051,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         .max_by_key(|m| m.hp)
                         .map(|m| m.eid);
                     if let Some(t) = t {
-                        c.buff(t, 10 * me.g(), 10 * me.g());
+                        c.buff(t, 12 * me.g(), 12 * me.g());
                     }
                 }),
                 listens: ev::SUMMON_FAILED,
@@ -1056,7 +1060,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Scaretaker: Activate (1): cast Unholy Ritual on another Undead (Golden: twice).
         (
-            "DBF_135238",
+            "BG37_871",
             Script {
                 activate: Some((
                     1,
@@ -1073,7 +1077,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Ossifier: whenever you cast a spell on this, summon 1 (2) 1/1 Skeletons; 3 times per
         // turn (counter = this turn's, reset at the start of the turn).
         (
-            "DBF_136591",
+            "BG37_110",
             Script {
                 on_event: Some(|c, me, e| {
                     if !matches!(e, Event::SpellCast { side, target, .. }
@@ -1100,8 +1104,8 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Thundering Abomination: whenever you summon an Undead, gain +2/+2 (+4/+4) permanently
-        // (+6/+6 (+12/+12) if it doesn't fit).
+        // Thundering Abomination: whenever you summon an Undead, gain +3/+3 (+6/+6) permanently
+        // (+9/+9 (+18/+18) if it doesn't fit).
         (
             "BG30_124",
             Script {
@@ -1111,12 +1115,12 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                             && *eid != me.eid
                             && c.minion(*eid).is_some_and(|m| m.is(Races::UNDEAD)) =>
                     {
-                        c.buff_perm(me.side, me.eid, 2 * me.g(), 2 * me.g());
+                        c.buff_perm(me.side, me.eid, 3 * me.g(), 3 * me.g());
                     }
                     Event::SummonFailed { side, races, .. }
                         if *side == me.side && races.intersects(Races::UNDEAD) =>
                     {
-                        c.buff_perm(me.side, me.eid, 6 * me.g(), 6 * me.g());
+                        c.buff_perm(me.side, me.eid, 9 * me.g(), 9 * me.g());
                     }
                     _ => {}
                 }),
@@ -1132,10 +1136,10 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Shackled Shade: whenever a friendly Deathrattle minion dies, your Undead have +2 (+4)
+        // Shackled Shade: whenever a friendly Deathrattle minion dies, your Undead have +3 (+6)
         // Attack this game (wherever they are).
         (
-            "DBF_135914",
+            "BG37_876",
             Script {
                 on_event: Some(|c, me, e| {
                     let Event::Died {
@@ -1152,7 +1156,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         |d| d.had_deathrattle,
                     );
                     if had {
-                        let v = 2 * me.g();
+                        let v = 3 * me.g();
                         c.bump_player_stat(me.side, |s| {
                             s.undead_atk = s.undead_atk.saturating_add(v)
                         });
@@ -1163,14 +1167,14 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
         // Catacomb Crasher: whenever you would summon an excess minion, give your minions
-        // +2/+2 (+4/+4) permanently.
+        // +3/+2 (+6/+4) permanently.
         (
             "BG30_129",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::SummonFailed { side, .. } if *side == me.side) {
                         for t in c.friendly(me.side) {
-                            c.buff_perm(me.side, t, 2 * me.g(), 2 * me.g());
+                            c.buff_perm(me.side, t, 3 * me.g(), 2 * me.g());
                         }
                     }
                 }),

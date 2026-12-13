@@ -303,7 +303,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     if let Some(t) = take_transform_target(c, side, source) {
                         trinkets_p8::transform_any(c, side, t, db().normal_of(item.card()));
                         let (a, h) = c.spell_extra(side);
-                        c.set_stats(t, 30i32.saturating_add(a), 30i32.saturating_add(h));
+                        c.set_stats(t, 40i32.saturating_add(a), 40i32.saturating_add(h));
                     }
                     None
                 }),

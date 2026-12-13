@@ -405,7 +405,7 @@ pub enum SpaceReq {
     /// if it had none, else at the index it had.
     InPlace(Minion, EntityId, usize),
     /// An awakening deity (runs its "after this awakens" effect once summoned).
-    Deity(Minion),
+    Deity(Minion, usize),
     /// A hand card summoned "for this combat only".
     FromHand(EntityId),
     /// The highest-Attack hand minion of a type, chosen when space appears (Diremuck Forager).
@@ -455,10 +455,8 @@ pub struct SideState {
     pub stored: std::collections::HashMap<EntityId, Vec<Minion>>,
     /// Full death snapshots only when Timewarped Radio Star can copy a dead killer.
     pub dead_copies: std::collections::HashMap<EntityId, Minion>,
-    /// Humming Bird / Goldrinn: stats your Beasts have for the rest of this combat (also
-    /// later summons, even after the source dies).
-    pub beast_atk_aura: i32,
-    pub beast_hp_aura: i32,
+    /// Humming Bird affects every minion, including later summons.
+    pub bird_atk_aura: i32,
 }
 
 /// Log label of a side's owner: prints as "p3" or "ghost". It is `Copy` and formats lazily,
@@ -942,8 +940,8 @@ impl<'g> Ctx<'g> {
             m.counter = 1;
         }
         let eid = m.eid;
-        let aura = if self.combat && m.is(Races::BEAST) {
-            (self.cs[side].beast_atk_aura, self.cs[side].beast_hp_aura)
+        let aura = if self.combat {
+            (self.cs[side].bird_atk_aura, 0)
         } else {
             (0, 0)
         };
@@ -2102,7 +2100,11 @@ impl<'g> Ctx<'g> {
                 let name = m.name();
                 let who = self.who(s);
                 self.g.log(|| format!("{who}'s {name} dies"));
-                if m.races.intersects(Races::ABERRATION) {
+                if m.races.intersects(Races::ABERRATION)
+                    && !crate::flow::DEITIES
+                        .iter()
+                        .any(|id| db().id(id) == db().normal_of(m.card))
+                {
                     self.cs[s].aberration_deaths += 1;
                 }
                 self.cs[s].dead.push(DeadRecord {
@@ -2411,7 +2413,11 @@ impl<'g> Ctx<'g> {
     }
 
     fn check_deity(&mut self, side: Side) {
-        let thr = self.g.cfg.deity_threshold;
+        let nzoth = self
+            .player_ref(side)
+            .and_then(|p| p.deity.as_ref())
+            .is_some_and(|d| db().normal_of(d.card) == db().id("BGFYM_009"));
+        let thr = if nzoth { 3 } else { self.g.cfg.deity_threshold };
         if self.cs[side].deity_awakened || self.cs[side].aberration_deaths < thr {
             return;
         }
@@ -2430,9 +2436,21 @@ impl<'g> Ctx<'g> {
         if d.reborn {
             m.give(Kw::REBORN);
         }
-        let pos = self.boards[side].len();
+        let pos = self.cs[side]
+            .dead
+            .iter()
+            .rev()
+            .find(|m| {
+                m.races.intersects(Races::ABERRATION)
+                    && !crate::flow::DEITIES
+                        .iter()
+                        .any(|id| db().id(id) == db().normal_of(m.card))
+            })
+            .map_or(self.boards[side].len(), |m| {
+                m.pos.min(self.boards[side].len())
+            });
         if self.board_full(side) {
-            self.cs[side].waiting.push(SpaceReq::Deity(m));
+            self.cs[side].waiting.push(SpaceReq::Deity(m, pos));
             return;
         }
         if let Some(e) = self.summon(side, pos, m) {
@@ -3041,7 +3059,8 @@ impl<'g> Ctx<'g> {
                             }
                         }
                     }
-                    SpaceReq::Deity(m) => {
+                    SpaceReq::Deity(m, index) => {
+                        let pos = index.min(pos);
                         let (card, golden) = (m.card, m.golden);
                         if let Some(e) = self.summon(s, pos, m) {
                             self.cs[s].deity_eid = e;
@@ -3187,21 +3206,17 @@ impl<'g> Ctx<'g> {
         // Trinkets and Quest Rewards have hand protection: with a full hand their cards wait for
         // space (`Player::hand_queue`, delivered by `Game::flush_hand_queue`; official trinket
         // rules 2026-04-06); everything else is lost.
-        let expand = expand && self.g.cfg.experimental_mode;
         if expand {
             self.g.players[p].timewarp_hand_limit = self.g.players[p]
                 .timewarp_hand_limit
                 .max(self.g.players[p].hand.len() + 1)
                 .max(self.g.cfg.hand_size);
         }
-        let hand_limit = if self.g.cfg.experimental_mode {
-            self.g
-                .cfg
-                .hand_size
-                .max(self.g.players[p].timewarp_hand_limit)
-        } else {
-            self.g.cfg.hand_size
-        };
+        let hand_limit = self
+            .g
+            .cfg
+            .hand_size
+            .max(self.g.players[p].timewarp_hand_limit);
         let protected = self.src.is_some_and(hand_protected);
         if !expand && self.g.players[p].hand.len() >= hand_limit && protected {
             let name = &db().get(item.card()).name;
@@ -3263,6 +3278,7 @@ impl<'g> Ctx<'g> {
             combined: false,
             held: false,
             held_gold: 0,
+            timewarp_scroll: false,
         });
         self.emit(Event::CardAdded { side, hid });
         if !self.combat {
@@ -3763,12 +3779,15 @@ impl<'g> Ctx<'g> {
         if crate::content::starcraft::is_zerg(gcard) && parts.iter().any(|m| m.counter < 0) {
             g.counter = -1;
         }
-        // Mission: the Golden keeps the furthest progress of its parts, and a Mission any
-        // part completed stays complete (its reward is not given again). A simulator
-        // convention until the server's rule is known.
+        // A triple starts a fresh Mission and carries unfinished progress.
         if script(gcard).is_some_and(|s| s.mission.is_some()) {
-            g.mission = parts.iter().map(|m| m.mission).max().unwrap_or(0);
-            g.mission_done = parts.iter().any(|m| m.mission_done);
+            g.mission = parts
+                .iter()
+                .filter(|m| !m.mission_done)
+                .map(|m| m.mission)
+                .max()
+                .unwrap_or(0);
+            g.mission_done = false;
         }
         if let Some(f) = script(gcard).and_then(|s| s.on_merge) {
             f(&mut g, parts);
@@ -5048,9 +5067,9 @@ fn bonus_ids() -> &'static BonusIds {
             knight: d.id("BG25_008"),
             paradox_t6: d.id("BG36_360t6"),
             boom_monster: d.id("BG31_176"),
-            pain_promoter: d.id("DBF_134525"),
+            pain_promoter: d.id("BG37_007"),
             automaton: d.id("BG_TTN_401"),
-            duke: d.id("DBF_136270"),
+            duke: d.id("BG37_Giant_523"),
             gifts: [
                 (d.id("BG36_MidGameEffect_000t28"), 3, 3, 0),
                 (d.id("BG36_MidGameEffect_000t28t"), 2, 2, 0),
@@ -5202,13 +5221,13 @@ fn bonus_of(
         atk += g * (st.hero_damage_taken as i64);
         hp += 2 * g * (st.hero_damage_taken as i64);
     } else if normal == ids.duke {
-        // Timewarped Duke: +4/+4 (+8/+8) for each card you've discarded this game.
-        atk += 4 * g * (st.cards_discarded as i64);
-        hp += 4 * g * (st.cards_discarded as i64);
+        // Timewarped Duke: +3/+3 (+6/+6) for each card you've discarded this game.
+        atk += 3 * g * (st.cards_discarded as i64);
+        hp += 3 * g * (st.cards_discarded as i64);
     } else if normal == ids.automaton {
-        // Ancestral Automaton: +3/+2 (+6/+4) for each other one summoned this game.
+        // Ancestral Automaton: +4/+2 (+8/+4) for each other one summoned this game.
         let n = (st.automatons_summoned as i64 - i64::from(m.counter.clamp(0, 1))).max(0);
-        atk += 3 * g * n;
+        atk += 4 * g * n;
         hp += 2 * g * n;
     } else if normal == ids.boom_monster {
         // Dr. Boom's Monster: +2/+2 (+4/+4) for each time you've Magnetized this game.

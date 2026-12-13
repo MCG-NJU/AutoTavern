@@ -87,7 +87,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 deathrattle: Some(|c, me| {
                     let hand = hand_stats(c, me.side);
                     if let Some(&(hid, _, _)) = c.g.rng.pick(&hand) {
-                        c.buff(hid, 7 * me.g(), 7 * me.g());
+                        c.buff(hid, 10 * me.g(), 10 * me.g());
                         c.summon_from_hand(me.side, hid, me.pos);
                     }
                 }),
@@ -134,7 +134,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     };
                     if hit {
                         for t in c.friendly_where(me.side, |m| m.is(Races::MECH)) {
-                            c.buff(t, 3 * me.g(), 3 * me.g());
+                            c.buff(t, 6 * me.g(), 6 * me.g());
                         }
                     }
                 }),
@@ -175,7 +175,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         && *killer == me.eid
                         && let Some(&(hid, _, _)) = hand_stats(c, me.side).first()
                     {
-                        c.buff(hid, 4 * me.g(), 4 * me.g());
+                        c.buff(hid, 6 * me.g(), 6 * me.g());
                     }
                 }),
                 listens: ev::KILLED,
@@ -366,7 +366,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         let mut all = c.friendly(me.side);
                         all.extend(hand_stats(c, me.side).into_iter().map(|x| x.0));
                         for t in all {
-                            c.buff(t, 2 * me.g(), 2 * me.g());
+                            c.buff(t, 3 * me.g(), 2 * me.g());
                         }
                     }
                 }),

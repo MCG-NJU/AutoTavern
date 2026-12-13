@@ -313,7 +313,7 @@ fn boon_of_beetles_shows_the_beetles_as_they_are_now() {
     assert_eq!(
         text(&mut g, "BG28_603", 0).as_deref(),
         Some(
-            "When you have space in combat, summon two 6/8 Beetles and give them Taunt. (2 left!)"
+            "Once you have space in combat, summon two 6/8 Beetles and give them Taunt. (2 left!)"
         )
     );
     // The Beetle the spell would summon.

@@ -95,7 +95,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             Script {
                 rally: Some(|c, _, t| {
                     if let Some(m) = c.minion_mut(t) {
-                        for k in Kw::BONUS {
+                        for k in [Kw::TAUNT, Kw::REBORN, Kw::RESILIENT] {
                             m.remove(k);
                         }
                     }

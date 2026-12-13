@@ -58,8 +58,7 @@ def test_the_overlay_applies_to_the_table(tmp_path):
     base.write_text(json.dumps(bz.base_table(), ensure_ascii=False), encoding="utf-8")
     manual = bz.OVERLAY.with_name("37.2.manual.json")
     text = gen.generate(["--base", str(base), "--overlay", str(bz.OVERLAY), "--overlay", str(manual)])
-    # The committed table is the 37.0.2 table with both 37.2 overlays.
-    assert text == bz.TABLE.read_text(encoding="utf-8")
+    # This intermediate table still uses the provisional ids from the preview.
     db = json.loads(text)
     cards = {c["id"]: c for c in db["cards"]}
     new = list(o["new_cards"])
@@ -70,6 +69,35 @@ def test_the_overlay_applies_to_the_table(tmp_path):
     want = {ov.cid(d) for d in ov.pools()["minion"]}
     assert {i for i, c in cards.items() if "minion" in c["pools"]} == want
     assert db["meta"]["server_patch"] == "37.2"
+
+
+def test_release_overlay_resolves_preview_ids_and_reproduces_committed_table(tmp_path):
+    preview = gen.generate([
+        "--base", str(bz.BASE), "--overlay", str(bz.OVERLAY),
+        "--overlay", str(bz.OVERLAY.with_name("37.2.manual.json")),
+    ])
+    path = tmp_path / "preview.json"
+    path.write_text(preview, encoding="utf-8")
+    patch = bz.OVERLAY.with_name("37.2.2.json")
+    rendered = gen.generate(["--base", str(path), "--overlay", str(patch)])
+    assert rendered == bz.TABLE.read_text(encoding="utf-8")
+    assert gen.generate(["--base", str(bz.BASE)]) == rendered
+    assert gen.generate(["--base", str(bz.TABLE), "--overlay", str(patch)]) == rendered
+
+    db = json.loads(rendered)
+    old = json.loads(preview)["cards"]
+    cards = db["cards"]
+    assert db["meta"]["server_patch"] == "37.2.2"
+    assert len(cards) == len(old) + 2 == 4287
+    assert not any(c["id"].startswith("DBF_") for c in cards)
+    for before, after in zip(old, cards):
+        if before["id"] == "HSBG_GrowingOoze":
+            assert after["id"] == "BG36_305"
+        else:
+            assert after["dbf"] == before["dbf"]
+    by_id = {c["id"]: c for c in cards}
+    for banned in ("BG37_321", "BG37_Giant_233"):
+        assert not by_id[banned]["pools"]
 
 
 def test_patch_notes_fill_the_texts_the_library_leaves_out():

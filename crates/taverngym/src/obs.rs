@@ -268,7 +268,7 @@ pub fn observe_view(g: &Game, p: PlayerId, all: bool) -> Observation {
             .is_some_and(|m| m.doomed_turn != 0 && m.doomed_turn == g.turn)
     };
     for i in 0..N_HAND {
-        let h = pl.hand.get(i);
+        let h = pl.hand.get(pl.hand_page * N_HAND + i);
         // Playing a hand card costs nothing, and the client reports 0 for a card in hand: the cost
         // float of a hand item is 0 (which the client never fed).
         push_item(

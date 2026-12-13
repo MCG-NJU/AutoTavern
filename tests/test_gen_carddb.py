@@ -41,6 +41,15 @@ def test_reapplying_the_current_overlay_reproduces_the_committed_table():
     assert text == TABLE.read_text(encoding="utf-8")
 
 
+def test_renames_reject_collisions_and_unknown_ids():
+    db = gen.load_base(TABLE)
+    first, second = (card["id"] for card in db["cards"][:2])
+    with pytest.raises(gen.OverlayError, match="duplicate card id"):
+        gen.apply_overlay(db, {"renames": {first: second}})
+    with pytest.raises(gen.OverlayError, match="unknown card id"):
+        gen.apply_overlay(db, {"renames": {"missing": "missing_too"}})
+
+
 def test_new_cards_are_appended_and_existing_indices_stay(tmp_path):
     old = json.loads(TABLE.read_text(encoding="utf-8"))["cards"]
     new = [c for n in range(200) for c in pair(n)]

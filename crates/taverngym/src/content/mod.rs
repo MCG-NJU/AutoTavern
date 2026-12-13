@@ -52,6 +52,7 @@ pub mod new372_d;
 mod pirates;
 mod pirates_p1;
 mod quests;
+mod release372;
 mod secrets;
 pub mod starcraft;
 mod trinkets_3702;
@@ -171,6 +172,7 @@ pub fn all_scripts() -> Vec<(&'static str, Script)> {
     v.extend(mechs_p1::scripts());
     v.extend(naga::scripts());
     v.extend(hero_powers::scripts());
+    v.extend(release372::scripts());
     v.extend(quests::scripts());
     v.extend(undead::scripts());
     v.extend(neutral::scripts());
@@ -399,6 +401,7 @@ pub fn schedule(c: &mut Ctx, side: Side, s: Scheduled) {
 /// `start_of_turn` also runs in hand (flag TURN_IN_HAND).
 pub fn hand_start_of_turn(c: &mut Ctx, side: Side) {
     let Some(p) = c.owner[side] else { return };
+    release372::transform_scrolls(c, side);
     let lb = cid(LOCKBOX);
     // Lockboxes: count down, open at 0.
     let mut opened = 0;
@@ -1331,6 +1334,7 @@ pub fn has_trinket(c: &Ctx, side: Side, id: &str) -> bool {
 /// "Get a Lockbox. If you already have one, it opens N turns sooner instead."
 pub fn lockbox_or_hasten(c: &mut Ctx, side: Side, sooner: i32) {
     let Some(p) = c.owner[side] else { return };
+    release372::transform_scrolls(c, side);
     let lb = cid(LOCKBOX);
     let existing = c.g.players[p].hand.iter().position(|h| h.item.card() == lb);
     match existing {

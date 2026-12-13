@@ -127,7 +127,7 @@ fn leviathan_shows_its_improved_attack() {
         give(&mut g, "BG26_800"); // Manasaber, a Beast
         play_last(&mut g);
     }
-    let want = "Whenever you summon a Beast, give it +6 Attack and improve this permanently.";
+    let want = "Whenever you summon a Beast, give it +9 Attack and improve this permanently.";
     assert_eq!(board_text(&mut g, 0), txt(want));
     // The debug view carries it, in both languages.
     let v = taverngym::debug::view(&g, 0);
@@ -136,7 +136,7 @@ fn leviathan_shows_its_improved_attack() {
         v["me"]["board"][0]["text_zh"]
             .as_str()
             .unwrap()
-            .contains("+6")
+            .contains("+9")
     );
     assert_eq!(v["me"]["board"][1]["live_text"], serde_json::Value::Null);
 
@@ -146,7 +146,7 @@ fn leviathan_shows_its_improved_attack() {
     play_last(&mut g);
     assert_eq!(
         board_text(&mut g, 0),
-        txt("Whenever you summon a Beast, give it +8 Attack and improve this permanently.")
+        txt("Whenever you summon a Beast, give it +12 Attack and improve this permanently.")
     );
 }
 
@@ -183,8 +183,8 @@ fn felboar_and_faceless_converter_count_spells() {
     assert_eq!(
         board_text(&mut g, 0),
         txt(
-            "After you cast 3 spells, consume a minion in the Tavern to gain its stats. \
-             (2 left!)"
+            "After you cast 4 spells, consume a minion in the Tavern to gain its stats. \
+             (3 left!)"
         )
     );
     assert_eq!(
@@ -201,15 +201,15 @@ fn felboar_and_faceless_converter_count_spells() {
              this game!)"
         )
     );
-    for _ in 0..2 {
+    for _ in 0..3 {
         give(&mut g, "BG28_897");
         cast_on(&mut g, 3);
     }
-    assert_eq!(board_text(&mut g, 0), None, "it fired: 3 left again");
+    assert_eq!(board_text(&mut g, 0), None, "it fired: 4 left again");
     assert_eq!(
         board_text(&mut g, 1),
         txt(
-            "Deathrattle: Give your Deity +8/+4. (Improved by each Tavern spell you've cast \
+            "Deathrattle: Give your Deity +10/+5. (Improved by each Tavern spell you've cast \
              this game!)"
         )
     );

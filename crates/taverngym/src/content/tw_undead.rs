@@ -282,7 +282,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::DeathrattleTriggered { side, .. } if *side == me.side) {
-                        buff_all_perm(c, me.side, 3 * me.g(), 2 * me.g());
+                        buff_all_perm(c, me.side, 4 * me.g(), 3 * me.g());
                     }
                 }),
                 listens: ev::DEATHRATTLE,
@@ -332,7 +332,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         && played.source != me.eid
                         && played.races.intersects(Races::UNDEAD)
                     {
-                        undead_atk(c, me.side, 3 * me.g());
+                        undead_atk(c, me.side, 5 * me.g());
                     }
                 }),
                 listens: ev::PLAYED,

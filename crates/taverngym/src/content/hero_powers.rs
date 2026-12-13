@@ -38,6 +38,42 @@ fn discount_each_turn(c: &mut Ctx, me: Me) {
 
 pub fn scripts() -> Vec<(&'static str, Script)> {
     let mut v = vec![
+        (
+            "BG37_HERO_300p",
+            Script {
+                shown: Some(|c, sh| {
+                    vec![(1 + c.player_ref(sh.side).unwrap().stats.minions_bought_turn).min(6)]
+                }),
+                hero_power: Some(|c, me, _| {
+                    let tier =
+                        (1 + c.player_ref(me.side).unwrap().stats.minions_bought_turn).min(6) as u8;
+                    c.discover_minion(me.side, me.card, 3, |d| d.tier == tier);
+                }),
+                ..E
+            },
+        ),
+        (
+            "BG37_HERO_301p",
+            Script {
+                shown: Some(|c, sh| {
+                    vec![
+                        45,
+                        (45 - c.player_ref(sh.side).unwrap().stats.gold_spent_total).max(0),
+                    ]
+                }),
+                flags: flag::PASSIVE,
+                hero_power_uses: 0,
+                start_of_turn: Some(|c, me| {
+                    if c.g.turn == 1 {
+                        let p = c.player(me.side).unwrap();
+                        p.gold = 0;
+                        p.skipping = true;
+                        timewarp::open(c, me.side, true);
+                    }
+                }),
+                ..E
+            },
+        ),
         // Sir Finley: at the start of the game, Discover a Hero Power (replaces this).
         (
             "TB_BaconShop_HP_057",
@@ -79,7 +115,9 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         let open = |c: &Ctx| c.player_ref(me.side).map_or(0, |p| p.pending.len());
                         let before = open(c);
                         let slot = slot_of(c, me.side, me.card);
-                        let first = c.offer_hero_powers(me.side, 3, slot, &[]);
+                        let excluded = cid("BG37_HERO_301p");
+                        let mut first = c.offer_hero_powers(me.side, 3, slot, &[excluded]);
+                        first.push(excluded);
                         c.offer_hero_powers(me.side, 3, crate::actions::N_POWERS - 1, &first);
                         // Each pick of these acts on this turn's start (`Game::choose`).
                         let n = open(c).saturating_sub(before);
@@ -234,11 +272,11 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         "BG34_HeroPowerSpell_018",
         "BG34_HeroPowerSpell_022",
         // 37.2: Snake Eyes, Clocksworth, Buttons, Murozond, Zerek.
-        "DBF_136057",
-        "DBF_136058",
-        "DBF_136060",
-        "DBF_136061",
-        "DBF_136062",
+        "BG37_HeroPowerSpell_000",
+        "BG37_HeroPowerSpell_001",
+        "BG37_HeroPowerSpell_003",
+        "BG37_HeroPowerSpell_004",
+        "BG37_HeroPowerSpell_005",
     ] {
         v.push((id, power_of()));
     }

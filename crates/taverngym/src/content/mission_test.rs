@@ -110,6 +110,8 @@ mod tests {
     fn a_golden_keeps_the_furthest_progress_of_its_parts() {
         let mut g = game();
         let mut parts: Vec<Minion> = (0..3).map(|_| minion(&mut g, 0, 5, 5)).collect();
+        parts[0].mission = GOAL;
+        parts[0].mission_done = true;
         parts[1].mission = 1;
         g.players[0].board = parts;
         g.with_recruit(0, |c| c.check_triples(0));
@@ -124,6 +126,10 @@ mod tests {
             .expect("a Golden in hand");
         assert_eq!(golden.mission_state(), Some((1, GOAL)));
         assert!(!golden.mission_done);
+        let eid = golden.eid;
+        g.players[0].board.push(golden);
+        assert!(g.with_recruit(0, |c| c.mission_progress(0, eid, GOAL)));
+        assert!(g.players[0].board[0].mission_done);
     }
 
     #[test]

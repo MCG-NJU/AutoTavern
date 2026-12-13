@@ -5,15 +5,15 @@ use super::*;
 use crate::cards::CardKind;
 use crate::script::{Hook, minion_has};
 
-pub const GROWING_OOZE: &str = "HSBG_GrowingOoze";
+pub const GROWING_OOZE: &str = "BG36_305";
 const BANANA: &str = "BG28_897";
-const GOLDRINNS_BLESSING: &str = "DBF_136104";
+const GOLDRINNS_BLESSING: &str = "BG37_320";
 const STAFF_OF_ENRICHMENT: &str = "BG28_886";
 const GEM_DIVINE_SHIELD: &str = "BG20_GEM_DivineShield";
 const CUBLING: &str = "BG26_800t";
 const CAT: &str = "BG_CFM_315t";
 const CAT_G: &str = "TB_BaconUps_093t";
-const MONKEY: &str = "DBF_136217";
+const MONKEY: &str = "BG37_330_Gt";
 
 /// "(N left!)" of a Mission: what remains of `goal`.
 fn mission_left(sh: &crate::script::Shown, goal: i32) -> i32 {
@@ -94,7 +94,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Patron Gatherer: Mission: fill your warband (7 minions) to give your minions +2/+1
         // (+4/+2) permanently.
         (
-            "DBF_136159",
+            "BG37_400",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::Summoned { side, .. } if *side == me.side)
@@ -161,7 +161,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Obsessive Artisan: Mission: buy 5 cards to Discover 1 (2) Tier 4 minions.
         (
-            "DBF_134513",
+            "BG37_001",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::Bought { side, .. } if *side == me.side) {
@@ -200,7 +200,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Temple Keeper: Activate (0): give another minion 2 (4) random Bonus Keywords until
         // next turn.
         (
-            "DBF_136053",
+            "BG37_312",
             Script {
                 activate: Some((0, TargetSpec::FriendlyOther, |c, me, t| {
                     give_random_bonus_keywords_temp(c, t, 2 * me.g());
@@ -241,21 +241,21 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
         // Eclectic Musician: at the end of your turn, give a friendly minion of each type
-        // +3/+3 (+6/+6) and improve this (counter = improvements).
+        // +4/+3 (+8/+6) and improve this (counter = improvements).
         (
-            "DBF_136346",
+            "BG37_318",
             Script {
                 end_of_turn: Some(|c, me| {
                     let n = c.minion(me.eid).map_or(0, |m| m.counter);
-                    let v = 3 * me.g() * (1 + n);
+                    let v = me.g() * (1 + n);
                     for (eid, _) in one_minion_per_type(c, me.side, |_| true) {
-                        c.buff(eid, v, v);
+                        c.buff(eid, 4 * v, 3 * v);
                     }
                     c.counter_perm(me.side, me.eid, 1);
                 }),
                 shown: Some(|_, sh| {
-                    let v = 3 * sh.g() * (1 + sh.counter());
-                    vec![v, v]
+                    let v = sh.g() * (1 + sh.counter());
+                    vec![4 * v, 3 * v]
                 }),
                 flags: flag::IMPROVES,
                 ..E
@@ -280,7 +280,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Erupting Eyestalk: whenever you summon an Aberration, give this and your Deity +2/+1
         // (+4/+2).
         (
-            "DBF_134611",
+            "BG37_050",
             Script {
                 on_event: Some(|c, me, e| {
                     if let Event::Summoned { side, eid } = e
@@ -299,7 +299,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Faceless Necromancer: Activate (0): discard a card to give your 1 (2) left-most
         // Aberrations Reborn until next turn.
         (
-            "DBF_135981",
+            "BG37_512",
             Script {
                 activate: Some((0, TargetSpec::Hand, |c, me, t| {
                     if !discard_target(c, me.side, t) {
@@ -319,7 +319,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Sickly Ooze: Rally: get 1 (2) Growing Oozes.
         (
-            "DBF_136344",
+            "BG37_521",
             Script {
                 rally: Some(|c, me, _| give_n(c, me.side, GROWING_OOZE, me.g() as usize)),
                 ..E
@@ -327,7 +327,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Underrot Infestor: Deathrattle: summon 2 (4) 1/1 Tentacles with this minion's Attack.
         (
-            "DBF_134613",
+            "BG37_051",
             Script {
                 deathrattle: Some(|c, me| {
                     let atk = c.deathrattle_stats(me.side, me.eid).map_or(1, |s| s.0);
@@ -342,7 +342,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Vindictive Preacher: Avenge (3): give your Deity +7/+7 (+14/+14).
         (
-            "DBF_134619",
+            "BG37_054",
             Script {
                 avenge: Some((3, 3, |c, me| buff_deity(c, me.side, 7 * me.g(), 7 * me.g()))),
                 ..E
@@ -351,7 +351,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Tainted Tormentor: whenever you summon an Aberration, give it +3 (+6) Attack,
         // improved by each card you've discarded this game.
         (
-            "DBF_134609",
+            "BG37_049",
             Script {
                 on_event: Some(|c, me, e| {
                     if let Event::Summoned { side, eid } = e
@@ -374,7 +374,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Shambling Shadowfiend: Activate (0): discard a card and its neighbors; gain 1 (2) Gold
         // for each discarded.
         (
-            "DBF_134615",
+            "BG37_052",
             Script {
                 activate: Some((0, TargetSpec::Hand, |c, me, t| {
                     let Some(p) = c.player_ref(me.side) else {
@@ -402,7 +402,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Ominous Ooze: Battlecry and Deathrattle: get 1 (2) Growing Oozes.
         (
-            "DBF_135985",
+            "BG37_514",
             Script {
                 battlecry: Some(|c, me, _| give_n(c, me.side, GROWING_OOZE, me.g() as usize)),
                 deathrattle: Some(|c, me| give_n(c, me.side, GROWING_OOZE, me.g() as usize)),
@@ -412,7 +412,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // Merciless Warden: Avenge (4): deal damage equal to this minion's Attack to the
         // highest-Health enemy minion (Golden: twice).
         (
-            "DBF_135977",
+            "BG37_510",
             Script {
                 avenge: Some((4, 4, |c, me| {
                     for _ in 0..me.g() {
@@ -459,7 +459,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Young Mukla: Battlecry: get 2 (4) Tavern Dish Bananas.
         (
-            "DBF_136123",
+            "BG37_325",
             Script {
                 battlecry: Some(|c, me, _| give_n(c, me.side, BANANA, 2 * me.g() as usize)),
                 ..E
@@ -488,7 +488,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Great Wolf Cub: Battlecry: get 1 (2) Goldrinn's Blessings.
         (
-            "DBF_136108",
+            "BG37_322",
             Script {
                 battlecry: Some(|c, me, _| give_n(c, me.side, GOLDRINNS_BLESSING, me.g() as usize)),
                 ..E
@@ -496,7 +496,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Flying Monkey: Deathrattle: get 2 (4) Tavern Dish Bananas.
         (
-            "DBF_136125",
+            "BG37_326",
             Script {
                 deathrattle: Some(|c, me| give_n(c, me.side, BANANA, 2 * me.g() as usize)),
                 ..E
@@ -504,7 +504,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Great Direwolf: Rally: get 1 (2) Goldrinn's Blessings.
         (
-            "DBF_136127",
+            "BG37_327",
             Script {
                 rally: Some(|c, me, _| give_n(c, me.side, GOLDRINNS_BLESSING, me.g() as usize)),
                 ..E
@@ -513,7 +513,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // U'cha the Mighty: Deathrattle: summon a 2/2 (4/4) Monkey, improved by each Tavern
         // spell you've cast this game.
         (
-            "DBF_136214",
+            "BG37_330",
             Script {
                 deathrattle: Some(|c, me| {
                     let n = c
@@ -534,25 +534,25 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Ribbiting Magician: Avenge (4): your Tavern spells give an extra +1/+2 (+2/+4) this
+        // Ribbiting Magician: Avenge (3): your Tavern spells give an extra +2/+1 (+4/+2) this
         // game.
         (
-            "DBF_136110",
+            "BG37_323",
             Script {
-                avenge: Some((4, 4, |c, me| {
+                avenge: Some((3, 3, |c, me| {
                     let g = me.g();
                     c.bump_player_stat(me.side, |s| {
-                        s.spell_atk = s.spell_atk.saturating_add(g);
-                        s.spell_hp = s.spell_hp.saturating_add(2 * g);
+                        s.spell_atk = s.spell_atk.saturating_add(2 * g);
+                        s.spell_hp = s.spell_hp.saturating_add(g);
                     });
                 })),
                 ..E
             },
         ),
-        // Loti, Devilsaur Form: Mission: once this deals 60 damage, get 1 (2) random Tier 7
+        // Loti, Devilsaur Form: Mission: once this deals 40 damage, get 1 (2) random Tier 7
         // minions.
         (
-            "DBF_136112",
+            "BG37_324",
             Script {
                 on_event: Some(|c, me, e| {
                     if let Event::Damaged { source, amount, .. } = e
@@ -563,27 +563,27 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     }
                 }),
                 listens: ev::DAMAGED,
-                mission: Some((60, |c, me| {
+                mission: Some((40, |c, me| {
                     for _ in 0..me.g() {
                         if let Some(x) = c.random_minion(|d| d.pools.tier7) {
                             c.give_card(me.side, x);
                         }
                     }
                 })),
-                shown: Some(|_, sh| vec![60, 7, mission_left(sh, 60)]),
+                shown: Some(|_, sh| vec![40, 7, mission_left(sh, 40)]),
                 ..E
             },
         ),
-        // Elder Moonbeast: whenever you cast a spell on this, give your Beasts +2/+2 (+4/+4)
+        // Elder Moonbeast: whenever you cast a spell on this, give your Beasts +3/+3 (+6/+6)
         // this game (wherever they are).
         (
-            "DBF_136129",
+            "BG37_328",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::SpellCast { side, target, .. }
                         if *side == me.side && *target == me.eid)
                     {
-                        let v = 2 * me.g();
+                        let v = 3 * me.g();
                         c.bump_player_stat(me.side, |s| {
                             s.beast_atk = s.beast_atk.saturating_add(v);
                             s.beast_hp = s.beast_hp.saturating_add(v);
@@ -597,7 +597,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // ------------------------------------------------------------------ Demon
         // Imp-erial: Mission: once this is attacked 5 times, get 1 (2) random Golden Demons.
         (
-            "DBF_134527",
+            "BG37_008",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::Attacks { defender, .. } if *defender == me.eid) {
@@ -630,7 +630,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Pain Promoter: +1/+2 (+2/+4) for each damage your hero has taken this game: an aura
         // in `engine::bonus_of` (`PlayerStats::hero_damage_taken`).
-        ("DBF_134525", E),
+        ("BG37_007", E),
         // Dream Inquisitor: whenever you cast a Tavern spell, deal 1 damage to your hero and give
         // your Demons +1/+1 (Golden: twice).
         (
@@ -651,13 +651,13 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Void Pup Trainer: Battlecry: give minions in the Tavern from Tier 3 and below +3/+3
-        // (+6/+6) this game.
+        // Void Pup Trainer: Battlecry: give minions in the Tavern from Tier 3 and below +5/+5
+        // (+10/+10) this game.
         (
             "BG35_152",
             Script {
                 battlecry: Some(|c, me, _| {
-                    let v = 3 * me.g();
+                    let v = 5 * me.g();
                     let Some(p) = c.owner[me.side] else { return };
                     let pl = &mut c.g.players[p];
                     pl.stats.tavern_low_atk = pl.stats.tavern_low_atk.saturating_add(v);
@@ -677,7 +677,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         ),
         // Nonchalant Napper: whenever this is attacked, get 1 (2) random Tavern spells.
         (
-            "DBF_134523",
+            "BG37_006",
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::Attacks { defender, .. } if *defender == me.eid) {

@@ -21,16 +21,16 @@ use crate::types::{EntityId, Kw, PlayerId, Races};
 /// order and keeps the lobby's random stream.
 const HERO_BANS_BEFORE_SHUFFLE: usize = 4;
 const HERO_BANNED_WITH: [(&str, Races); 10] = [
-    ("BG34_HERO_000", Races::ABERRATION), // Murozond, Unbounded
-    ("BG34_HERO_004", Races::ABERRATION), // Morchie
-    ("BG23_HERO_306", Races::ABERRATION), // Sylvanas Windrunner
+    ("TB_BaconShop_HERO_27", Races::PIRATE),     // Sindragosa
+    ("TB_BaconShop_HERO_49", Races::PIRATE),     // Millhouse Manastorm
+    ("BG23_HERO_306", Races::ABERRATION),        // Sylvanas Windrunner
     ("TB_BaconShop_HERO_45", Races::ABERRATION), // Arch-Villain Rafaam (36.6.3)
-    ("TB_BaconShop_HERO_10", Races::ELEMENTAL), // Trade Prince Gallywix
-    ("TB_BaconShop_HERO_91", Races::ELEMENTAL), // Zephrys, the Great
-    ("TB_BaconShop_HERO_95", Races::MECH), // Greybough
-    ("BG20_HERO_282", Races::DRAGON),     // Tamsin Roame
-    ("TB_BaconShop_HERO_08", Races::DRAGON), // Illidan Stormrage
-    ("BG20_HERO_301", Races::NAGA),       // Mutanus the Devourer
+    ("TB_BaconShop_HERO_10", Races::ELEMENTAL),  // Trade Prince Gallywix
+    ("TB_BaconShop_HERO_91", Races::ELEMENTAL),  // Zephrys, the Great
+    ("TB_BaconShop_HERO_95", Races::MECH),       // Greybough
+    ("BG20_HERO_282", Races::DRAGON),            // Tamsin Roame
+    ("TB_BaconShop_HERO_08", Races::DRAGON),     // Illidan Stormrage
+    ("BG20_HERO_301", Races::NAGA),              // Mutanus the Devourer
 ];
 /// Y'Shaarj lobbies additionally ban these.
 const YSHAARJ_HERO_BANS: [&str; 4] = [
@@ -72,9 +72,21 @@ pub const PARADOX_VARIANTS: [&str; 5] = [
     "BG36_360t6",
     "BG36_360t9",
 ];
-pub const DEITIES: [&str; 2] = ["BGFYM_000", "BGFYM_011"];
+pub const DEITIES: [&str; 3] = ["BGFYM_000", "BGFYM_011", "BGFYM_009"];
 
 impl Game {
+    pub fn inherit_warbands(&mut self, previous: &Game) {
+        for (player, last) in self.players.iter_mut().zip(&previous.players) {
+            if !last.alive || previous.is_over() {
+                player.previous_warband = last
+                    .board
+                    .iter()
+                    .map(|m| (m.card, m.atk, m.max_hp, m.kw))
+                    .collect();
+            }
+        }
+    }
+
     /// The heroes of the hero pool that belong in this lobby (`hero_fits`): the same set
     /// the hero offers were dealt from. Hero Power and Buddy Discovers draw from them.
     pub fn lobby_heroes(&self) -> impl Iterator<Item = &'static crate::cards::CardDef> + '_ {
@@ -386,6 +398,7 @@ impl Game {
         pl.actions_this_turn = 0;
         pl.freezes_this_turn = 0;
         pl.skipping = false;
+        pl.stats.minions_bought_turn = 0;
         pl.turn_data.clear();
         pl.tavern_turn_health = 0;
         // Refill: the natural amount plus max-Gold bonuses, capped at 99; Gold gained on top at the
@@ -815,9 +828,7 @@ impl Game {
         // Temporary cards (Spellcraft spells) leave the hand, and the queue of cards waiting
         // for space; this is not a discard.
         pl.drop_temporary_cards();
-        if self.cfg.experimental_mode {
-            pl.normalize_timewarp_hand_limit(self.cfg.hand_size);
-        }
+        pl.normalize_timewarp_hand_limit(self.cfg.hand_size);
         pl.last_board = pl.board.clone();
         self.fight_when_all_ended();
         Ok(())
@@ -846,9 +857,7 @@ impl Game {
         pl.ended_turn = true;
         pl.chronum_balance = 0;
         pl.drop_temporary_cards();
-        if self.cfg.experimental_mode {
-            pl.normalize_timewarp_hand_limit(self.cfg.hand_size);
-        }
+        pl.normalize_timewarp_hand_limit(self.cfg.hand_size);
         pl.last_board = pl.board.clone();
         self.fight_when_all_ended();
     }

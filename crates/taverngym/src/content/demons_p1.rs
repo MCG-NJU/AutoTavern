@@ -120,7 +120,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 on_event: Some(|c, me, e| {
                     if hero_hit(me, e).is_some() {
                         c.rewind_hero_damage(me.side);
-                        c.add_tavern_turn_bonus(me.side, me.g(), 2 * me.g());
+                        c.add_tavern_turn_bonus(me.side, me.g(), me.g());
                     }
                 }),
                 listens: ev::HERO_DAMAGED,
@@ -213,7 +213,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             Script {
                 on_event: Some(|c, me, e| {
                     if aimed_at_me(c, me, e) {
-                        tavern_this_game(c, me.side, me.g(), me.g());
+                        tavern_this_game(c, me.side, me.g(), 2 * me.g());
                     }
                 }),
                 listens: ev::SPELL_CAST,

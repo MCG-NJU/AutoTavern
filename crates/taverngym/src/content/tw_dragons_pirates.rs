@@ -163,7 +163,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::CardAdded { side, .. } if *side == me.side) {
                         for _ in 0..me.g() {
-                            buff_pirates(c, me.side, 1, 1);
+                            buff_pirates(c, me.side, 2, 3);
                         }
                     }
                 }),
@@ -240,7 +240,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         && db().get(*card).tier >= 4
                     {
                         for _ in 0..me.g() {
-                            buff_pirates(c, me.side, 3, 2);
+                            buff_pirates(c, me.side, 5, 4);
                         }
                     }
                 }),

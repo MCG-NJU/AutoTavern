@@ -1,12 +1,13 @@
-"""Generate the engine card database from the read-only resource bundle.
+"""Generate the engine card database from the versioned snapshot and overlays.
 
 Output: crates/taverngym/data/cards.json (embedded into the Rust engine at compile time).
 Run:    python tools/gen_carddb.py          (write)
         python tools/gen_carddb.py --check  (exit 1 if the committed file is stale)
 
-Two sources for the base table:
+The default build uses tools/snapshots/cards_37.0.2.json.gz and all later overlays.
+Use either option to choose a different base table.
   --bundle DIR (or TAVERNGYM_BUNDLE): build from the read-only resource bundle, then apply
-      the overlays (by default 37.0.2, 37.2 and 37.2.manual: the committed table).
+      the overlays starting at 37.0.2.
   --base FILE: start from an already generated table (normally the committed cards.json)
       and apply only the given overlays on top. No bundle is needed; this is how patches
       after 37.0.2 are added.
@@ -21,11 +22,12 @@ Only game-relevant categories are exported; enchantments, cosmetics, anomalies a
 objects stay in the bundle. Pool membership comes from rules/current_ruleset.json and the
 current views -- never from the raw catalogue alone.
 
-The resource bundle (a content pack compiled from the 253216 client data) is not distributed
-with this repository; to regenerate, point `--bundle DIR` or `TAVERNGYM_BUNDLE` at a copy.
+An overlay can use `renames` to resolve provisional ids in place before other edits.
+Link fields such as `golden` and `normal` use the new ids in the same overlay.
 """
 
 import copy
+import gzip
 import json
 import os
 import re
@@ -37,10 +39,9 @@ BUNDLE = Path(os.environ.get("TAVERNGYM_BUNDLE", ROOT / "content_pack"))
 OUT = ROOT / "crates" / "taverngym" / "data" / "cards.json"
 # Patch overlay (37.0.2) on top of the read-only 253216 / 36.6.1 resource pack.
 OVERLAY = ROOT / "tools" / "overlays" / "37.0.2.json"
-# Overlays applied by default, in order: 37.0.2, then 37.2 (tools/blizzard_cards.py) and its
-# hand-written fixes.
-OVERLAYS = [OVERLAY, ROOT / "tools" / "overlays" / "37.2.json",
-            ROOT / "tools" / "overlays" / "37.2.manual.json"]
+SNAPSHOT = ROOT / "tools" / "snapshots" / "cards_37.0.2.json.gz"
+PATCHES = [OVERLAY.with_name(name) for name in ("37.2.json", "37.2.manual.json", "37.2.2.json")]
+OVERLAYS = [OVERLAY, *PATCHES]
 # CardId keeps the table index in its low 16 bits (crates/taverngym/src/cards.rs).
 MAX_CARDS = 1 << 16
 
@@ -303,6 +304,20 @@ def apply_overlay(db, overlay, touched=None):
         touched = set()
     cards = db["cards"]
     by_id = {c["id"]: c for c in cards}
+    # Resolve preview ids without changing numeric card indices or their order.
+    for old, new in overlay.get("renames", {}).items():
+        if old not in by_id:
+            if new in by_id:
+                continue  # Already applied.
+            raise OverlayError(f"renames: unknown card id {old}")
+        if new in by_id:
+            raise OverlayError(f"renames: duplicate card id {new}")
+        entry = by_id.pop(old)
+        entry["id"] = new
+        by_id[new] = entry
+        if old in touched:
+            touched.remove(old)
+            touched.add(new)
     for card in overlay.get("new_cards", []):
         entry = new_card_entry(card)
         cid = entry["id"]
@@ -388,7 +403,8 @@ def validate(db):
 
 
 def load_base(path):
-    db = json.loads(Path(path).read_text(encoding="utf-8"))
+    raw = Path(path).read_bytes()
+    db = json.loads(gzip.decompress(raw) if str(path).endswith(".gz") else raw)
     if not isinstance(db.get("cards"), list) or "meta" not in db:
         raise OverlayError(f"{path} is not a generated card table")
     return db
@@ -416,10 +432,17 @@ def arg_values(argv, flag):
 def generate(argv):
     """The table text for these arguments (see the module docstring)."""
     global BUNDLE
-    overlays = [Path(p) for p in arg_values(argv, "--overlay")] or OVERLAYS
+    overlays = [Path(p) for p in arg_values(argv, "--overlay")]
     base = arg_values(argv, "--base")
+    if not base and "--bundle" not in argv and "TAVERNGYM_BUNDLE" not in os.environ:
+        base = [SNAPSHOT]
     if base:
         db = load_base(base[-1])
+        # A resolved table no longer contains the preview ids. Replaying the
+        # preview on it would append those provisional cards a second time.
+        if not overlays:
+            patch = db["meta"].get("server_patch")
+            overlays = PATCHES[-1:] if patch in ("37.2", "37.2.2") else PATCHES
         touched = set()
         for path in overlays:
             db = apply_overlay(db, json.loads(path.read_text(encoding="utf-8")), touched)
@@ -433,9 +456,8 @@ def generate(argv):
                 "or start from a generated table with --base FILE)"
             )
         db = build()
-        for path in overlays:
-            if path.exists():
-                db = apply_overlay(db, json.loads(path.read_text(encoding="utf-8")))
+        for path in overlays or OVERLAYS:
+            db = apply_overlay(db, json.loads(path.read_text(encoding="utf-8")))
         db = finish(db)
     return render(validate(db))
 

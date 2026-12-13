@@ -339,7 +339,7 @@ fn evolution_transforms_into_the_pick_at_30_30() {
     let b = &g.players[0].board;
     assert_eq!(b.len(), 2);
     assert_eq!((b[1].eid, b[1].card), (eid, pick));
-    assert_eq!((b[1].atk, b[1].hp), (30, 30));
+    assert_eq!((b[1].atk, b[1].hp), (40, 40));
     assert!(b[0].is_card(id));
     // The pick only stood for the choice.
     assert!(g.players[0].hand.is_empty());

@@ -57,3 +57,24 @@ fn golden_tentacle_and_multiple_smugglers_are_finite() {
     assert_eq!(stats(&g, 0)[0], (before[0].0 + 2, before[0].1 + 11));
     assert_eq!(stats(&g, 0)[1], (before[1].0 + 1, before[1].1 + 10));
 }
+
+#[test]
+fn second_tentacle_completes_a_real_full_board_mission() {
+    let mut g = game(88);
+    set_board(
+        &mut g,
+        0,
+        &["BG37_400_G", T, "BG26_963", "BG31_300", "BG28_590", W],
+    );
+    give(&mut g, 0, "BG34_Giant_585");
+    give(&mut g, 0, T);
+    let a = Action::Play { hand: 1, pos: 5 };
+    assert!(g.legal_mask(0)[a.encode()]);
+    g.apply(0, a).unwrap();
+    let board = &g.players[0].board;
+    assert_eq!(board.len(), 7);
+    assert_eq!(board[1].card, board[5].card);
+    assert!(board[1].temp_atk > 0);
+    assert_eq!(board[1].temp_atk, board[5].temp_atk);
+    assert_eq!(board[1].hp, board[5].hp);
+}

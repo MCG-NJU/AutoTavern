@@ -344,7 +344,9 @@ impl BatchEnv {
             }
         }
         if e.finished.iter().all(|x| *x) {
-            *e = self.fresh(gi, e.index + 1);
+            let mut next = self.fresh(gi, e.index + 1);
+            next.game.inherit_warbands(&e.game);
+            *e = next;
         }
     }
 

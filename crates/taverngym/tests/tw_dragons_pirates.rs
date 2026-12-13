@@ -262,10 +262,10 @@ fn peggy_buffs_pirates_when_a_card_is_added() {
     let mut g = game(8);
     set_board(&mut g, 0, &[PEGGY, BUSKER, DEVILSAUR]);
     give(&mut g, 0, STRIKE_OIL);
-    assert_eq!(stats(&g, 0), vec![(10, 6), (7, 5), (8, 8)]);
+    assert_eq!(stats(&g, 0), vec![(10, 7), (8, 7), (8, 8)]);
     set_board(&mut g, 0, &["BG34_Giant_327_G", BUSKER, DEVILSAUR]);
     give(&mut g, 0, STRIKE_OIL);
-    assert_eq!(stats(&g, 0), vec![(20, 12), (8, 6), (8, 8)]);
+    assert_eq!(stats(&g, 0), vec![(20, 14), (10, 10), (8, 8)]);
 }
 
 #[test]
@@ -393,24 +393,24 @@ fn raider_buffs_pirates_after_a_tier_4_plus_card() {
     play_last(&mut g, 0);
     give(&mut g, 0, STRIKE_OIL);
     play_last(&mut g, 0);
-    assert_eq!(stats(&g, 0), vec![(14, 6), (8, 8), (6, 4)]);
+    assert_eq!(stats(&g, 0), vec![(13, 6), (8, 8), (6, 4)]);
     // Tier 5 minion (a Pirate: it is in play when the effect resolves).
     give(&mut g, 0, PLUNDERER);
     play_last(&mut g, 0);
-    assert_eq!(stats(&g, 0), vec![(17, 8), (8, 8), (9, 6), (18, 7)]);
+    assert_eq!(stats(&g, 0), vec![(18, 10), (8, 8), (11, 8), (20, 9)]);
     // Playing a Raider doesn't trigger itself, only the one already in play.
     give(&mut g, 0, "BG34_PreMadeChamp_065_G");
     play_last(&mut g, 0);
     assert_eq!(
         stats(&g, 0),
-        vec![(20, 10), (8, 8), (12, 8), (21, 9), (31, 14)]
+        vec![(23, 14), (8, 8), (16, 12), (25, 13), (31, 16)]
     );
     // Tier 6 spell (Azerite: +2/+2 twice to all); normal Raider once, golden twice.
     give(&mut g, 0, AZERITE);
     play_last(&mut g, 0);
     assert_eq!(
         stats(&g, 0),
-        vec![(33, 20), (12, 12), (25, 18), (34, 19), (44, 24)]
+        vec![(42, 30), (12, 12), (35, 28), (44, 29), (50, 32)]
     );
 }
 

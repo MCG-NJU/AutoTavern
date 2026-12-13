@@ -147,6 +147,7 @@ impl Game {
             if let Some(p) = p {
                 let st = &mut self.players[p].stats;
                 st.last_deity = out.stats[side].deity_wakes > 0;
+                st.last_combat_summons = out.stats[side].summons;
                 st.last_returned_max = out.stats[side].returned_max as i32;
             }
         }
@@ -295,7 +296,7 @@ fn run(ctx: &mut Ctx, initialize: bool) -> CombatOutcome {
 fn restore_visible_combat_memory(ctx: &mut Ctx) {
     let bird = crate::cardid!("BG26_805");
     for side in 0..2 {
-        ctx.cs[side].beast_atk_aura = ctx.boards[side]
+        ctx.cs[side].bird_atk_aura = ctx.boards[side]
             .iter()
             .filter(|m| crate::cards::db().normal_of(m.card) == bird)
             .map(|m| if m.golden { 2 } else { 1 })

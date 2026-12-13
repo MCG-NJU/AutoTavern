@@ -191,7 +191,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::CardAdded { side, .. } if *side == me.side) {
-                        buff_deity(c, me.side, 4 * me.g(), 5 * me.g());
+                        buff_deity(c, me.side, 5 * me.g(), 5 * me.g());
                     }
                 }),
                 listens: ev::CARD_ADDED,

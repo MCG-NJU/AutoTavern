@@ -641,7 +641,7 @@ fn futurefin_and_stone_age_slab_saturate_stats_instead_of_wrapping() {
             g.apply(0, Action::Buy(0)).unwrap();
             let m = g.players[0].hand[0].item.as_minion().unwrap();
             let expected =
-                ((i64::from(a) + 20) * if golden { 3 } else { 2 }).min(i64::from(i32::MAX)) as i32;
+                ((i64::from(a) + 30) * if golden { 3 } else { 2 }).min(i64::from(i32::MAX)) as i32;
             assert_eq!((m.atk, m.max_hp), (expected, expected));
         }
     }

@@ -1589,7 +1589,7 @@ impl Game {
         let card = s.item.card();
         match &s.item {
             // Cut-rate Crewman: this costs (2).
-            Item::Minion(_) if db().normal_of(card) == crate::cardid!("DBF_136260") => 2,
+            Item::Minion(_) if db().normal_of(card) == crate::cardid!("BG37_238") => 2,
             Item::Minion(_) => self.minion_price(p),
             Item::Spell { .. } => db().get(card).cost,
         }
@@ -1800,6 +1800,7 @@ impl Game {
                 pl.stats.cards_bought += 1;
                 if is_minion {
                     pl.stats.minions_bought += 1;
+                    pl.stats.minions_bought_turn += 1;
                     // Future Fighter: the discount goes to the next Battlecry minion bought.
                     if db().get(card).mech.has(Mech::BATTLECRY)
                         && !pl.stats.battlecry_discounts.is_empty()
