@@ -37,7 +37,7 @@ judgment against a fixed set of tasks.
 | [TavernGym](docs/TAVERNGYM.md) | [TavernBench](docs/TAVERNBENCH.md) |
 | :--- | :--- |
 | A deterministic simulator for complete eight-player games. | A benchmark for reasoning about game decisions and rules. |
-| Game content from patch 37.0.2, with [content coverage](docs/CONTENT.md). | 960 tasks in 40 scenarios across eight categories. |
+| Game content from patch 37.2.2, with [content coverage](docs/CONTENT.md). | 960 tasks in 40 scenarios across eight categories. |
 | Rust engine, Python bindings, single-seat and batched environments. | Prompts, labels, saved states, model answers, scoring and tool-use evaluation. |
 
 This is the code and data release for [*Build, Don't Play: Self-Improving LLM Research Agents
@@ -47,10 +47,11 @@ by Changlian Ma and Limin Wang, Nanjing University and Shanghai AI Laboratory.
 The release includes TavernGym and TavernBench. The trained TavernAgent, its weights and
 training code, and the benchmark item generators are not included.
 
-TavernGym now targets **37.0.2**; see the [patch notes](docs/PATCH_37.0.2.md).
+TavernGym now targets [37.2.2](docs/PATCH_37.2.2.md). Policies trained on 37.0.2
+need an adapter or retraining for the wider observation and larger card vocabulary.
 TavernBench keeps the paper's **36.6.3** tasks, labels, saved states and results unchanged.
 Use the `v1.0.0` release for historical simulator-based reproduction; running the tool-use
-harness with the current engine applies 37.0.2 rules.
+harness with the current engine applies 37.2.2 rules.
 
 ## Quick start
 
@@ -98,7 +99,7 @@ simulator build, model access or API key is required.
 
 ## TavernGym
 
-TavernGym reproduces solo Battlegrounds for client **37.0.2.256589**, server rules **37.0.2**.
+TavernGym reproduces solo Battlegrounds for client **37.2.2.260263**, server rules **37.2.2**.
 It exposes the player-visible state, an exact legal action mask, and seeded save and restore.
 
 | Interface | Use it for |
@@ -107,7 +108,7 @@ It exposes the player-visible state, an exact legal action mask, and seeded save
 | `BattlegroundsEnv` | Connect one learning seat against seven scripted bots. |
 | `BatchEnv` | Step many games together, with any set of controlled seats, including self-play. |
 
-The learning interface provides 245 discrete actions, 3,227 numeric features and 124 card
+The learning interface provides 245 discrete actions, 3,497 numeric features and 124 card
 indices per observation. Rules and lobby settings can be configured explicitly.
 
 [Environment guide](docs/TAVERNGYM.md) · [Architecture](docs/ARCHITECTURE.md) ·
@@ -150,7 +151,8 @@ pip install ".[bench]"
 | [TavernBench](docs/TAVERNBENCH.md) | Dataset layout, labels, scoring, model runners, tool use and reproduction notes. |
 | [Architecture](docs/ARCHITECTURE.md) | Engine structure, interfaces and how the components fit together. |
 | [Content coverage](docs/CONTENT.md) | Implemented minions, heroes, spells, trinkets and other game objects. |
-| [Timewarp](docs/TIMEWARP.md) | The Timewarped Tavern (off by default in 37.0.2; two heroes still visit it). |
+| [Timewarp](docs/TIMEWARP.md) | The Timewarped Tavern, enabled by default on turns 6 and 9. |
+| [Patch 37.2.2](docs/PATCH_37.2.2.md) | Data sources, rules, regression tests and compatibility. |
 
 For development, run `pip install -e ".[test]"` and `pytest`. The Rust crate also works on its
 own with `cargo test --release`.

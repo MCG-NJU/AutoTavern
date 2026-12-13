@@ -1,4 +1,6 @@
-# TavernGym 37.2 update (in progress)
+# TavernGym 37.2 preview
+
+This page describes the intermediate preview. See [37.2.2](PATCH_37.2.2.md) for the current release.
 
 [Back to AutoTavern](../README.md)
 
