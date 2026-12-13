@@ -561,6 +561,8 @@ pub struct Ctx<'g> {
     pub rewind: Option<(Side, i32, i32)>,
     /// A Polarizing Beatboxer echo Magnetization is resolving (no further echoes).
     pub echo_magnetize: bool,
+    /// Only the physical target of the pending Tentacle payout, restored on return.
+    tentacle_temp_target: Option<EntityId>,
     /// The stats a minion just gained (for its `on_stats` hook; negative for a loss).
     pub stat_gain: (i32, i32),
     /// The stats and keywords of the minion being sold (for `on_sell` hooks).
@@ -659,6 +661,7 @@ impl<'g> Ctx<'g> {
             deliver_hid: None,
             rewind: None,
             echo_magnetize: false,
+            tentacle_temp_target: None,
             stat_gain: (0, 0),
             selling: None,
             magnet_play: false,
@@ -1204,10 +1207,18 @@ impl<'g> Ctx<'g> {
             .filter(|m| m.eid != eid && m.alive() && db().normal_of(m.card) == tentacle)
             .map(|m| (m.eid, m.golden))
             .collect();
+        // A Tentacle payout grants attack. Smuggler then grants health to that
+        // same minion, temporarily replacing the source. Without this check two
+        // Tentacles pay each other forever. Keep the health and all other hooks.
+        if self.tentacle_temp_target == Some(eid) && self.src == Some(db().id("BG34_Giant_064")) {
+            return;
+        }
         for (w, golden) in watchers {
             let g = if golden { 2 } else { 1 };
             let prev = self.src.replace(tentacle);
+            let outer = self.tentacle_temp_target.replace(w);
             self.buff_temp(w, g, g);
+            self.tentacle_temp_target = outer;
             self.src = prev;
         }
     }
