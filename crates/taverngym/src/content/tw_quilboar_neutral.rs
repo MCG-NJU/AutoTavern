@@ -31,7 +31,9 @@ fn minor_timewarp(c: &Ctx, f: impl Fn(&CardDef) -> bool) -> Vec<CardId> {
     let lobby = c.g.lobby_races;
     db().iter()
         .filter(|d| d.pools.timewarp && d.normal.is_none() && d.tier == 3)
-        .filter(|d| !d.id.starts_with("BG34_HeroPowerSpell_"))
+        .filter(|d| {
+            !d.id.starts_with("BG34_HeroPowerSpell_") && !d.id.starts_with("BG37_HeroPowerSpell_")
+        })
         .filter(|d| d.tw_types.is_none() || d.tw_types.intersects(lobby))
         .filter(|d| all || script(d.cid).is_some())
         .filter(|d| f(d))
@@ -125,8 +127,8 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Timewarped Nomi: after you play an Elemental, minions in the Tavern get +4/+3
-        // (+8/+6) this game.
+        // Timewarped Nomi: after you play an Elemental, minions in the Tavern get +5/+5
+        // (+10/+10) this game (37.2; +4/+3 before).
         (
             "BG34_Giant_032",
             Script {
@@ -136,7 +138,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         && played.source != me.eid
                         && played.races.intersects(Races::ELEMENTAL)
                     {
-                        tavern_this_game(c, me.side, 4 * me.g(), 3 * me.g());
+                        tavern_this_game(c, me.side, 6 * me.g(), 6 * me.g());
                     }
                 }),
                 listens: ev::PLAYED,
@@ -280,19 +282,22 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Timewarped Nalaa: whenever you cast a spell, give a friendly minion of each type
-        // +4/+3 (+8/+6). Any spell cast from hand counts (Blood Gems too).
+        // Timewarped Nalaa: at end of turn, give a friendly minion of each type +3/+3 (+6/+6),
+        // improved by each Tavern spell you've cast this turn (37.2; one more step each).
         (
             "BG34_Giant_205",
             Script {
-                on_event: Some(|c, me, e| {
-                    if matches!(e, Event::SpellCast { side, .. } if *side == me.side) {
-                        for (t, _) in one_minion_per_type(c, me.side, |_| true) {
-                            c.buff(t, 4 * me.g(), 3 * me.g());
-                        }
+                end_of_turn: Some(|c, me| {
+                    let k = nalaa(c, me.side, me.g());
+                    for (t, _) in one_minion_per_type(c, me.side, |_| true) {
+                        c.buff(t, k, k);
                     }
                 }),
-                listens: ev::SPELL_CAST,
+                shown: Some(|c, sh| {
+                    let k = nalaa(c, sh.side, sh.g());
+                    vec![k, k]
+                }),
+                flags: flag::IMPROVES,
                 ..E
             },
         ),
@@ -313,7 +318,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         (
             "BG34_Giant_306",
             Script {
-                deathrattle: Some(|c, me| gem_bonus(c, me.side, 0, 2 * me.g())),
+                deathrattle: Some(|c, me| gem_bonus(c, me.side, 0, 3 * me.g())),
                 ..E
             },
         ),
@@ -391,15 +396,13 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Timewarped Tipper: end of turn with unspent Gold: +1 (+2) maximum Gold.
+        // Timewarped Tipper: Activate (1): increase your maximum Gold by 1 (2) (37.2).
         (
             "BG34_Giant_604",
             Script {
-                end_of_turn: Some(|c, me| {
-                    if c.player_ref(me.side).is_some_and(|p| p.gold > 0) {
-                        c.add_max_gold(me.side, me.g());
-                    }
-                }),
+                activate: Some((1, TargetSpec::None, |c, me, _| {
+                    c.add_max_gold(me.side, me.g());
+                })),
                 ..E
             },
         ),
@@ -409,7 +412,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         (
             "BG34_Giant_605",
             Script {
-                avenge: Some((4, 4, |c, me| {
+                avenge: Some((3, 3, |c, me| {
                     let own = db().normal_of(me.card);
                     let cands = minor_timewarp(c, |d| d.cost == 1 && d.cid != own);
                     for _ in 0..me.g() {
@@ -462,7 +465,11 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     }
                     let own = db().normal_of(me.card);
                     let cands = minor_timewarp(c, |d| {
-                        d.kind == crate::cards::CardKind::Minion && d.cid != own
+                        d.kind == crate::cards::CardKind::Minion
+                            && d.cid != own
+                            && d.id != "BG37_Giant_895"
+                            && !script(d.cid).is_some_and(|s| s.mission.is_some())
+                            && !d.text.contains("Mission:")
                     });
                     let cards =
                         c.g.rng
@@ -529,13 +536,13 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Timewarped Bloodbinder: start of turn, get 5 (10) Blood Gems that also count as
-        // Tavern spells. The gems carry `TAVERN_GEM` as data; `Ctx::cast_spell` treats such a
-        // gem as a Tavern spell.
+        // Timewarped Bloodbinder: Activate (0): get 5 (10) Blood Gems that also count as
+        // Tavern spells (37.2). The gems carry `TAVERN_GEM` as data; `Ctx::cast_spell` treats
+        // such a gem as a Tavern spell.
         (
             "BG34_PreMadeChamp_076",
             Script {
-                start_of_turn: Some(|c, me| {
+                activate: Some((0, TargetSpec::None, |c, me, _| {
                     for _ in 0..5 * me.g() {
                         c.add_to_hand(
                             me.side,
@@ -545,38 +552,27 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                             },
                         );
                     }
-                }),
+                })),
                 ..E
             },
         ),
-        // Timewarped Bandit: start of turn, discard a spell for this to play 4 (8) Blood Gems on
-        // all your minions. The spell is a random unlocked one in hand; with none, nothing happens.
+        // Timewarped Bandit: Activate (0): discard a card for this to play 4 (8) Blood Gems on
+        // all your minions (37.2; any card, the target is the hand card).
         (
             "BG34_PreMadeChamp_078",
             Script {
-                start_of_turn: Some(|c, me| {
-                    let spells: Vec<EntityId> = c
+                activate: Some((0, TargetSpec::Hand, |c, me, t| {
+                    let ok = c
                         .player_ref(me.side)
-                        .map(|p| {
-                            p.hand
-                                .iter()
-                                .filter(|h| {
-                                    crate::recruit::discardable(h) && h.item.as_minion().is_none()
-                                })
-                                .map(|h| h.hid)
-                                .collect()
-                        })
-                        .unwrap_or_default();
-                    let Some(&hid) = c.g.rng.pick(&spells) else {
-                        return;
-                    };
-                    if crate::recruit::discard_card(c, me.side, hid).is_none() {
+                        .and_then(|p| p.hand.iter().find(|h| h.hid == t))
+                        .is_some_and(crate::recruit::discardable);
+                    if !ok || crate::recruit::discard_card(c, me.side, t).is_none() {
                         return;
                     }
-                    for t in c.friendly(me.side) {
-                        gems_on(c, me.side, t, 4 * me.g());
+                    for m in c.friendly(me.side) {
+                        gems_on(c, me.side, m, 3 * me.g());
                     }
-                }),
+                })),
                 ..E
             },
         ),
@@ -608,4 +604,13 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
     ]
+}
+
+/// Timewarped Nalaa's buff: 3 (6) for each step, one step plus one per Tavern spell cast this
+/// turn.
+fn nalaa(c: &Ctx, side: Side, g: i32) -> i32 {
+    let spells = c
+        .player_ref(side)
+        .map_or(0, |p| p.stats.tavern_spells_cast_turn);
+    spells.saturating_add(1).saturating_mul(3 * g)
 }

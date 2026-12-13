@@ -11,7 +11,7 @@ use crate::engine::{Game, Phase};
 use crate::state::{Item, Minion, Pending};
 use crate::types::{Kw, PlayerId, Races};
 
-pub const MINION_F: usize = 8 + Kw::NAMES.len() + Races::COUNT;
+pub const MINION_F: usize = 8 + Kw::NAMES.len() + Races::COUNT + 2;
 /// Item header: present, is-minion, cost, locked, temporary, Choose-One-combined, frozen
 /// (Tavern: frozen; hand: dies if played this turn, Tomb Turning), kept from last turn
 /// (Tavern), marked (Tavern: Darkmoon Ticket; hand: linked group).
@@ -76,6 +76,14 @@ fn push_minion(f: &mut Vec<f32>, m: Option<&Minion>) {
     }
     for i in 0..Races::COUNT {
         f.push((m.races.0 >> i & 1) as f32);
+    }
+    // Mission (37.2): an open Mission, and how far along it is.
+    match m.mission_state() {
+        Some((progress, goal)) if !m.mission_done => {
+            f.push(1.0);
+            f.push(progress as f32 / goal.max(1) as f32);
+        }
+        _ => f.extend([0.0, 0.0]),
     }
 }
 
@@ -260,7 +268,7 @@ pub fn observe_view(g: &Game, p: PlayerId, all: bool) -> Observation {
             .is_some_and(|m| m.doomed_turn != 0 && m.doomed_turn == g.turn)
     };
     for i in 0..N_HAND {
-        let h = pl.hand.get(i);
+        let h = pl.hand.get(pl.hand_page * N_HAND + i);
         // Playing a hand card costs nothing, and the client reports 0 for a card in hand: the cost
         // float of a hand item is 0 (which the client never fed).
         push_item(

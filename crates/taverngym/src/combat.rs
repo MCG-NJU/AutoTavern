@@ -147,6 +147,7 @@ impl Game {
             if let Some(p) = p {
                 let st = &mut self.players[p].stats;
                 st.last_deity = out.stats[side].deity_wakes > 0;
+                st.last_combat_summons = out.stats[side].summons;
                 st.last_returned_max = out.stats[side].returned_max as i32;
             }
         }
@@ -295,7 +296,7 @@ fn run(ctx: &mut Ctx, initialize: bool) -> CombatOutcome {
 fn restore_visible_combat_memory(ctx: &mut Ctx) {
     let bird = crate::cardid!("BG26_805");
     for side in 0..2 {
-        ctx.cs[side].beast_atk_aura = ctx.boards[side]
+        ctx.cs[side].bird_atk_aura = ctx.boards[side]
             .iter()
             .filter(|m| crate::cards::db().normal_of(m.card) == bird)
             .map(|m| if m.golden { 2 } else { 1 })
@@ -572,7 +573,7 @@ pub fn attack_now(ctx: &mut Ctx, side: Side, attacker: EntityId) {
     else {
         return;
     };
-    ctx.guard(crate::guard::Site::AttackNow, u32::from(card.0));
+    ctx.guard(crate::guard::Site::AttackNow, card.0);
     if let Some(target) = pick_target(ctx, 1 - side) {
         do_attack(ctx, side, attacker, target);
         ctx.resolve_deaths();
@@ -582,9 +583,7 @@ pub fn attack_now(ctx: &mut Ctx, side: Side, attacker: EntityId) {
 /// Resolve one attack: Stealth drops, Rally and "whenever attacks" triggers fire, then both
 /// minions deal damage simultaneously (Cleave also hits the defender's neighbours).
 pub fn do_attack(ctx: &mut Ctx, side: Side, attacker: EntityId, defender: EntityId) {
-    let card = ctx
-        .minion(attacker)
-        .map_or(u32::MAX, |m| u32::from(m.card.0));
+    let card = ctx.minion(attacker).map_or(u32::MAX, |m| m.card.0);
     ctx.guard(crate::guard::Site::Attack, card);
     ctx.cs[side].attacks_made += 1;
     if let Some(m) = ctx.minion_mut(attacker) {
@@ -613,6 +612,12 @@ pub fn do_attack(ctx: &mut Ctx, side: Side, attacker: EntityId, defender: Entity
     }
     let atk_a = a.atk;
     let atk_d = d.atk;
+    // Resilient: the attacked minion takes half of the attacker's hit, rounded up.
+    let hit_d = if d.has(Kw::RESILIENT) {
+        resilient_damage(atk_a)
+    } else {
+        atk_a
+    };
     // Wildfire Elemental: excess damage when it kills the defender (golden: both neighbours).
     static WILDFIRE: std::sync::OnceLock<crate::cards::CardId> = std::sync::OnceLock::new();
     let wf = *WILDFIRE.get_or_init(|| crate::cards::db().id("BGS_126"));
@@ -620,7 +625,7 @@ pub fn do_attack(ctx: &mut Ctx, side: Side, attacker: EntityId, defender: Entity
         let shielded = d.has(Kw::DIVINE_SHIELD) && d.shield_hits > 0;
         (
             a.golden,
-            if shielded { 0 } else { atk_a - d.hp },
+            if shielded { 0 } else { hit_d - d.hp },
             ctx.neighbors(defender),
         )
     });
@@ -636,7 +641,7 @@ pub fn do_attack(ctx: &mut Ctx, side: Side, attacker: EntityId, defender: Entity
     ctx.defer_hits = true;
     let venom = ctx.minion(attacker).is_some_and(|m| m.has(Kw::VENOMOUS));
     ctx.keep_venom = cleave && venom;
-    let mut dealt = ctx.damage(attacker, defender, atk_a);
+    let mut dealt = ctx.damage(attacker, defender, hit_d);
     for n in splash {
         dealt = dealt.saturating_add(ctx.damage(attacker, n, atk_a));
     }
@@ -681,6 +686,16 @@ pub fn do_attack(ctx: &mut Ctx, side: Side, attacker: EntityId, defender: Entity
         for n in adj {
             ctx.damage(attacker, n, excess);
         }
+    }
+}
+
+/// Damage a Resilient minion takes from a hit of `amount` when it is attacked: half,
+/// rounded up (37.2).
+pub fn resilient_damage(amount: i32) -> i32 {
+    if amount <= 0 {
+        amount
+    } else {
+        amount / 2 + amount % 2
     }
 }
 

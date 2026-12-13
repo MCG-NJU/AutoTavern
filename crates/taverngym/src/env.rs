@@ -46,7 +46,9 @@ impl SoloEnv {
     }
 
     pub fn reset(&mut self, seed: u64) {
-        self.game = Game::new(seed, self.cfg.clone());
+        let mut next = Game::new(seed, self.cfg.clone());
+        next.inherit_warbands(&self.game);
+        self.game = next;
         self.advance();
     }
 

@@ -262,10 +262,10 @@ fn peggy_buffs_pirates_when_a_card_is_added() {
     let mut g = game(8);
     set_board(&mut g, 0, &[PEGGY, BUSKER, DEVILSAUR]);
     give(&mut g, 0, STRIKE_OIL);
-    assert_eq!(stats(&g, 0), vec![(10, 6), (5, 3), (8, 8)]);
+    assert_eq!(stats(&g, 0), vec![(10, 7), (8, 7), (8, 8)]);
     set_board(&mut g, 0, &["BG34_Giant_327_G", BUSKER, DEVILSAUR]);
     give(&mut g, 0, STRIKE_OIL);
-    assert_eq!(stats(&g, 0), vec![(20, 12), (6, 4), (8, 8)]);
+    assert_eq!(stats(&g, 0), vec![(20, 14), (10, 10), (8, 8)]);
 }
 
 #[test]
@@ -297,45 +297,30 @@ fn sailor_adds_pirates_to_each_refresh() {
 }
 
 #[test]
-fn collector_cleaves_and_shields_with_four_goldens() {
-    let mut g = game(9);
-    let golden_busker = "BG34_Giant_001_G";
-    set_board(
-        &mut g,
-        0,
-        &[COLLECTOR, golden_busker, golden_busker, golden_busker],
-    );
-    set_board(&mut g, 1, &[DEVILSAUR]);
-    assert!(g.players[0].board[0].has(Kw::CLEAVE));
-    let col = g.players[0].board[0].eid;
-    let foe = g.players[1].board[0].eid;
-    {
+fn collector_cleaves_and_shields_with_another_golden() {
+    // 37.2: "Rally: If you control another Golden minion, gain Divine Shield" (four Golden
+    // minions, itself included, before).
+    let shielded = |board: &[&str]| {
+        let mut g = game(9);
+        set_board(&mut g, 0, board);
+        set_board(&mut g, 1, &[DEVILSAUR]);
+        assert!(g.players[0].board[0].has(Kw::CLEAVE));
+        let col = g.players[0].board[0].eid;
+        let foe = g.players[1].board[0].eid;
         let mut c = combat_ctx(&mut g);
         run_rally(&mut c, 0, col, foe);
-        assert!(
-            !c.minion(col).unwrap().has(Kw::DIVINE_SHIELD),
-            "only 3 Golden"
-        );
-    }
-    // A Golden Collector counts itself.
-    set_board(
-        &mut g,
-        0,
-        &[
-            "BG34_Giant_680_G",
-            golden_busker,
-            golden_busker,
-            golden_busker,
-        ],
-    );
-    let col = g.players[0].board[0].eid;
-    let mut c = combat_ctx(&mut g);
-    run_rally(&mut c, 0, col, foe);
-    assert!(c.minion(col).unwrap().has(Kw::DIVINE_SHIELD));
+        c.minion(col).unwrap().has(Kw::DIVINE_SHIELD)
+    };
+    let golden_busker = "BG34_Giant_001_G";
+    assert!(!shielded(&[COLLECTOR, BUSKER, BUSKER]), "no Golden minion");
+    assert!(shielded(&[COLLECTOR, BUSKER, golden_busker]));
+    // A Golden Collector doesn't count itself.
+    assert!(!shielded(&["BG34_Giant_680_G", BUSKER]));
+    assert!(shielded(&["BG34_Giant_680_G", golden_busker]));
 }
 
 #[test]
-fn duskmaw_and_prismscale_avenge() {
+fn duskmaw_avenges_and_prismscale_casts_azerite_at_the_end_of_turn() {
     let mut g = game(10);
     set_board(
         &mut g,
@@ -352,35 +337,51 @@ fn duskmaw_and_prismscale_avenge() {
         assert_eq!(st(&c, ids[0]), (12, 18));
         assert_eq!(st(&c, ids[1]), (14, 16));
         assert_eq!(st(&c, ids[2]), (8, 8));
-        assert_eq!(c.player_ref(0).unwrap().hand.len(), 0, "Avenge (2)");
         c.destroy(ids[3]);
         c.resolve_deaths();
         assert_eq!(st(&c, ids[0]), (18, 22));
     }
-    assert_eq!(hand_count(&g, 0, AZERITE), 1);
+    assert_eq!(
+        hand_count(&g, 0, AZERITE),
+        0,
+        "Prismscale no longer gives one (37.2)"
+    );
 
-    // Golden: +12/+8 and 2 Azerite Empowerments.
+    // Prismscale (37.2): at the end of your turn, cast Azerite Empowerment (+2/+2 twice to
+    // your minions) twice; Golden four times.
+    for (id, casts) in [(PRISMSCALE, 2), ("BG34_PreMadeChamp_022_G", 4)] {
+        let mut g = game(10);
+        set_board(&mut g, 0, &[id, DEVILSAUR]);
+        let before = stats(&g, 0);
+        g.apply(0, Action::EndTurn).unwrap();
+        let v = 4 * casts;
+        assert_eq!(
+            stats(&g, 0),
+            before
+                .iter()
+                .map(|(a, h)| (a + v, h + v))
+                .collect::<Vec<_>>(),
+            "{id}"
+        );
+    }
+    // Golden Duskmaw: +12/+8 per Avenge.
     let mut g = game(10);
     set_board(
         &mut g,
         0,
-        &[
-            "BG34_PreMadeChamp_020_G",
-            "BG34_PreMadeChamp_022_G",
-            DEVILSAUR,
-            DEVILSAUR,
-        ],
+        &["BG34_PreMadeChamp_020_G", DEVILSAUR, DEVILSAUR],
     );
     let ids: Vec<u32> = g.players[0].board.iter().map(|m| m.eid).collect();
-    {
-        let mut c = combat_ctx(&mut g);
-        c.destroy(ids[3]);
-        c.destroy(ids[2]);
-        c.resolve_deaths();
-        // Two deaths: Avenge (1) twice.
-        assert_eq!(c.minion(ids[0]).map(|m| (m.atk, m.hp)), Some((36, 44)));
-    }
-    assert_eq!(hand_count(&g, 0, AZERITE), 2);
+    let before = g.players[0].board[0].clone();
+    let mut c = combat_ctx(&mut g);
+    c.destroy(ids[2]);
+    c.destroy(ids[1]);
+    c.resolve_deaths();
+    assert_eq!(
+        c.minion(ids[0]).map(|m| (m.atk, m.hp)),
+        Some((before.atk + 24, before.hp + 16)),
+        "two deaths: Avenge (1) twice"
+    );
 }
 
 #[test]
@@ -392,24 +393,24 @@ fn raider_buffs_pirates_after_a_tier_4_plus_card() {
     play_last(&mut g, 0);
     give(&mut g, 0, STRIKE_OIL);
     play_last(&mut g, 0);
-    assert_eq!(stats(&g, 0), vec![(14, 6), (8, 8), (4, 2)]);
+    assert_eq!(stats(&g, 0), vec![(13, 6), (8, 8), (6, 4)]);
     // Tier 5 minion (a Pirate: it is in play when the effect resolves).
     give(&mut g, 0, PLUNDERER);
     play_last(&mut g, 0);
-    assert_eq!(stats(&g, 0), vec![(17, 8), (8, 8), (7, 4), (18, 7)]);
+    assert_eq!(stats(&g, 0), vec![(18, 10), (8, 8), (11, 8), (20, 9)]);
     // Playing a Raider doesn't trigger itself, only the one already in play.
     give(&mut g, 0, "BG34_PreMadeChamp_065_G");
     play_last(&mut g, 0);
     assert_eq!(
         stats(&g, 0),
-        vec![(20, 10), (8, 8), (10, 6), (21, 9), (31, 14)]
+        vec![(23, 14), (8, 8), (16, 12), (25, 13), (31, 16)]
     );
     // Tier 6 spell (Azerite: +2/+2 twice to all); normal Raider once, golden twice.
     give(&mut g, 0, AZERITE);
     play_last(&mut g, 0);
     assert_eq!(
         stats(&g, 0),
-        vec![(33, 20), (12, 12), (23, 16), (34, 19), (44, 24)]
+        vec![(42, 30), (12, 12), (35, 28), (44, 29), (50, 32)]
     );
 }
 

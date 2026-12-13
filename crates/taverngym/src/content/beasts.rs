@@ -29,9 +29,9 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Treasure Parrot: once this deals 35 damage, get 1 (2) Golden Touch. Fires once; a
+        // Treasure Parrot: once this deals 30 damage, get 1 (2) Golden Touch. Fires once; a
         // golden made from Parrots can fire again, starting from the unfired copy closest
-        // to 35.
+        // to 30.
         (
             "BG36_763",
             Script {
@@ -39,7 +39,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     g.counter = parts
                         .iter()
                         .map(|m| m.counter)
-                        .filter(|c| *c < 35)
+                        .filter(|c| *c < 30)
                         .max()
                         .unwrap_or(0);
                 }),
@@ -52,13 +52,13 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     }
                     let before = c.minion(me.eid).map(|m| m.counter).unwrap_or(0);
                     let after = c.counter_perm(me.side, me.eid, *amount);
-                    if before < 35 && after >= 35 {
+                    if before < 30 && after >= 30 {
                         give_n(c, me.side, "BG28_830", me.g() as usize);
                     }
                 }),
                 listens: ev::DAMAGED,
-                // "Once this deals 35 damage, get a Golden Touch. (35 left!)"
-                shown: Some(|_, sh| vec![35, (35 - sh.counter()).max(0)]),
+                // "Once this deals 30 damage, get a Golden Touch. (30 left!)"
+                shown: Some(|_, sh| vec![30, (30 - sh.counter()).max(0)]),
                 ..E
             },
         ),
@@ -106,8 +106,9 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Lurking Leviathan: whenever you summon a Beast, give it +3 (+6) Attack and improve
-        // this permanently: each improvement adds the base amount again (+3, +6, +9...).
+        // Lurking Leviathan: whenever you summon a Beast, give it +2 (+4) Attack and improve
+        // this permanently: each improvement adds the base amount again (+2, +4, +6...; 37.2,
+        // +3 (+6) before).
         (
             "BG35_602",
             Script {
@@ -127,7 +128,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 }),
                 listens: ev::SUMMONED,
                 flags: flag::IMPROVES,
-                // "Whenever you summon a Beast, give it +3 Attack and improve this
+                // "Whenever you summon a Beast, give it +2 Attack and improve this
                 // permanently."
                 shown: Some(|_, sh| vec![3 * (sh.g().saturating_add(sh.counter()))]),
                 ..E

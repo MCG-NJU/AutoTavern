@@ -65,6 +65,13 @@ pub struct Minion {
     pub triple_reward: bool,
     /// Generic per-instance script counter ("improve this", countdowns).
     pub counter: i32,
+    /// Mission progress toward the goal in its script (`Script::mission`, 37.2), capped
+    /// at the goal; `Ctx::mission_progress` advances it.
+    #[serde(default)]
+    pub mission: i32,
+    /// The Mission is complete and its one-time reward was given.
+    #[serde(default)]
+    pub mission_done: bool,
     /// State of this minion's Dark Gift (Steady Growth stage, Affinity / Replication turns).
     #[serde(default)]
     pub gift_data: i32,
@@ -151,6 +158,8 @@ impl Minion {
             pool_parts: Vec::new(),
             triple_reward: d.is_golden(),
             counter: 0,
+            mission: 0,
+            mission_done: false,
             gift_data: 0,
             first_play_reward_used: false,
             pbonus_atk: 0,
@@ -180,6 +189,13 @@ impl Minion {
             gained_dr: Vec::new(),
             mods: Vec::new(),
         }
+    }
+
+    /// Mission progress (37.2): (progress, goal), or None for a card without a Mission.
+    pub fn mission_state(&self) -> Option<(i32, i32)> {
+        crate::script::script(self.card)
+            .and_then(|s| s.mission)
+            .map(|(goal, _)| (self.mission, goal))
     }
 
     pub fn attachment_data_at(&self, index: usize) -> i32 {
@@ -444,6 +460,8 @@ pub struct HandCard {
     /// Tier (Faelin).
     #[serde(default)]
     pub held_gold: i32,
+    #[serde(default)]
+    pub timewarp_scroll: bool,
 }
 
 /// The most Secrets a player can have in play (a rule of the game; the observation has a
@@ -525,6 +543,8 @@ pub struct PlayerStats {
     pub cards_discarded: i32,
     pub golden_played: i32,
     pub minions_bought: i32,
+    #[serde(default)]
+    pub minions_bought_turn: i32,
     pub cards_bought: i32,
     pub minions_sold: i32,
     pub gold_spent_total: i32,
@@ -536,6 +556,11 @@ pub struct PlayerStats {
     /// (the bonus's Health part).
     #[serde(default)]
     pub undead_hp: i32,
+    /// Stats your Beasts have this game (Goldrinn, 37.2).
+    #[serde(default)]
+    pub beast_atk: i32,
+    #[serde(default)]
+    pub beast_hp: i32,
     pub beetle_atk: i32,
     pub beetle_hp: i32,
     pub eternal_knight_deaths: i32,
@@ -605,8 +630,24 @@ pub struct PlayerStats {
     #[serde(default)]
     pub last_deity: bool,
     #[serde(default)]
+    pub last_combat_summons: u16,
+    #[serde(default)]
     pub last_returned_max: i32,
     pub damage_taken_outside_combat: i32,
+    /// Damage your hero has taken this game (37.2 Pain Promoter).
+    #[serde(default)]
+    pub hero_damage_taken: i32,
+    /// "Minions in the Tavern from Tier 3 and below have +a/+h this game" (Void Pup Trainer).
+    #[serde(default)]
+    pub tavern_low_atk: i32,
+    #[serde(default)]
+    pub tavern_low_hp: i32,
+    /// Ancestral Automatons summoned this game.
+    #[serde(default)]
+    pub automatons_summoned: i32,
+    /// Discounts of the next Battlecry minions you buy, the next one first (Future Fighter).
+    #[serde(default)]
+    pub battlecry_discounts: Vec<i32>,
     pub spell_discount_next: i32,
     /// Spells cast this turn (reset at turn start).
     pub spells_cast_turn: i32,
@@ -932,6 +973,9 @@ pub struct Player {
     /// Only direct Timewarp purchases may extend the hand.
     #[serde(default)]
     pub timewarp_hand_limit: usize,
+    /// Page visible to the flat ten-slot policy, if a Timewarp expands this hand.
+    #[serde(default)]
+    pub hand_page: usize,
     /// Improvement levels of non-minion cards ("improve this" on Rewards...).
     #[serde(default)]
     pub levels: Vec<(CardId, i32)>,
@@ -956,6 +1000,8 @@ pub struct Player {
     /// Targets of unresolved transforming Discovers, in pending-menu stack order.
     #[serde(default)]
     pub discover_targets: Vec<(CardId, EntityId)>,
+    #[serde(default)]
+    pub previous_warband: Vec<(CardId, i32, i32, Kw)>,
     /// The minions wearing hats of Asher the Haberdasher, one entry per +1/+1 hat: a hat
     /// passes to a friendly minion when its wearer is sold (`Ctx::pass_hats`).
     #[serde(default)]
@@ -1038,6 +1084,9 @@ pub struct Player {
 
 impl Player {
     pub fn normalize_timewarp_hand_limit(&mut self, base: usize) {
+        self.hand_page = self
+            .hand_page
+            .min(self.hand.len().saturating_sub(1) / crate::actions::N_HAND);
         self.timewarp_hand_limit = if self.hand.len() > base {
             self.hand.len()
         } else {
@@ -1104,6 +1153,7 @@ impl Player {
             counters: Vec::new(),
             cube_sources: Vec::new(),
             discover_targets: Vec::new(),
+            previous_warband: Vec::new(),
             hats: Vec::new(),
             quests: Vec::new(),
             rewards: Vec::new(),
@@ -1119,6 +1169,7 @@ impl Player {
             chronum_granted_turn: 0,
             buddy_button: None,
             timewarp_hand_limit: 0,
+            hand_page: 0,
             triples_held: false,
             ended_turn: false,
             last_opponent: None,

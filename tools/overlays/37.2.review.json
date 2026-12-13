@@ -1,0 +1,351 @@
+{
+ "texts": {
+  "BG20_HERO_283p_t1": {
+   "table": "In 1 turn, get a random 1-Cost Tavern spell. (1 turn left!)",
+   "library": "In 1 turn, get a random 1-Cost Tavern spell. ( (turn, turns) left!)"
+  },
+  "BG24_003_G": {
+   "table": "At the end of your turn, give your Dragons +1 Attack and improve this.",
+   "library": "At the end of your turn, give your Dragons + /+ and improve this."
+  },
+  "BG28_503": {
+   "table": "Give a minion +3 Health and Taunt.",
+   "library": "Give a minion + Health and Taunt. Give a minion + /+ and Taunt."
+  },
+  "BG31_148_G": {
+   "table": "Battlecry: Give your other minions +6/+4. (Improved by each different Bonus Keyword in your warband!)",
+   "library": "Battlecry: Give your other minions + /+ . Repeat for each different Bonus Keyword in your warband."
+  },
+  "BG31_301_G": {
+   "table": "Battlecry: Trigger a friendly minion's end of turn effects twice (except Young Murk-Eye).",
+   "library": "Activate ( ): Trigger another friendly minion's end of turn effects twice."
+  },
+  "BG33_811": {
+   "table": "Give four friendly minions +4 Health.",
+   "library": "Give four friendly minions + Health. Give four friendly minions + /+ ."
+  },
+  "BG33_812": {
+   "table": "Give four friendly minions +4 Attack.",
+   "library": "Give four friendly minions + Attack. Give four friendly minions + /+ ."
+  },
+  "BG34_Giant_583_G": {
+   "table": "At the start of your turn, consume the Demon to the right to gain twice its stats and 6 Gold.",
+   "library": "Activate ( ): Consume another friendly minion to gain double its stats and 6 Gold."
+  },
+  "BG34_PreMadeChamp_076_G": {
+   "table": "At the start of your turn, get 10 Blood Gems. They also count as Tavern spells.",
+   "library": "Activate ( ): Get 10 Blood Gems. They also count as Tavern spells."
+  },
+  "BG34_PreMadeChamp_078_G": {
+   "table": "At the start of your turn, discard a spell for this to play 8 Blood Gems on all your minions.",
+   "library": "Activate ( ): Discard a card for this to play 8 Blood Gems on all your minions."
+  },
+  "BGDUO_115": {
+   "table": "After the first time this is sold, Pass it.",
+   "library": "After the first time this is sold, Pass it. After the first time this is sold, Pass it. (Has been sold.)"
+  },
+  "BGDUO_115_G": {
+   "table": "After the first time this is sold, Pass it.",
+   "library": "After the first time this is sold, Pass it. After the first time this is sold, Pass it. (Has been sold.)"
+  }
+ },
+ "from_patch_notes": {
+  "BG23_HERO_201p": "Once you have space each combat, summon a 2/2 Tentacle with Taunt. (Gains +1/+1 after you sell a minion!)",
+  "BG24_003": "At the end of your turn, give your Dragons +2/+2 and improve this.",
+  "BG28_814": "Give a friendly minion \"At the end of your turn, gain +3/+3.\"",
+  "BG31_148": "Battlecry: Give your other minions +3/+2. Repeat for each different Bonus Keyword in your warband.",
+  "BG31_301": "Activate (1): Trigger another friendly minion's end of turn effects.",
+  "BG33_817": "Give your minions with Divine Shield +4 Attack.",
+  "BG34_950": "Activate (0): Give the next minion you buy this turn +20/+20 and double its stats.",
+  "BG34_Giant_201": "Whenever every third friendly Timewarped Boar dies, get a random Golden Beast. (0 left!)",
+  "BG34_Giant_300": "After your hero takes damage, rewind it and give your Demons +2 Health.",
+  "BG34_Giant_306": "Deathrattle: Your Blood Gems give an extra +2 Health this game.",
+  "BG34_Giant_583": "Activate (0): Consume another friendly minion to gain its stats and 3 Gold.",
+  "BG34_PreMadeChamp_013": "After you spend 7 Gold, give minions in the Tavern +3/+3 this game. (7 Gold left!)",
+  "BG34_PreMadeChamp_076": "Activate (0): Get 5 Blood Gems. They also count as Tavern spells.",
+  "BG34_PreMadeChamp_078": "Activate (0): Discard a card for this to play 4 Blood Gems on all your minions.",
+  "BG35_149": "Give a minion +2/+2. Give your Murlocs +2/+2.",
+  "BG35_602": "Whenever you summon a Beast, give it +2 Attack and improve this permanently.",
+  "DBF_134587": "After you spend 5 Gold, gain a random Bonus Keyword until next turn. (5 left!)",
+  "DBF_135222": "Give a minion +6/+6. If it's an Elemental, also give it Divine Shield until next turn.",
+  "DBF_135223": "Give a minion +3/+3. If it's an Elemental, also give it Taunt until next turn.",
+  "DBF_135224": "Give a minion +4/+4. If it's an Elemental, also give it Reborn until next turn.",
+  "DBF_135225": "Give a minion +5/+5. If it's an Elemental, also give it Windfury until next turn.",
+  "DBF_135242": "Activate (0): Destroy another friendly Undead to gain 2 Gold.",
+  "DBF_135479": "Activate (0): Choose a Tavern spell in your hand that gives stats. It gives an extra +3/+3.",
+  "DBF_135904": "Whenever you spend 5 Gold, this plays a Blood Gem on all your Quilboar. (5 Gold left!)",
+  "DBF_135962": "Activate (0): Sell a friendly minion to gain its Bonus Keywords and stats.",
+  "DBF_135981": "Reborn Activate (0): Discard a card to give your left-most Aberration Reborn until next turn.",
+  "DBF_136015": "Give your Dragons \"At the end of your turn, gain +2/+2.\"",
+  "DBF_136016": "Activate (0): Destroy another friendly minion to gain \"Deathrattle: Summon that minion\" until next turn.",
+  "DBF_136018": "Activate (0): Get a plain copy of a random friendly minion (except Timewarped minions).",
+  "DBF_136053": "Activate (0): Give another minion 2 random Bonus Keywords until next turn.",
+  "DBF_136067": "Activate (0): Discover a 2-Cost card from the Major Timewarp.",
+  "DBF_136070": "Choose a minion. Cast 2 random Tavern spells (targeting it if possible).",
+  "DBF_136104": "Your Beasts have +1/+1 this game (wherever they are).",
+  "DBF_136135": "Battlecry and Activate (0): This plays 2 Blood Gems on all your other minions.",
+  "DBF_136230": "Activate (0): Get 3 Tavern Dish Bananas.",
+  "DBF_136264": "Reborn Activate (0): Discard a card to give your left-most Aberration Reborn.",
+  "DBF_136407": "Activate (3): Trigger all friendly end of turn effects.",
+  "DBF_136443": "Activate (0): Choose a minion in the Tavern. Consume it to gain its Bonus Keywords and stats.",
+  "DBF_136445": "Activate (0): Cast Echoing Roar on this and another friendly minion.",
+  "EBG_Spell_014": "Give a minion +4 Attack."
+ },
+ "renumbered_zh": {
+  "BG28_814": "使一个友方随从获得“在你的回合结束时，获得+3/+3。”",
+  "BG33_817": "使你具有圣盾的随从获得+4 攻击力。",
+  "BG34_Giant_300": "在你的英雄受到伤害后，回溯该伤害并使你的恶魔获得+2生命值。",
+  "BG34_PreMadeChamp_013": "在你花掉7枚铸币后，使酒馆中的随从在本局对战中获得+3/+3。（还剩7枚！）",
+  "BG35_602": "每当你召唤野兽时，使其获得+2攻击力并永久提升此效果。"
+ },
+ "dropped_zh": {
+  "BG23_HERO_201p": "在战斗中，当你有空位时，召唤一条2/2并具有嘲讽的触须。（在你出售一个随从后获得+1/+1！）",
+  "BG24_003": "在你的回合结束时，使你的龙获得+1攻击力并提升此效果。",
+  "BG31_148": "战吼：使你的其他随从获得+3/+2。（你的战队中每有一个不同的额外关键词都会提升！）",
+  "BG31_301": "战吼：触发一个友方随从的回合结束效果（小瞎眼除外）。",
+  "BG31_871_G": "在你施放一个酒馆法术后，另一个友方恶魔会吞食酒馆中的一个随从以获得其双倍属性值。",
+  "BG34_950": "在你购买一个随从后，使其获得+20/+20并使其属性值翻倍。（每回合一次。）",
+  "BG34_Giant_583": "在你的回合开始时，吞食本随从右边的恶魔以获得其属性值以及3枚铸币。",
+  "BG34_PreMadeChamp_076": "在你的回合开始时，获取5张视为酒馆法术的鲜血宝石。",
+  "BG34_PreMadeChamp_078": "在你的回合开始时，弃掉一张法术牌，以使本随从对你的所有随从各使用4张鲜血宝石。"
+ },
+ "made_up_goldens": [
+  "BGDUO33_140_G",
+  "BGDUO33_150_G",
+  "DBF_134534"
+ ],
+ "held_pool_adds": {
+  "hero": [
+   {
+    "id": "BG22_HERO_007",
+    "name": "Queen Azshara"
+   },
+   {
+    "id": "BG23_HERO_304",
+    "name": "Lady Vashj"
+   }
+  ],
+  "spell": [
+   {
+    "id": "BG28_606",
+    "name": "Spitescale Special"
+   },
+   {
+    "id": "BG28_814",
+    "name": "Echoing Roar"
+   },
+   {
+    "id": "BG32_815",
+    "name": "Shifting Tide"
+   },
+   {
+    "id": "BG33_817",
+    "name": "Sanctify"
+   },
+   {
+    "id": "BG35_149",
+    "name": "Deepwater Clan"
+   },
+   {
+    "id": "BG35_922",
+    "name": "Queen's Command"
+   },
+   {
+    "id": "EBG_Spell_014",
+    "name": "Pointy Arrow"
+   }
+  ],
+  "trinket": [
+   {
+    "id": "BG30_MagicItem_422",
+    "name": "Lorewalker Scroll"
+   },
+   {
+    "id": "BG30_MagicItem_422t",
+    "name": "Lorewalker Scroll"
+   },
+   {
+    "id": "BG30_MagicItem_917",
+    "name": "Rusty Trident"
+   },
+   {
+    "id": "BG30_MagicItem_919",
+    "name": "Nazjatar Postcard"
+   },
+   {
+    "id": "BG30_MagicItem_920",
+    "name": "Spitescale Sushi Roll"
+   },
+   {
+    "id": "BG30_MagicItem_999",
+    "name": "Fancy Spellbook"
+   },
+   {
+    "id": "BG32_MagicItem_300",
+    "name": "Putricide Sticker"
+   },
+   {
+    "id": "BG32_MagicItem_803",
+    "name": "Macaw Portrait"
+   },
+   {
+    "id": "BG32_MagicItem_920",
+    "name": "Thaumaturgist Portrait"
+   },
+   {
+    "id": "BG32_MagicItem_922",
+    "name": "Charming Panpipes"
+   },
+   {
+    "id": "BG32_MagicItem_930",
+    "name": "Archaic Scroll"
+   },
+   {
+    "id": "BG32_MagicItem_931",
+    "name": "Azsharan Statuette"
+   },
+   {
+    "id": "BG35_MagicItem_920",
+    "name": "Bubble Crown"
+   },
+   {
+    "id": "BG35_MagicItem_923",
+    "name": "Bewitched Ribbon"
+   },
+   {
+    "id": "BG35_MagicItem_924",
+    "name": "Groundbreaker Portrait"
+   },
+   {
+    "id": "BG36_MagicItem_305",
+    "name": "Rune of Transmutation"
+   },
+   {
+    "id": "BG36_MagicItem_361",
+    "name": "Myrmidon Sticker"
+   },
+   {
+    "id": "BG36_MagicItem_362",
+    "name": "Cyclist Portrait"
+   }
+  ],
+  "timewarp": [
+   {
+    "id": "BG34_Giant_035",
+    "name": "Timewarped Glowscale"
+   },
+   {
+    "id": "BG34_Giant_035_G",
+    "name": "Timewarped Glowscale"
+   },
+   {
+    "id": "BG34_Giant_210",
+    "name": "Timewarped Commander"
+   },
+   {
+    "id": "BG34_Giant_210_G",
+    "name": "Timewarped Commander"
+   },
+   {
+    "id": "BG34_Giant_211",
+    "name": "Timewarped Pashmar"
+   },
+   {
+    "id": "BG34_Giant_211_G",
+    "name": "Timewarped Pashmar"
+   },
+   {
+    "id": "BG34_Giant_212",
+    "name": "Timewarped Archer"
+   },
+   {
+    "id": "BG34_Giant_212_G",
+    "name": "Timewarped Archer"
+   },
+   {
+    "id": "BG34_Giant_304",
+    "name": "Timewarped Sapper"
+   },
+   {
+    "id": "BG34_Giant_304_G",
+    "name": "Timewarped Sapper"
+   },
+   {
+    "id": "BG34_Giant_322",
+    "name": "Timewarped Pioneer"
+   },
+   {
+    "id": "BG34_Giant_322_G",
+    "name": "Timewarped Pioneer"
+   },
+   {
+    "id": "BG34_Giant_323",
+    "name": "Timewarped Secretary"
+   },
+   {
+    "id": "BG34_Giant_323_G",
+    "name": "Timewarped Secretary"
+   },
+   {
+    "id": "BG34_Giant_324",
+    "name": "Timewarped Summoner"
+   },
+   {
+    "id": "BG34_Giant_324_G",
+    "name": "Timewarped Summoner"
+   },
+   {
+    "id": "BG34_Giant_325",
+    "name": "Timewarped Riplash"
+   },
+   {
+    "id": "BG34_Giant_325_G",
+    "name": "Timewarped Riplash"
+   },
+   {
+    "id": "BG34_Giant_362",
+    "name": "Timewarped Goldrinn"
+   },
+   {
+    "id": "BG34_Giant_362_G",
+    "name": "Timewarped Goldrinn"
+   },
+   {
+    "id": "BG34_Giant_585",
+    "name": "Timewarped Vaelastrasz"
+   },
+   {
+    "id": "BG34_Giant_585_G",
+    "name": "Timewarped Vaelastrasz"
+   },
+   {
+    "id": "BG34_Giant_678",
+    "name": "Timewarped Lava Lurker"
+   },
+   {
+    "id": "BG34_Giant_678_G",
+    "name": "Timewarped Lava Lurker"
+   },
+   {
+    "id": "BG34_PreMadeChamp_058",
+    "name": "Timewarped Siren"
+   },
+   {
+    "id": "BG34_PreMadeChamp_058_G",
+    "name": "Timewarped Siren"
+   },
+   {
+    "id": "BG34_Treasure_610",
+    "name": "Timewarped Scroll"
+   },
+   {
+    "id": "BG34_Treasure_950",
+    "name": "Timewarped Special"
+   },
+   {
+    "id": "BG34_Treasure_966",
+    "name": "Timewarped Thief"
+   }
+  ]
+ }
+}

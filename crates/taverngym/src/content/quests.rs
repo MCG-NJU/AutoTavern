@@ -846,7 +846,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 start_of_turn: Some(|c, me| {
                     let v = c.card_data(me.side, me.card);
                     if v > 0 {
-                        c.give_card(me.side, CardId((v - 1) as u16));
+                        c.give_card(me.side, CardId((v - 1) as u32));
                     }
                 }),
                 ..E
@@ -1530,7 +1530,8 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 start_of_turn: Some(|c, me| {
                     let tier = c.tier(me.side);
                     for _ in 0..5 {
-                        let Some(s) = c.random_spell(|d| d.tier <= tier) else {
+                        let Some(s) = c.random_spell(|d| d.tier <= tier && d.id != "BG37_901")
+                        else {
                             return;
                         };
                         let spec = effect_target_spec(s).unwrap_or(TargetSpec::None);

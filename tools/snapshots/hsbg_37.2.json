@@ -1,0 +1,4070 @@
+{
+ "meta": {
+  "source": "https://hsbg.cards/patch-notes/37.2",
+  "fetched": "2026-11-30"
+ },
+ "cards": {
+  "Bananarama": {
+   "section": "Hero Updates",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "At the start of each turn, get 2 Tavern Dish Bananas and give everyone else one."
+  },
+  "Vanessa the Ringleader": {
+   "section": "New Heroes",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null
+  },
+  "Strategic Edge": {
+   "section": "New Heroes",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a Tier 1 minion. (Improved by each minion you've bought this turn!)"
+  },
+  "Eternus": {
+   "section": "New Heroes",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null
+  },
+  "Dawn of the Infinite": {
+   "section": "New Heroes",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Skip your first turn to visit the Major Timewarp instead. Lock cards you buy until you spend 45 Gold. (45 left!)"
+  },
+  "Diremuck Forager": {
+   "section": "Functionality Update",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 4,
+   "hp": 5,
+   "text": "Once you have space each combat, summon the highest-Attack Murloc from your hand for this combat only."
+  },
+  "Sharptooth Snapper": {
+   "section": "Functionality Update",
+   "tier": 2,
+   "types": "Beast",
+   "atk": 3,
+   "hp": 3,
+   "text": "Once you have space each combat, summon a 3/1 Beast. It attacks immediately."
+  },
+  "Automaton Portrait": {
+   "section": "Functionality Update",
+   "tier": null,
+   "types": "Mech",
+   "atk": null,
+   "hp": null,
+   "text": "Once you have space each combat, summon an Ancestral Automaton."
+  },
+  "Boom Controller": {
+   "section": "Functionality Update",
+   "tier": null,
+   "types": "Mech",
+   "atk": null,
+   "hp": null,
+   "text": "Once you have space, summon an exact copy of your first Mech that died each combat."
+  },
+  "Crocheted Sungill": {
+   "section": "Functionality Update",
+   "tier": null,
+   "types": "Murloc",
+   "atk": null,
+   "hp": null,
+   "text": "Start of Combat: Give the highest-Health minion from your hand +4/+4. Once you have space, summon it for this combat only."
+  },
+  "Twin Sky Lanterns": {
+   "section": "Functionality Update",
+   "tier": null,
+   "types": "Undead, Murloc",
+   "atk": null,
+   "hp": null,
+   "text": "Once you have space, summon a copy of the first minion you summon each combat."
+  },
+  "Frostwolf Fervor": {
+   "section": "Functionality Update",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Once you have space each combat, summon a copy of your highest-Attack minion. (Unlocks on Turn 7.)"
+  },
+  "Lock and Load": {
+   "section": "Functionality Update",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Remove a minion in the Tavern. Once you have space next combat, fire it at a random enemy minion."
+  },
+  "Rapid Reanimation": {
+   "section": "Functionality Update",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose a friendly minion. Start of Combat: Destroy it. Once you have space, resummon an exact copy."
+  },
+  "Stormpike Strength": {
+   "section": "Functionality Update",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Once you have space each combat, summon a copy of your highest-Health minion. (Unlocks on Turn 7.)"
+  },
+  "Tentacular": {
+   "section": "Functionality Update",
+   "tier": null,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Once you have space each combat, summon a 2/2 Tentacle with Taunt. (Gains +1/+1 after you sell a minion!)"
+  },
+  "Fetid Corroder": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 3,
+   "hp": 3,
+   "text": "Battlecry: Get a Sludge Corrosion."
+  },
+  "Unwilling Slacker": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 3,
+   "hp": 2,
+   "text": "Deathrattle: Get a random 1-Cost Tavern spell."
+  },
+  "Vicious Mindslasher": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 1,
+   "hp": 2,
+   "text": "Whenever you cast a Tavern spell, give this and your Deity +1/+2."
+  },
+  "Nightmare Corroder": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Aberration",
+   "atk": 4,
+   "hp": 5,
+   "text": "At the end of your turn, get a Sludge Corrosion."
+  },
+  "Parasitic Fleshling": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Aberration",
+   "atk": 4,
+   "hp": 6,
+   "text": "At the end of your turn, give your left-most minion +2/+2. (Improved by each card you've discarded this game!)"
+  },
+  "De-volition-ist": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 4,
+   "hp": 8,
+   "text": "After this attacks, deal damage equal to this minion's Attack to the highest- Health enemy minion."
+  },
+  "Faceless Converter": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 5,
+   "hp": 5,
+   "text": "Deathrattle: Give your Deity +2/+1. (Improved by each Tavern spell you've cast this game!)"
+  },
+  "Mysterious K'Thir": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 7,
+   "hp": 7,
+   "text": "At the end of your turn, discard your 3 left-most Tavern spells. Gain +7/+7 for each discarded."
+  },
+  "N'raqi Frostcaller": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 6,
+   "hp": 3,
+   "text": "Activate (0): Discard a card for your Tavern spells to give an extra +1/+1 this game."
+  },
+  "N'raqi Sapper": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 6,
+   "hp": 3,
+   "text": "Battlecry and Deathrattle: Get an Energizing Chamber."
+  },
+  "Dark Puppeteer": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Aberration",
+   "atk": 8,
+   "hp": 4,
+   "text": "Deathrattle: Your Tavern spells give an extra +4 Health this game."
+  },
+  "Buzzing Vermin": {
+   "section": "Removed Minions",
+   "tier": 1,
+   "types": "Beast",
+   "atk": 1,
+   "hp": 1,
+   "text": "Taunt Deathrattle: Summon a 2/2 Beetle."
+  },
+  "Flittering Bat": {
+   "section": "Removed Minions",
+   "tier": 1,
+   "types": "Beast",
+   "atk": 1,
+   "hp": 4,
+   "text": "Rally: Summon a 1/1 Beast."
+  },
+  "Forest Rover": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Beast",
+   "atk": 1,
+   "hp": 1,
+   "text": "Battlecry: Your Beetles have +2/+1 this game. Deathrattle: Summon a 2/2 Beetle."
+  },
+  "Lurking Lionfish": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Beast",
+   "atk": 3,
+   "hp": 4,
+   "text": "Activate (2): Choose a card in the Tavern. Replace it with a Fishbait for your left-most Beast to attack."
+  },
+  "Tasty Lobster": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 2,
+   "hp": 1,
+   "text": "Deathrattle: Give a random friendly Beast +2/+1. Improve your future Tasty Lobsters."
+  },
+  "Wolf Pup": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 3,
+   "hp": 6,
+   "text": "Rally: Give your other minions +4/+1."
+  },
+  "Cage Gnawer": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Beast",
+   "atk": 2,
+   "hp": 7,
+   "text": "Whenever a friendly Beast attacks, give your Beasts +2/+1."
+  },
+  "Hoarding Hyena": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 6,
+   "text": "Rally: Summon a Tasty Lobster."
+  },
+  "Snarky Shark": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 5,
+   "text": "When you sell this, Refresh the Tavern with a Fishbait. Your left-most Beast attacks it."
+  },
+  "Turquoise Skitterer": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 5,
+   "hp": 5,
+   "text": "Deathrattle: Your Beetles have +5/+5 this game. Summon a 2/2 Beetle."
+  },
+  "Deathstrider": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Beast",
+   "atk": 10,
+   "hp": 11,
+   "text": "After a friendly Rally minion attacks, trigger your left-most Deathrattle."
+  },
+  "Ravaging Scorpid": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Beast",
+   "atk": 6,
+   "hp": 7,
+   "text": "After a friendly minion attacks, your Beetles have +4/+4 this game. Deathrattle: Summon a 2/2 Beetle."
+  },
+  "Mind Muck": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Demon",
+   "atk": 3,
+   "hp": 2,
+   "text": "Battlecry: Choose a friendly Demon. It consumes a minion in the Tavern to gain its stats."
+  },
+  "Devout Hellcaller": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Demon",
+   "atk": 4,
+   "hp": 4,
+   "text": "After another friendly Demon deals damage, gain +2/+2 permanently."
+  },
+  "Sacrificial Wrathguard": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Demon",
+   "atk": 6,
+   "hp": 3,
+   "text": "Deathrattle: Give minions in the Tavern +2/+1 this game. Activate (1): Improve this."
+  },
+  "Soulkeeping Jailer": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Demon",
+   "atk": 3,
+   "hp": 5,
+   "text": "Activate (2): Your Demons each consume a random minion in the Tavern to gain its stats."
+  },
+  "Deft Deserter": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 8,
+   "hp": 8,
+   "text": "Activate (1): Give all minions in the Tavern +8/+8 and Taunt, Divine Shield, or Windfury."
+  },
+  "Felboar": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Demon, Quilboar",
+   "atk": 2,
+   "hp": 6,
+   "text": "After you cast 4 spells, consume a minion in the Tavern to gain its stats. (4 left!)"
+  },
+  "Insatiable Ur'zul": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 4,
+   "hp": 6,
+   "text": "Taunt. After you play a Demon, consume a random minion in the Tavern to gain its stats."
+  },
+  "Eredar Escapist": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Demon",
+   "atk": 5,
+   "hp": 10,
+   "text": "After your hero takes 5 damage, get a copy of Corrupted Cupcakes. (5 left!)"
+  },
+  "Glim Guardian": {
+   "section": "Removed Minions",
+   "tier": 1,
+   "types": "Dragon",
+   "atk": 1,
+   "hp": 4,
+   "text": "Rally: Gain +2 Attack."
+  },
+  "Bronze Warden": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Dragon",
+   "atk": 2,
+   "hp": 1,
+   "text": "Divine Shield Reborn"
+  },
+  "Hired Mount": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 3,
+   "hp": 5,
+   "text": "Activate (2): Get a random Chromadrake."
+  },
+  "Roaring Recruiter": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 2,
+   "hp": 8,
+   "text": "Whenever another friendly Dragon attacks, give it +3/+1."
+  },
+  "Bronze Timewalker": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Dragon",
+   "atk": 4,
+   "hp": 5,
+   "text": "Rally: Get a random Chromadrake."
+  },
+  "Sky-hatch Runaway": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Dragon",
+   "atk": 4,
+   "hp": 7,
+   "text": "Activate (1): Trigger a friendly minion's Rally."
+  },
+  "Hopebringer": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 4,
+   "hp": 3,
+   "text": "Start of Combat: Give your minions +4/+3. (Permanently improves after a friendly minion loses Divine Shield!)"
+  },
+  "Crimson Vindicator": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Dragon",
+   "atk": 9,
+   "hp": 7,
+   "text": "Divine Shield. Windfury. Rally: Cast Mighty Dragonbreath."
+  },
+  "Heroic Broodmother": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Dragon",
+   "atk": 7,
+   "hp": 7,
+   "text": "Rally: Gain Divine Shield. Start of Combat: Attack immediately."
+  },
+  "Air Baller": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Elemental",
+   "atk": 6,
+   "hp": 6,
+   "text": "When you sell this, give your minions +2/+2. Improve your future Ballers."
+  },
+  "Ichoron the Protector": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Elemental",
+   "atk": 3,
+   "hp": 1,
+   "text": "Divine Shield Whenever you play an Elemental, give it Divine Shield until next turn."
+  },
+  "Leyline Surfacer": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Elemental",
+   "atk": 4,
+   "hp": 6,
+   "text": "Battlecry and Deathrattle: Get an Arcane Absorption."
+  },
+  "Living Prison": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Elemental",
+   "atk": 4,
+   "hp": 5,
+   "text": "Activate (1): Gain the stats of the next minion you buy this turn."
+  },
+  "Refreshing Anomaly": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Elemental",
+   "atk": 4,
+   "hp": 5,
+   "text": "Battlecry: Gain 2 free Refreshes."
+  },
+  "Firelands Fugitive": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 5,
+   "hp": 7,
+   "text": "Battlecry: Get a Conflagration."
+  },
+  "Elemental of Surprise": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Elemental",
+   "atk": 8,
+   "hp": 8,
+   "text": "Divine Shield This minion can triple with any Elemental."
+  },
+  "Ultraviolet Ascendant": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Elemental",
+   "atk": 8,
+   "hp": 8,
+   "text": "Start of Combat: Give your other Elementals +4/+4. (Improves after you play an Elemental!)"
+  },
+  "Blue Volumizer": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Mech",
+   "atk": 1,
+   "hp": 3,
+   "text": "Magnetic. The first time this is played or Magnetized, your Volumizers have +3 Health this game (wherever they are)."
+  },
+  "Green Volumizer": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Mech",
+   "atk": 3,
+   "hp": 3,
+   "text": "Magnetic. The first time this is played or Magnetized, your Volumizers have +1/+1 this game (wherever they are)."
+  },
+  "Red Volumizer": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Mech",
+   "atk": 3,
+   "hp": 1,
+   "text": "Magnetic. The first time this is played or Magnetized, your Volumizers have +3 Attack this game (wherever they are)."
+  },
+  "Auto Accelerator": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 3,
+   "hp": 3,
+   "text": "Battlecry: Get a random Magnetic Volumizer."
+  },
+  "Relentless Deflector": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 5,
+   "hp": 4,
+   "text": "Has Taunt while this has Divine Shield. Avenge (3): Gain Divine Shield."
+  },
+  "Drone Duplicator": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Mech",
+   "atk": 5,
+   "hp": 2,
+   "text": "Divine Shield. Activate (1): The next Magnetization to this minion this turn happens an extra time."
+  },
+  "Gearfin": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Mech, Murloc",
+   "atk": 6,
+   "hp": 5,
+   "text": "At the end of your turn, get two 1-Cost Tavern spells."
+  },
+  "Glambot": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Mech",
+   "atk": 5,
+   "hp": 5,
+   "text": "Whenever you cast a spell on a Mech, Magnetize a 5/5 Satellite to it."
+  },
+  "Charging Czarina": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 1,
+   "text": "Divine Shield Whenever you cast a Tavern spell, give your minions with Divine Shield +4 Attack."
+  },
+  "Resourceful Robot": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 8,
+   "text": "At the end of your turn, Magnetize a random Volumizer to this. Get a copy of it."
+  },
+  "Spark Snapper": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 8,
+   "hp": 8,
+   "text": "Whenever you play a Mech, Magnetize a 2/2 Satellite to it and improve this."
+  },
+  "Auto Reveille": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 8,
+   "text": "After you buy 3 cards, Magnetize a random Volumizer to this and get a copy of it. (3 left!)"
+  },
+  "Falling Sky Golem": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 2,
+   "text": "Divine Shield. Has +4/+2 for each Deathrattle you've triggered this game (wherever this is)."
+  },
+  "Utility Drone": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 5,
+   "text": "At the end of your turn, give your minions +4/+5 for each Magnetization they have."
+  },
+  "Murcules": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Murloc",
+   "atk": 5,
+   "hp": 3,
+   "text": "Whenever this kills a minion, give a minion in your hand +3/+3."
+  },
+  "Kelp Keeper": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Murloc",
+   "atk": 5,
+   "hp": 5,
+   "text": "Activate (1): Trigger a friendly minion's Battlecry."
+  },
+  "Twilight Tidehunter": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Murloc",
+   "atk": 3,
+   "hp": 7,
+   "text": "Whenever you cast a spell on this, give the left-most minion in your hand +9/+9."
+  },
+  "Bile Spitter": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 1,
+   "hp": 10,
+   "text": "Venomous Rally: Give another friendly Murloc Venomous."
+  },
+  "Sewer Escapee": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 7,
+   "hp": 7,
+   "text": "Activate (1): Give another Murloc +7/+7 and a random Bonus Keyword."
+  },
+  "Magicfin Mycologist": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Murloc",
+   "atk": 4,
+   "hp": 8,
+   "text": "Once per turn, after you buy a Tavern spell, get a 1/1 Murloc and teach it that spell. (1 left!)"
+  },
+  "Southsea Busker": {
+   "section": "Removed Minions",
+   "tier": 1,
+   "types": "Pirate",
+   "atk": 3,
+   "hp": 1,
+   "text": "Battlecry: Gain 1 Gold next turn."
+  },
+  "Clever Castaway": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Pirate",
+   "atk": 2,
+   "hp": 3,
+   "text": "Activate (2): Discover a Tavern spell."
+  },
+  "Azsharan Cutlassier": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 6,
+   "hp": 4,
+   "text": "Battlecry: Your Tavern spells give an extra +1 Attack this game."
+  },
+  "Greedy Conniver": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 7,
+   "hp": 7,
+   "text": "If this is Golden when you sell it, Discover a Tier 7 minion."
+  },
+  "Maritime Extortionist": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Pirate",
+   "atk": 7,
+   "hp": 7,
+   "text": "Has +7/+7 for each Golden minion you've played this game (wherever this is)."
+  },
+  "Elite Navigator": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 5,
+   "hp": 5,
+   "text": "Battlecry: Make a friendly Pirate from Tier 4 or below Golden."
+  },
+  "Enterprising Escapee": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 7,
+   "hp": 5,
+   "text": "After you spend 5 Gold, get a Lockbox. If you already have one, it opens 1 turn sooner instead. (5 Gold left!)"
+  },
+  "Ship Master Eudora": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 10,
+   "hp": 3,
+   "text": "Deathrattle: Give your minions +8/+8. Golden ones keep it permanently."
+  },
+  "Silent Deliverer": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Pirate",
+   "atk": 7,
+   "hp": 7,
+   "text": "Battlecry: Get a random Golden minion from Tier 4. It doesn't give a Triple Reward."
+  },
+  "Crater Miner": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Quilboar",
+   "atk": 2,
+   "hp": 2,
+   "text": "Choose One - Get 2 Blood Gems; or Get a Gem Day."
+  },
+  "Prodigious Tusker": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Quilboar",
+   "atk": 2,
+   "hp": 5,
+   "text": "Whenever another friendly minion attacks, this plays a Blood Gem on it."
+  },
+  "Gem Rat": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 4,
+   "hp": 4,
+   "text": "At the end of your turn, get a Gem Day."
+  },
+  "Sly Infiltrator": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 4,
+   "hp": 5,
+   "text": "Choose One - Gain 2 free Refreshes; or Get 3 Blood Gems."
+  },
+  "Thorned Trailblazer": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 4,
+   "hp": 5,
+   "text": "One Choose One card each turn has both effects combined. (1 left!)"
+  },
+  "Trench Fighter": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 3,
+   "hp": 3,
+   "text": "At the end of your turn, get a Gem Confiscation."
+  },
+  "Bramble Tunneler": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Quilboar",
+   "atk": 3,
+   "hp": 6,
+   "text": "Rally: Get a random Choose One card."
+  },
+  "Snare Trapper": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Quilboar",
+   "atk": 4,
+   "hp": 4,
+   "text": "Choose One - Get a random Quilboar; or Increase your maximum Gold by 1."
+  },
+  "Hot-Air Surveyor": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 3,
+   "hp": 7,
+   "text": "Blood Gems played from your hand cast an extra time."
+  },
+  "Turbo Hogrider": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Quilboar",
+   "atk": 6,
+   "hp": 8,
+   "text": "After you play a Choose One card, this plays 2 Blood Gems on all your Quilboar."
+  },
+  "Veteran Brigand": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Quilboar",
+   "atk": 8,
+   "hp": 8,
+   "text": "Choose One - This plays 3 Blood Gems on all your minions; or cast Blood Gem Barrage 3 times."
+  },
+  "Victorious Geomant": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Quilboar",
+   "atk": 10,
+   "hp": 10,
+   "text": "Activate (2): Get 6 Blood Gems. Cast any that don't fit on your left-most minion."
+  },
+  "Eternal Knight": {
+   "section": "Removed Minions",
+   "tier": 2,
+   "types": "Undead",
+   "atk": 4,
+   "hp": 2,
+   "text": "Has +4/+2 for each friendly Eternal Knight that died this game (wherever this is)."
+  },
+  "Cadaver Caretaker": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "Undead",
+   "atk": 3,
+   "hp": 3,
+   "text": "Deathrattle: Summon three 1/1 Skeletons."
+  },
+  "Dead Bellringer": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Undead",
+   "atk": 3,
+   "hp": 6,
+   "text": "Activate (1): Give a different friendly Undead Reborn. Then destroy it to gain +4/+4."
+  },
+  "Friendly Geist": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "Undead",
+   "atk": 6,
+   "hp": 3,
+   "text": "Deathrattle: Your Tavern spells give an extra +1 Attack this game."
+  },
+  "Barrier Banshee": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 8,
+   "hp": 8,
+   "text": "After a friendly minion is Reborn, gain Divine Shield and +8/+8."
+  },
+  "Drustfallen Butcher": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 2,
+   "hp": 7,
+   "text": "Avenge (4): Get a Butchering."
+  },
+  "Eternal Summoner": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 8,
+   "hp": 1,
+   "text": "Reborn. Deathrattle: Summon 1 Eternal Knight."
+  },
+  "Eternal Tycoon": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 4,
+   "hp": 8,
+   "text": "Avenge (5): Summon an Eternal Knight. It attacks immediately."
+  },
+  "Lichling Hoarder": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 6,
+   "hp": 9,
+   "text": "Avenge (3): Get a plain copy of a minion that started in your warband this combat."
+  },
+  "Snazzy Phantom": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "Undead",
+   "atk": 6,
+   "hp": 8,
+   "text": "After a friendly minion is Reborn, give stats equal to its Attack to your right-most Undead."
+  },
+  "Dark Paradox": {
+   "section": "Removed Minions",
+   "tier": 1,
+   "types": "All",
+   "atk": 1,
+   "hp": 1,
+   "text": "This has a different Dark Gift, stats, and Tier each game!"
+  },
+  "Nightmare Par-tea Guest": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "All",
+   "atk": 3,
+   "hp": 3,
+   "text": "Battlecry and Deathrattle: Get a Misplaced Tea Set."
+  },
+  "Suspicious Prisonguard": {
+   "section": "Removed Minions",
+   "tier": 1,
+   "types": "",
+   "atk": 3,
+   "hp": 3,
+   "text": "Activate (1): Give another minion +3/+3."
+  },
+  "Fruit Vendor": {
+   "section": "Removed Minions",
+   "tier": 3,
+   "types": "",
+   "atk": 3,
+   "hp": 6,
+   "text": "Activate (1): Get 2 Tavern Dish Bananas."
+  },
+  "Holy Vanguard": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "",
+   "atk": 10,
+   "hp": 10,
+   "text": "Divine Shield Has +30/+30 if you have 15 or less Health."
+  },
+  "Humon'gozz": {
+   "section": "Removed Minions",
+   "tier": 4,
+   "types": "",
+   "atk": 5,
+   "hp": 5,
+   "text": "Divine Shield Your Tavern spells give an extra +1/+2."
+  },
+  "Cataclysmic Harbinger": {
+   "section": "Removed Minions",
+   "tier": 5,
+   "types": "",
+   "atk": 6,
+   "hp": 10,
+   "text": "At the end of your turn, get a copy of the last Tavern spell you cast."
+  },
+  "Nadina the Red": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "",
+   "atk": 8,
+   "hp": 4,
+   "text": "Deathrattle: Give 3 friendly Dragons Divine Shield."
+  },
+  "Tyrael": {
+   "section": "Removed Minions",
+   "tier": 6,
+   "types": "",
+   "atk": 10,
+   "hp": 10,
+   "text": "Activate (1): Set another minion's stats to 50/50."
+  },
+  "C'Thun": {
+   "section": "Changed Minions",
+   "tier": 1,
+   "types": "Aberration",
+   "atk": 1,
+   "hp": 1,
+   "text": "Deity (4). After this awakens, give this minion's stats split amongst your other minions."
+  },
+  "Y'Shaarj": {
+   "section": "Changed Minions",
+   "tier": 1,
+   "types": "Aberration",
+   "atk": 1,
+   "hp": 1,
+   "text": "Deity (4). Deathrattle: Summon your first 2 Aberrations that died this combat with their max stats (except Deities)."
+  },
+  "Harbinger Aph'lass": {
+   "section": "Changed Minions",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 3,
+   "hp": 6,
+   "text": "Whenever you discard a card, give your Deity +1/+1 and improve this."
+  },
+  "Drifting Sacrifice": {
+   "section": "Changed Minions",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 2,
+   "hp": 1,
+   "text": "Taunt, Reborn Deathrattle: Give your Deity +2/+1."
+  },
+  "Underrot Spawn": {
+   "section": "Changed Minions",
+   "tier": 2,
+   "types": "Aberration",
+   "atk": 2,
+   "hp": 2,
+   "text": "Deathrattle: Summon a 1/1 Tentacle. Give your minions +1 Attack."
+  },
+  "Zoatroid": {
+   "section": "Changed Minions",
+   "tier": 1,
+   "types": "Aberration",
+   "atk": 3,
+   "hp": 2,
+   "text": "When you sell this, get a 1/1 Tentacle."
+  },
+  "Wandering Willbreaker": {
+   "section": "Changed Minions",
+   "tier": 2,
+   "types": "Aberration",
+   "atk": 1,
+   "hp": 3,
+   "text": "When you sell this, get 2 random Tavern spells. When you cast one, discard the other."
+  },
+  "Goldrinn, the Great Wolf": {
+   "section": "Changed Minions",
+   "tier": 6,
+   "types": "Beast",
+   "atk": 5,
+   "hp": 5,
+   "text": "Deathrattle: Your Beasts have +5/+5 this game (wherever they are)."
+  },
+  "Lurking Leviathan": {
+   "section": "Changed Minions",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 3,
+   "hp": 8,
+   "text": "Whenever you summon a Beast, give it +2 Attack and improve this permanently."
+  },
+  "Treasure Parrot": {
+   "section": "Changed Minions",
+   "tier": 3,
+   "types": "Beast, Pirate",
+   "atk": 5,
+   "hp": 5,
+   "text": "Mission: Once this deals 35 damage, get a Golden Touch. (35 left!)"
+  },
+  "Hooktusk, Master Marauder": {
+   "section": "Changed Minions",
+   "tier": 6,
+   "types": "Pirate",
+   "atk": 8,
+   "hp": 8,
+   "text": "After you Discover a card, give your other Pirates +2/+2. (Improved by Golden minions you played this game!)"
+  },
+  "Surfing Sylvar": {
+   "section": "Changed Minions",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 2,
+   "hp": 4,
+   "text": "At the end of your turn, give adjacent minions +2 Attack. Repeat for each friendly Golden minion."
+  },
+  "Hackerfin": {
+   "section": "Changed Minions",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 5,
+   "hp": 3,
+   "text": "Battlecry: Give your other minions +3/+2. Repeat for each different Bonus Keyword in your warband."
+  },
+  "Shoalfin Mystic": {
+   "section": "Changed Minions",
+   "tier": 2,
+   "types": "Murloc",
+   "atk": 3,
+   "hp": 3
+  },
+  "Bubble Gunner": {
+   "section": "Changed Minions",
+   "tier": 1,
+   "types": "Murloc",
+   "atk": 2,
+   "hp": 2
+  },
+  "Rescue Bot": {
+   "section": "Changed Minions",
+   "tier": 4,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 1,
+   "text": "Taunt Battlecry and Deathrattle: Get a Repair Job."
+  },
+  "Annoy-o-Module": {
+   "section": "Changed Minions",
+   "tier": 2,
+   "types": "Mech",
+   "atk": 2,
+   "hp": 4
+  },
+  "Stone Age Slab": {
+   "section": "Changed Minions",
+   "tier": 7,
+   "types": "Elemental",
+   "atk": 10,
+   "hp": 10,
+   "text": "Activate (0): Give the next minion you buy this turn +20/+20 and double its stats."
+  },
+  "Scarlet Survivor": {
+   "section": "Changed Minions",
+   "tier": 1,
+   "types": "Dragon",
+   "atk": 3,
+   "hp": 3,
+   "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently."
+  },
+  "Felfire Conjurer": {
+   "section": "Changed Minions",
+   "tier": 6,
+   "types": "Demon, Dragon",
+   "atk": 8,
+   "hp": 7
+  },
+  "Tichondrius": {
+   "section": "Changed Minions",
+   "tier": 6,
+   "types": "Demon",
+   "atk": 4,
+   "hp": 8,
+   "text": "After your hero takes damage, give your Demons +2/+2. At the end of your turn, improve this."
+  },
+  "Devilish Distractor": {
+   "section": "Changed Minions",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 5,
+   "hp": 8,
+   "text": "Whenever you cast a spell on this, give minions in the Tavern +1/+1 this game."
+  },
+  "Intrepid Botanist": {
+   "section": "Changed Minions",
+   "tier": 3,
+   "types": "",
+   "atk": 4,
+   "hp": 5,
+   "text": "Choose One - Your Tavern spells give an extra +2 Attack this game; or +2 Health."
+  },
+  "Sin'dorei Straight Shot": {
+   "section": "Changed Minions",
+   "tier": 4,
+   "types": "",
+   "atk": 3,
+   "hp": 4,
+   "text": "Divine Shield, Windfury Rally: Remove all Bonus Keywords from the target."
+  },
+  "Alleycat": {
+   "section": "Returning Minions",
+   "tier": 1,
+   "types": "Beast",
+   "atk": 1,
+   "hp": 1,
+   "text": "Battlecry: Summon a 1/1 Cat."
+  },
+  "Manasaber": {
+   "section": "Returning Minions",
+   "tier": 1,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 1,
+   "text": "Deathrattle: Summon two 0/1 Cublings with Taunt."
+  },
+  "Emerald Proto-Whelp": {
+   "section": "Returning Minions",
+   "tier": 1,
+   "types": "Dragon",
+   "atk": 0,
+   "hp": 3,
+   "text": "At the end of your turn, gain +1/+1."
+  },
+  "Sewer Rat": {
+   "section": "Returning Minions",
+   "tier": 2,
+   "types": "Beast",
+   "atk": 3,
+   "hp": 2,
+   "text": "Deathrattle: Summon a 2/3 Turtle with Taunt."
+  },
+  "Ancestral Automaton": {
+   "section": "Returning Minions",
+   "tier": 2,
+   "types": "Mech",
+   "atk": 3,
+   "hp": 4,
+   "text": "Has +3/+2 for each other Ancestral Automaton you've summoned this game (wherever this is)."
+  },
+  "Bristleback Bully": {
+   "section": "Returning Minions",
+   "tier": 2,
+   "types": "Quilboar",
+   "atk": 3,
+   "hp": 2,
+   "text": "Taunt Deathrattle: Get a Blood Gem that also gives a Quilboar Taunt."
+  },
+  "Moon-Bacon Jazzer": {
+   "section": "Returning Minions",
+   "tier": 2,
+   "types": "Quilboar",
+   "atk": 2,
+   "hp": 3,
+   "text": "Battlecry: Your Blood Gems give an extra +1 Health this game."
+  },
+  "Free Travel Winner": {
+   "section": "Returning Minions",
+   "tier": 2,
+   "types": "",
+   "atk": 2,
+   "hp": 2,
+   "text": "Mission: Once this minion survives combat, get a Triple Reward."
+  },
+  "Monstrous Macaw": {
+   "section": "Returning Minions",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 3
+  },
+  "Reverber Drake": {
+   "section": "Returning Minions",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 2,
+   "hp": 2,
+   "text": "Battlecry: Cast Echoing Roar on a friendly Dragon."
+  },
+  "Deflect-o-Bot": {
+   "section": "Returning Minions",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 3,
+   "hp": 2,
+   "text": "Divine Shield Whenever you summon a Mech during combat, gain +2 Attack and Divine Shield."
+  },
+  "Peggy Sturdybone": {
+   "section": "Returning Minions",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 2,
+   "hp": 2,
+   "text": "Whenever a card is added to your hand, give another friendly Pirate +2/+2."
+  },
+  "Prickly Piper": {
+   "section": "Returning Minions",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 5,
+   "hp": 1,
+   "text": "Deathrattle: Your Blood Gems give an extra +1 Attack this game."
+  },
+  "Shadowdancer": {
+   "section": "Returning Minions",
+   "tier": 4,
+   "types": "Demon",
+   "atk": 4,
+   "hp": 3
+  },
+  "Auto Assembler": {
+   "section": "Returning Minions",
+   "tier": 4,
+   "types": "Mech",
+   "atk": 2,
+   "hp": 2,
+   "text": "Magnetic Deathrattle: Summon an Ancestral Automaton."
+  },
+  "Clunker Junker": {
+   "section": "Returning Minions",
+   "tier": 4,
+   "types": "Mech",
+   "atk": 3,
+   "hp": 4,
+   "text": "Battlecry: Choose a friendly Mech. Discover a Mech to Magnetize to it."
+  },
+  "Divine Sparkbot": {
+   "section": "Returning Minions",
+   "tier": 4,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 1
+  },
+  "Apprentice of Sefin": {
+   "section": "Returning Minions",
+   "tier": 4,
+   "types": "Murloc",
+   "atk": 4,
+   "hp": 4,
+   "text": "At the end of your turn, gain +2/+2 and a random Bonus Keyword."
+  },
+  "Deepwater Chieftain": {
+   "section": "Returning Minions",
+   "tier": 4,
+   "types": "Murloc",
+   "atk": 3,
+   "hp": 2,
+   "text": "Battlecry and Deathrattle: Get a Deepwater Clan."
+  },
+  "Redtusk Thornraiser": {
+   "section": "Returning Minions",
+   "tier": 4,
+   "types": "Quilboar",
+   "atk": 3,
+   "hp": 7,
+   "text": "At the end of your turn, get a Blood Gem that also gives a Quilboar Reborn."
+  },
+  "Reef Explorer": {
+   "section": "Returning Minions",
+   "tier": 4,
+   "types": "",
+   "atk": 3,
+   "hp": 3,
+   "text": "Battlecry: Discover a minion of a type you don't control."
+  },
+  "Dream Inquisitor": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 5,
+   "hp": 5
+  },
+  "Void Pup Trainer": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 7,
+   "hp": 7,
+   "text": "Battlecry: Give minions in the Tavern from Tier 3 and below +3/+3 this game."
+  },
+  "Efficient Engineer": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 5,
+   "hp": 6,
+   "text": "Activate (1): Trigger another friendly minion's end of turn effects."
+  },
+  "Ignition Specialist": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 8,
+   "hp": 8
+  },
+  "Nether Drake": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 4,
+   "hp": 12,
+   "text": "At the end of your turn, give your Dragons +2/+2 and improve this."
+  },
+  "Gentle Djinni": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 5,
+   "hp": 6,
+   "text": "Taunt Deathrattle: Get a random Elemental."
+  },
+  "Junk Jouster": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 5,
+   "hp": 5
+  },
+  "Scrap Scraper": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 6,
+   "hp": 5,
+   "text": "Deathrattle: Get a random Magnetic Mech."
+  },
+  "Kangor's Apprentice": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "",
+   "atk": 3,
+   "hp": 6,
+   "text": "Deathrattle: Summon plain copies of your first 2 Mechs that died this combat."
+  },
+  "Three Lil' Quilboar": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 3,
+   "hp": 3,
+   "text": "Deathrattle: This plays 3 Blood Gems on all your Quilboar."
+  },
+  "Hog Watcher": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "",
+   "atk": 5,
+   "hp": 5,
+   "text": "Battlecry: Get a Blood Gem that also gives a Quilboar Divine Shield."
+  },
+  "Thundering Abomination": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 2,
+   "hp": 6,
+   "text": "Whenever you summon an Undead, gain +2/+2 permanently. (+6/+6 if it doesn't fit!)"
+  },
+  "Wintergrasp Ghoul": {
+   "section": "Returning Minions",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 5,
+   "hp": 3,
+   "text": "Deathrattle: Get a Tomb Turning."
+  },
+  "Batty Terrorguard": {
+   "section": "Returning Minions",
+   "tier": 6,
+   "types": "Demon",
+   "atk": 6,
+   "hp": 2,
+   "text": "After you cast a Tavern spell, another friendly Demon consumes a minion in the Tavern to gain its stats."
+  },
+  "Fire-forged Evoker": {
+   "section": "Returning Minions",
+   "tier": 6,
+   "types": "Dragon",
+   "atk": 8,
+   "hp": 6,
+   "text": "Start of Combat: Give your Dragons +2/+2. Improves permanently after you cast a Tavern spell."
+  },
+  "Primitive Painter": {
+   "section": "Returning Minions",
+   "tier": 6,
+   "types": "Murloc",
+   "atk": 3,
+   "hp": 7,
+   "text": "After you play a card from Tier 3 or below, give your Murlocs +4/+4."
+  },
+  "Wizened Captain": {
+   "section": "Returning Minions",
+   "tier": 6,
+   "types": "Pirate",
+   "atk": 6,
+   "hp": 6,
+   "text": "Whenever you cast a Tavern spell, give your Pirates +3/+2."
+  },
+  "Bloodsnout Warlord": {
+   "section": "Returning Minions",
+   "tier": 6,
+   "types": "Quilboar",
+   "atk": 5,
+   "hp": 5,
+   "text": "Whenever a friendly Rally minion attacks, this plays 3 Blood Gems on all your minions."
+  },
+  "Earthsong Shaman": {
+   "section": "Returning Minions",
+   "tier": 6,
+   "types": "Quilboar",
+   "atk": 4,
+   "hp": 5,
+   "text": "Windfury. At the end of your turn, this plays a Blood Gem on your minions. Repeat for each Bonus Keyword this has."
+  },
+  "Catacomb Crasher": {
+   "section": "Returning Minions",
+   "tier": 6,
+   "types": "Undead",
+   "atk": 4,
+   "hp": 10,
+   "text": "Whenever you would summon an excess minion, give your minions +2/+2 permanently."
+  },
+  "Mantid Queen": {
+   "section": "Returning Minions",
+   "tier": 6,
+   "types": "",
+   "atk": 5,
+   "hp": 5,
+   "text": "Venomous. Start of Combat: For each of your minion types, gain +5/+5 and a random Bonus Keyword."
+  },
+  "Growing Ooze": {
+   "section": "New Aberration Minions",
+   "tier": 1,
+   "types": "Aberration",
+   "atk": 2,
+   "hp": 1,
+   "text": "If you discard this, give your minions and Deity +2/+1. Improve future Growing Oozes. (Can't be tripled.)"
+  },
+  "Sickly Ooze": {
+   "section": "New Aberration Minions",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 2,
+   "hp": 4,
+   "text": "Rally: Get a Growing Ooze."
+  },
+  "Ominous Ooze": {
+   "section": "New Aberration Minions",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 5,
+   "hp": 3,
+   "text": "Battlecry and Deathrattle: Get a Growing Ooze."
+  },
+  "Faceless Necromancer": {
+   "section": "New Aberration Minions",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 5,
+   "hp": 1,
+   "text": "Reborn Activate (0): Discard a card to give your left-most Aberration Reborn until next turn."
+  },
+  "Shambling Shadowfiend": {
+   "section": "New Aberration Minions",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 4,
+   "hp": 8,
+   "text": "Activate (0): Discard a card and its neighbors. Gain 1 Gold for each discarded."
+  },
+  "Tainted Tormentor": {
+   "section": "New Aberration Minions",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 4,
+   "hp": 9,
+   "text": "Whenever you summon an Aberration, give it +3 Attack. (Improved by each card you've discarded this game!)"
+  },
+  "N'Zoth": {
+   "section": "New Aberration Minions",
+   "tier": 1,
+   "types": "Aberration",
+   "atk": 1,
+   "hp": 1,
+   "text": "Deity (3), Taunt. Deathrattle: Return to sleep. Reawakens after 3 friendly Aberrations die (except Deities)."
+  },
+  "Erupting Eyestalk": {
+   "section": "New Aberration Minions",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 1,
+   "hp": 6,
+   "text": "Whenever you summon an Aberration, give this and your Deity +2/+1."
+  },
+  "Underrot Infestor": {
+   "section": "New Aberration Minions",
+   "tier": 4,
+   "types": "Aberration",
+   "atk": 6,
+   "hp": 4,
+   "text": "Deathrattle: Summon two 1/1 Tentacles. Give them this minion's Attack."
+  },
+  "Vindictive Preacher": {
+   "section": "New Aberration Minions",
+   "tier": 4,
+   "types": "Aberration",
+   "atk": 2,
+   "hp": 7,
+   "text": "Avenge (3): Give your Deity +7/+7."
+  },
+  "Merciless Warden": {
+   "section": "New Aberration Minions",
+   "tier": 6,
+   "types": "Aberration",
+   "atk": 5,
+   "hp": 11,
+   "text": "Avenge (4): Deal damage equal to this minion's Attack to the highest-Health enemy minion."
+  },
+  "Great Wolf Cub": {
+   "section": "New Beast Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 5,
+   "text": "Battlecry: Get a Goldrinn's Blessing."
+  },
+  "Great Direwolf": {
+   "section": "New Beast Cards",
+   "tier": 4,
+   "types": "Beast",
+   "atk": 6,
+   "hp": 6,
+   "text": "Rally: Get a Goldrinn's Blessing."
+  },
+  "Young Mukla": {
+   "section": "New Beast Cards",
+   "tier": 2,
+   "types": "Beast",
+   "atk": 1,
+   "hp": 1,
+   "text": "Battlecry: Get 2 Tavern Dish Bananas."
+  },
+  "Flying Monkey": {
+   "section": "New Beast Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 4,
+   "text": "Deathrattle: Get 2 Tavern Dish Bananas."
+  },
+  "Cunning Chameleon": {
+   "section": "New Beast Cards",
+   "tier": 4,
+   "types": "Beast",
+   "atk": 9,
+   "hp": 3,
+   "text": "Activate (2): Discover a Deathrattle minion. Copy its Deathrattle until next turn."
+  },
+  "U'cha the Mighty": {
+   "section": "New Beast Cards",
+   "tier": 4,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 4,
+   "text": "Deathrattle: Summon a 2/2 Monkey. (Improved by each Tavern spell you've cast this game!)"
+  },
+  "Loti, Devilsaur Form": {
+   "section": "New Beast Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 10,
+   "hp": 10,
+   "text": "Mission: Once this deals 60 damage, get a random Tier 7 minion. (60 left!)"
+  },
+  "Ribbiting Magician": {
+   "section": "New Beast Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 8,
+   "text": "Avenge (4): Your Tavern spells give an extra +1/+2 this game."
+  },
+  "Elder Moonbeast": {
+   "section": "New Beast Cards",
+   "tier": 6,
+   "types": "Beast",
+   "atk": 9,
+   "hp": 9,
+   "text": "Whenever you cast a spell on this, give your Beasts +2/+2 this game (wherever they are)."
+  },
+  "Goldrinn's Blessing": {
+   "section": "New Beast Cards",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Your Beasts have +1/+1 this game (wherever they are)."
+  },
+  "Hardy Felhound": {
+   "section": "New Demon Minions",
+   "tier": 2,
+   "types": "Demon",
+   "atk": 1,
+   "hp": 4,
+   "text": "Resilient"
+  },
+  "Imp-erial": {
+   "section": "New Demon Minions",
+   "tier": 3,
+   "types": "Demon",
+   "atk": 4,
+   "hp": 6,
+   "text": "Taunt, Resilient Mission: Once this is attacked 5 times, get a random Golden Demon. (5 left!)"
+  },
+  "Pain Promoter": {
+   "section": "New Demon Minions",
+   "tier": 4,
+   "types": "Demon",
+   "atk": 6,
+   "hp": 3,
+   "text": "Has +1/+2 for each damage your hero has taken this game (wherever this is)."
+  },
+  "Nonchalant Napper": {
+   "section": "New Demon Minions",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 6,
+   "hp": 5,
+   "text": "Resilient Whenever this is attacked, get a random Tavern spell."
+  },
+  "Timeless Mount": {
+   "section": "New Dragon Cards",
+   "tier": 4,
+   "types": "Dragon",
+   "atk": 4,
+   "hp": 6,
+   "text": "Deathrattle and Rally: Get an Echoing Roar."
+  },
+  "Scaled Sovereign": {
+   "section": "New Dragon Cards",
+   "tier": 6,
+   "types": "Dragon",
+   "atk": 5,
+   "hp": 7,
+   "text": "Activate (2): Cast Dragonstorm. After you play a Dragon, refresh this."
+  },
+  "Twilight Traverser": {
+   "section": "New Dragon Cards",
+   "tier": 4,
+   "types": "Dragon",
+   "atk": 3,
+   "hp": 5,
+   "text": "At the end of your turn, get a random Chromadrake."
+  },
+  "Future Fighter": {
+   "section": "New Dragon Cards",
+   "tier": 2,
+   "types": "Dragon",
+   "atk": 2,
+   "hp": 2,
+   "text": "At the end of your turn, reduce the cost of the next Battlecry minion you buy by (1)."
+  },
+  "Dragonstorm": {
+   "section": "New Dragon Cards",
+   "tier": 6,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give your Dragons \"At the end of your turn, gain +2/+2.\""
+  },
+  "Tsunami Surfer": {
+   "section": "New Elemental Cards",
+   "tier": 3,
+   "types": "Elemental",
+   "atk": 3,
+   "hp": 3,
+   "text": "At the end of your turn, get a random Elemental Invocation."
+  },
+  "Effusive Dancer": {
+   "section": "New Elemental Cards",
+   "tier": 4,
+   "types": "Elemental",
+   "atk": 4,
+   "hp": 4,
+   "text": "Battlecry and Deathrattle: Get a random Elemental Invocation."
+  },
+  "Thunder Knight": {
+   "section": "New Elemental Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 5,
+   "hp": 5,
+   "text": "When you sell this, get a Command the Elements."
+  },
+  "Driftaway Djinni": {
+   "section": "New Elemental Cards",
+   "tier": 3,
+   "types": "Elemental",
+   "atk": 6,
+   "hp": 5,
+   "text": "Whenever a friendly minion gains a Bonus Keyword, gain +3/+4."
+  },
+  "Crafty Cookfire": {
+   "section": "New Elemental Cards",
+   "tier": 4,
+   "types": "Elemental",
+   "atk": 7,
+   "hp": 7,
+   "text": "Mission: Once friendly minions gain Bonus Keywords 8 times, get an Elemental of Surprise. (8 left!)"
+  },
+  "Wave Watcher": {
+   "section": "New Elemental Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 4,
+   "hp": 8,
+   "text": "At the end of your turn, give your Elementals +3/+3. Repeat for each different Bonus Keyword in your warband."
+  },
+  "Desert Duelist": {
+   "section": "New Elemental Cards",
+   "tier": 6,
+   "types": "Elemental",
+   "atk": 6,
+   "hp": 6,
+   "text": "Whenever a friendly minion gains a Bonus Keyword, give your minions +6/+6."
+  },
+  "Land Upheaver": {
+   "section": "New Elemental Cards",
+   "tier": 6,
+   "types": "Elemental",
+   "atk": 8,
+   "hp": 3,
+   "text": "Deathrattle: Give your Elementals +2/+2. (Improved by each Elemental you played this game!)"
+  },
+  "Invocation of Earth": {
+   "section": "New Elemental Cards",
+   "tier": 2,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give a minion +3/+3. If it's an Elemental, also give it Taunt until next turn."
+  },
+  "Invocation of Fire": {
+   "section": "New Elemental Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give a minion +4/+4. If it's an Elemental, also give it Reborn until next turn."
+  },
+  "Invocation of Air": {
+   "section": "New Elemental Cards",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give a minion +5/+5. If it's an Elemental, also give it Windfury until next turn."
+  },
+  "Invocation of Water": {
+   "section": "New Elemental Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give a minion +6/+6. If it's an Elemental, also give it Divine Shield until next turn."
+  },
+  "Command the Elements": {
+   "section": "New Elemental Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Get all 4 Elemental Invocations."
+  },
+  "Bot Launcher": {
+   "section": "New Mech Minions",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 3,
+   "hp": 1,
+   "text": "Divine Shield. Mission: Once 5 friendly minions lose Divine Shield, get two random Magnetic Mechs. (5 left!)"
+  },
+  "Prototype Builder": {
+   "section": "New Mech Minions",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 1,
+   "hp": 1,
+   "text": "Once you have space each combat, summon an Ancestral Automaton. Give it this minion's Bonus Keywords."
+  },
+  "Hammer Hero": {
+   "section": "New Mech Minions",
+   "tier": 4,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 4,
+   "text": "After a friendly minion loses Divine Shield, give your minions +1/+1. After you Magnetize, improve this."
+  },
+  "Defense Mechanism": {
+   "section": "New Mech Minions",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 3,
+   "hp": 10,
+   "text": "Taunt Whenever this is attacked, give a different friendly minion Divine Shield."
+  },
+  "Light Generator": {
+   "section": "New Mech Minions",
+   "tier": 6,
+   "types": "Mech",
+   "atk": 6,
+   "hp": 6,
+   "text": "After a friendly minion loses Divine Shield, your Tavern spells give an extra +1 Attack this game."
+  },
+  "Surging Sanctifier": {
+   "section": "New Mech Minions",
+   "tier": 6,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 8,
+   "text": "After you cast a spell on this, cast Sanctify."
+  },
+  "Greymist Infiltrator": {
+   "section": "New Murloc Minions",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 4,
+   "hp": 6,
+   "text": "Mission: Once this takes 20 damage, get a Big Brann Play. (20 left!)"
+  },
+  "Squirky": {
+   "section": "New Murloc Minions",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 4,
+   "hp": 3,
+   "text": "Activate (0): Choose a Tavern spell in your hand that gives stats. It gives an extra +3/+3."
+  },
+  "Ambitious Recruit": {
+   "section": "New Murloc Minions",
+   "tier": 4,
+   "types": "Murloc",
+   "atk": 6,
+   "hp": 6,
+   "text": "Battlecry: Give a minion in your hand +6/+6. (Improved by Tavern spells you've cast this turn!)"
+  },
+  "Bloodfin Scholar": {
+   "section": "New Murloc Minions",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 6,
+   "hp": 8,
+   "text": "At the end of your turn, cast a copy of the left-most Tavern spell in your hand (targets this if possible)."
+  },
+  "Gorloc Gardener": {
+   "section": "New Murloc Minions",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 4,
+   "hp": 6,
+   "text": "After you play 3 minions, get a random Tier 3 Tavern spell. (3 left!)"
+  },
+  "Cut-rate Crewman": {
+   "section": "New Pirate Minions",
+   "tier": 1,
+   "types": "Pirate",
+   "atk": 2,
+   "hp": 2,
+   "text": "Taunt This costs (2)."
+  },
+  "Ambitious Cannoneer": {
+   "section": "New Pirate Minions",
+   "tier": 2,
+   "types": "Pirate",
+   "atk": 1,
+   "hp": 7,
+   "text": "Mission: End your turn with this at 7 Attack or higher to increase your maximum Gold by 1."
+  },
+  "Hostile Haggler": {
+   "section": "New Pirate Minions",
+   "tier": 2,
+   "types": "Pirate",
+   "atk": 3,
+   "hp": 4,
+   "text": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1)."
+  },
+  "Ruthless Pursuer": {
+   "section": "New Pirate Minions",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 4,
+   "hp": 3,
+   "text": "When you sell this, Refresh the Tavern with two extra Bounties that cost (1)."
+  },
+  "Crooked Banker": {
+   "section": "New Pirate Minions",
+   "tier": 4,
+   "types": "Pirate",
+   "atk": 5,
+   "hp": 6,
+   "text": "Activate (1): Reduce the cost of cards in the Tavern by (1)."
+  },
+  "Freedom Fighter": {
+   "section": "New Pirate Minions",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 6,
+   "hp": 6,
+   "text": "Whenever you buy a card that costs (2) or less, give your Pirates +4/+4."
+  },
+  "Tenacious Thorn-witch": {
+   "section": "New Quilboar Minions",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 3,
+   "hp": 3,
+   "text": "Mission: Once 8 spells are cast on this, your Blood Gems give an extra +2/+3 this game. (8 left!)"
+  },
+  "Brutal Bristlethorn": {
+   "section": "New Quilboar Minions",
+   "tier": 4,
+   "types": "Quilboar",
+   "atk": 4,
+   "hp": 7,
+   "text": "After you spend 5 Gold, gain a random Bonus Keyword until next turn. (5 left!)"
+  },
+  "Dauntless Adventurer": {
+   "section": "New Quilboar Minions",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 4,
+   "hp": 4,
+   "text": "Battlecry: This plays 2 Blood Gems on a friendly Quilboar. (Improved by each different Bonus Keyword in your warband!)"
+  },
+  "Voidtouched Geopriestess": {
+   "section": "New Quilboar Minions",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 5,
+   "hp": 7,
+   "text": "Whenever a friendly minion gains a Bonus Keyword, this plays 2 Blood Gems on all your minions."
+  },
+  "Patrolling Gargoyle": {
+   "section": "New Undead Cards",
+   "tier": 2,
+   "types": "Undead",
+   "atk": 3,
+   "hp": 3,
+   "text": "Battlecry: Get an Unholy Ritual."
+  },
+  "Crypt Crawler": {
+   "section": "New Undead Cards",
+   "tier": 3,
+   "types": "Undead",
+   "atk": 5,
+   "hp": 6,
+   "text": "Mission: Once 18 friendly minions die, your Undead have +10 Attack this game, wherever they are. (18 left!)"
+  },
+  "Graveyard Skulker": {
+   "section": "New Undead Cards",
+   "tier": 3,
+   "types": "Undead",
+   "atk": 5,
+   "hp": 5,
+   "text": "Activate (0): Destroy another friendly Undead to gain 2 Gold."
+  },
+  "Ossifier": {
+   "section": "New Undead Cards",
+   "tier": 4,
+   "types": "Undead",
+   "atk": 4,
+   "hp": 4,
+   "text": "Whenever you cast a spell on this, summon a 1/1 Skeleton. (3 times per turn.)"
+  },
+  "Saronite Colossus": {
+   "section": "New Undead Cards",
+   "tier": 4,
+   "types": "Undead",
+   "atk": 4,
+   "hp": 6,
+   "text": "Whenever you would summon an excess minion, give your highest-Health minion +10/+10."
+  },
+  "Scaretaker": {
+   "section": "New Undead Cards",
+   "tier": 4,
+   "types": "Undead",
+   "atk": 5,
+   "hp": 4,
+   "text": "Activate (1): Cast Unholy Ritual on another Undead."
+  },
+  "Shackled Shade": {
+   "section": "New Undead Cards",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 4,
+   "hp": 8,
+   "text": "Whenever a friendly Deathrattle minion dies, your Undead have +2 Attack this game (wherever they are)."
+  },
+  "Unholy Ritual": {
+   "section": "New Undead Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give an Undead \"Deathrattle: Summon two 1/1 Skeletons.\""
+  },
+  "Patron Gatherer": {
+   "section": "New Neutral Cards",
+   "tier": 1,
+   "types": "",
+   "atk": 2,
+   "hp": 3,
+   "text": "Mission: Fill your warband to give your minions +2/+1 permanently."
+  },
+  "Obsessive Artisan": {
+   "section": "New Neutral Cards",
+   "tier": 2,
+   "types": "",
+   "atk": 4,
+   "hp": 4,
+   "text": "Mission: Buy 5 cards to Discover a Tier 4 minion. (5 left!)"
+  },
+  "Temple Keeper": {
+   "section": "New Neutral Cards",
+   "tier": 4,
+   "types": "",
+   "atk": 3,
+   "hp": 5,
+   "text": "Activate (0): Give another minion 2 random Bonus Keywords until next turn."
+  },
+  "Eclectic Musician": {
+   "section": "New Neutral Cards",
+   "tier": 5,
+   "types": "",
+   "atk": 6,
+   "hp": 6,
+   "text": "At the end of your turn, give a friendly minion of each type +3/+3 and improve this."
+  },
+  "Tumultuous Growth": {
+   "section": "New Neutral Cards",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose a minion. Cast 2 random Tavern spells (targeting it if possible)."
+  },
+  "Alliance Flag": {
+   "section": "Removed Spells",
+   "tier": 1,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose One - Give a minion +3/+1; or +1/+3."
+  },
+  "Blood Gem Barrage": {
+   "section": "Removed Spells",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "After the Tavern is Refreshed this game, give its minions +2/+2 worth of Blood Gems."
+  },
+  "Boon of Beetles": {
+   "section": "Removed Spells",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "When you have space in combat, summon two 2/2 Beetles and give them Taunt. (2 left!)"
+  },
+  "Boundless Potential": {
+   "section": "Removed Spells",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose One - Discover a minion of your Tier; or a Tavern spell of your Tier."
+  },
+  "Mighty Dragonbreath": {
+   "section": "Removed Spells",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give your minions +3/+2. Repeat for your Dragons. Repeat for your minions with Divine Shield."
+  },
+  "Sludge Corrosion": {
+   "section": "Removed Spells",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give your minions +1/+1. If you discard this, cast it twice."
+  },
+  "Butchering": {
+   "section": "Removed Spells",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Destroy a friendly Undead. Your Undead have +8 Attack this game (wherever they are)."
+  },
+  "Energizing Chamber": {
+   "section": "Removed Spells",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give your Deity +7/+7. If you discard this, cast it twice."
+  },
+  "Fandral's Fortune": {
+   "section": "Removed Spells",
+   "tier": 6,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a Choose One card. It has both effects combined."
+  },
+  "Pointy Arrow": {
+   "section": "Returning Spells",
+   "tier": 1,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give a minion +4 Attack."
+  },
+  "Echoing Roar": {
+   "section": "Returning Spells",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give a friendly minion \"At the end of your turn, gain +3/+3.\""
+  },
+  "Deepwater Clan": {
+   "section": "Returning Spells",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give a minion +2/+2. Give your Murlocs +2/+2."
+  },
+  "Sanctify": {
+   "section": "Returning Spells",
+   "tier": 4,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give your minions with Divine Shield +4 Attack."
+  },
+  "Timewarped Sporebat": {
+   "section": "Removed Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 9,
+   "hp": 2,
+   "text": "Taunt Deathrattle: Get a random Tavern spell that costs (2) or more."
+  },
+  "Timewarped Dragonling": {
+   "section": "Removed Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 3,
+   "hp": 3,
+   "text": "Start of Combat: Give this minion and its neighbors stats equal to your Tier."
+  },
+  "Timewarped Red Whelp": {
+   "section": "Removed Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 4,
+   "hp": 6,
+   "text": "Start of Combat: Deal 3 damage to two random enemy minions. (Improves after you play a Dragon!)"
+  },
+  "Timewarped Cyclone": {
+   "section": "Removed Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Elemental",
+   "atk": 6,
+   "hp": 1,
+   "text": "Divine Shield Windfury Reborn"
+  },
+  "Timewarped Embalmer": {
+   "section": "Removed Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Undead",
+   "atk": 10,
+   "hp": 10,
+   "text": "One minion you summon each turn gains Reborn. (1 left!)"
+  },
+  "Power of Flurgl": {
+   "section": "Removed Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Gone Fishing' your second Hero Power."
+  },
+  "Timewarped Apples": {
+   "section": "Removed Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "After the Tavern is Refreshed this game, cast Them Apples."
+  },
+  "Timewarped Ring": {
+   "section": "Removed Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Get a Shiny Ring. Repeat at the start of each turn."
+  },
+  "Timewarped Alleycat": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 7,
+   "hp": 7,
+   "text": "At the end of your turn, summon a Tabbycat with this minion's stats."
+  },
+  "Timewarped Boar": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 1,
+   "hp": 1,
+   "text": "Whenever every third friendly Timewarped Boar dies, get a random Golden Beast. (0 left!)"
+  },
+  "Timewarped Hyena": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 3,
+   "hp": 5,
+   "text": "Whenever a friendly Beast dies, gain +2/+3 permanently."
+  },
+  "Timewarped Nellie's Ship": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Beast, Pirate",
+   "atk": 2,
+   "hp": 6,
+   "text": "At the start of each turn, Discover a Pirate to crew the ship. Deathrattle: Summon and get that Pirate."
+  },
+  "Timewarped Saurolisk": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 3,
+   "text": "After you trigger a Deathrattle, gain +4/+3 permanently."
+  },
+  "Timewarped Devourer": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Demon",
+   "atk": 5,
+   "hp": 5,
+   "text": "Activate (0): Consume another friendly minion to gain its stats and 3 Gold."
+  },
+  "Timewarped Kil'rek": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Demon",
+   "atk": 4,
+   "hp": 7,
+   "text": "Taunt Deathrattle: Get a random Demon."
+  },
+  "Timewarped Rewinder": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Demon",
+   "atk": 5,
+   "hp": 6,
+   "text": "After your hero takes damage, rewind it and give your Demons +2 Health."
+  },
+  "Timewarped Shadowdancer": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Demon",
+   "atk": 6,
+   "hp": 5,
+   "text": "Taunt At the end of your turn, cast Staff of Enrichment."
+  },
+  "Timewarped Greenskeeper": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 5,
+   "hp": 9,
+   "text": "Rally: Trigger your right-most Battlecry and Deathrattle."
+  },
+  "Timewarped Vaelastrasz": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 6,
+   "hp": 6,
+   "text": "Rally: Get a random Dragon."
+  },
+  "Timewarped Whelp Smuggler": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 3,
+   "hp": 8
+  },
+  "Timewarped Lubber": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Elemental, Pirate",
+   "atk": 5,
+   "hp": 7,
+   "text": "The Tavern always offers 1 extra Tavern spell. Your Tavern spells give an extra +2/+2."
+  },
+  "Timewarped Ragnaros": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Elemental",
+   "atk": 8,
+   "hp": 8,
+   "text": "Start of Combat: Deal this minion's Attack to the highest-Health enemy minion."
+  },
+  "Timewarped Sellemental": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Elemental",
+   "atk": 8,
+   "hp": 8,
+   "text": "At the end of your turn, get a Sellemental."
+  },
+  "Timewarped Snow Elemental": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Elemental",
+   "atk": 6,
+   "hp": 5,
+   "text": "The Tavern offers an extra Frozen Elemental whenever it is Refreshed."
+  },
+  "Timewarped Annoy-o-Tron": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 6,
+   "hp": 6,
+   "text": "Taunt Divine Shield Reborn"
+  },
+  "Timewarped Copter": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 6,
+   "text": "Divine Shield Avenge (3): Get a random Mech."
+  },
+  "Timewarped Mothership": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 5,
+   "hp": 7,
+   "text": "Avenge (4): Get a random Protoss minion."
+  },
+  "Timewarped Sensei": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 6,
+   "hp": 6,
+   "text": "At the end of your turn, cast Repair Job on adjacent Mechs."
+  },
+  "Timewarped Acolyte": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 4,
+   "hp": 6,
+   "text": "At the start of your turn, spin the Wheel of Yogg-Saron."
+  },
+  "Timewarped Bassgill": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 7,
+   "hp": 4,
+   "text": "Deathrattle: Summon the highest-Health minion from your hand and give it Divine Shield for this combat only."
+  },
+  "Timewarped Murcules": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 10,
+   "hp": 5,
+   "text": "Divine Shield Whenever this kills a minion, give the left-most minion in your hand +4/+4."
+  },
+  "Timewarped Scourfin": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 7,
+   "hp": 7,
+   "text": "Taunt. Deathrattle: Give a random minion in your hand +7/+7 and summon it for this combat only."
+  },
+  "Timewarped Skipper": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 5,
+   "hp": 6,
+   "text": "After you sell a Tier 2 minion, get a random Tier 1 minion."
+  },
+  "Timewarped Busker": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 6,
+   "hp": 4
+  },
+  "Timewarped Pagle": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 8,
+   "hp": 6,
+   "text": "Once per combat, when this attacks and kills a minion, get a Triple Reward."
+  },
+  "Timewarped Sailor": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 5,
+   "hp": 4,
+   "text": "Divine Shield The Tavern offers an extra Pirate whenever it is Refreshed."
+  },
+  "Timewarped Geomancer": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 2,
+   "hp": 9,
+   "text": "Avenge (5): Get a Blood Gem. Your Blood Gems give an extra +1/+1 this game."
+  },
+  "Timewarped Jazzer": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 5,
+   "hp": 3,
+   "text": "Deathrattle: Your Blood Gems give an extra +2 Health this game."
+  },
+  "Timewarped Piper": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 2,
+   "hp": 8,
+   "text": "Whenever this takes damage, your Blood Gems give an extra +1 Attack this game. (3 times per combat.)"
+  },
+  "Timewarped Deathswarmer": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Undead",
+   "atk": 1,
+   "hp": 9,
+   "text": "Whenever this takes damage, your Undead have +1 Attack this game (wherever they are)."
+  },
+  "Timewarped Festergut": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Undead",
+   "atk": 7,
+   "hp": 3,
+   "text": "Deathrattle: Summon and get a random Undead Creation."
+  },
+  "Timewarped Pillager": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Undead",
+   "atk": 4,
+   "hp": 3,
+   "text": "Taunt, Reborn Deathrattle: Get a Tavern Coin."
+  },
+  "Timewarped Recycler": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Undead",
+   "atk": 2,
+   "hp": 7,
+   "text": "Avenge (4): Increase your maximum Gold by (1)."
+  },
+  "Timewarped Chimera": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "All",
+   "atk": 1,
+   "hp": 8,
+   "text": "Whenever this takes damage, give a friendly minion of each type +2/+1 permanently."
+  },
+  "Timewarped Botani": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 8,
+   "hp": 6,
+   "text": "At the end of your turn, get a random minion of your Tier."
+  },
+  "Timewarped Elise": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 6,
+   "hp": 7,
+   "text": "After you Refresh 5 times, make the highest-Tier minion in the Tavern Golden. (5 left!)"
+  },
+  "Timewarped Henchman": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 5,
+   "hp": 7,
+   "text": "After you kill a second minion each combat, get a plain copy of it."
+  },
+  "Timewarped Lei": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 3,
+   "hp": 5,
+   "text": "At the start of your turn, get the Buddy of your Hero Power."
+  },
+  "Timewarped Tipper": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 6,
+   "hp": 8,
+   "text": "Activate (1): Increase your maximum Gold by 1."
+  },
+  "Timewarped Traveler": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 4,
+   "hp": 8,
+   "text": "Avenge (4): Get a random 1-Cost card from the Minor Timewarp."
+  },
+  "Timewarped Winner": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 6,
+   "hp": 6,
+   "text": "Stealth At the start of your turn, if this minion survived last combat, get a Triple Reward."
+  },
+  "Timewarped Zerus": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 6,
+   "hp": 6,
+   "text": "Once per turn, choose from 2 Minor Timewarped minions to transform into. Keep this minion's stats."
+  },
+  "Power of Al'Akir": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Swatting Insects' your second Hero Power."
+  },
+  "Power of Elise": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Lead Explorer' your second Hero Power."
+  },
+  "Power of George": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null
+  },
+  "Power of Guff": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null
+  },
+  "Power of Shudderwock": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Snicker-Snack' your second Hero Power."
+  },
+  "Power of Sylvanas": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Reclaimed Souls' your second Hero Power."
+  },
+  "Power of Teron": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Rapid Reanimation' your second Hero Power."
+  },
+  "Power of the Lich King": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Reborn Rites' your second Hero Power."
+  },
+  "Power of Zephrys": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Three Wishes' your second Hero Power."
+  },
+  "Timewarped Beanstalk": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a 1-Cost card from the Major Timewarp. Lock it in your hand for 1 turn."
+  },
+  "Timewarped Big Winner!": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a Tier 3 Darkmoon Prize. Repeat at the start of every three turns."
+  },
+  "Timewarped Evolving Tavern": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Get an Evolving Tavern. Repeat at the start of each turn."
+  },
+  "Timewarped Investment": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought. Gain 1 extra Chronum at your next Timewarp."
+  },
+  "Timewarped Lasso": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Get an Enchanted Lasso. Repeat at the start of each turn."
+  },
+  "Timewarped New Recruit": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give minions in the Tavern +2/+2 this game. The Tavern always has 7 cards this game."
+  },
+  "Timewarped Scroll": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Each turn this is in your hand, transform into a random 2-Cost card from the Minor Timewarp."
+  },
+  "Timewarped Trainee": {
+   "section": "Returning Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Get a random minion each from Tiers 1, 2, and 3."
+  },
+  "Timewarped Duke": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 4,
+   "hp": 4,
+   "text": "Has +4/+4 for each card you've discarded this game (wherever this is)."
+  },
+  "Timewarped Necromancer": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 4,
+   "hp": 2,
+   "text": "Reborn Activate (0): Discard a card to give your left-most Aberration Reborn."
+  },
+  "Timewarped Rot": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 5,
+   "hp": 6,
+   "text": "After you cast a spell on this, get a Growing Ooze. (2 times per turn.)"
+  },
+  "Timewarped Soldier": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 4,
+   "hp": 6,
+   "text": "Whenever this gains stats, also give the stats to your Deity."
+  },
+  "Timewarped Tumor": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 2,
+   "hp": 8,
+   "text": "Whenever you discard a minion, gain its Bonus Keywords and stats."
+  },
+  "Timewarped Willbreaker": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Aberration",
+   "atk": 3,
+   "hp": 5,
+   "text": "Activate (1): Get 3 random Tavern spells. After you cast one, discard the others."
+  },
+  "Timewarped Cub": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 8,
+   "hp": 5,
+   "text": "Deathrattle: Get a Goldrinn's Blessing."
+  },
+  "Timewarped Fruit Vendor": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 6,
+   "hp": 6,
+   "text": "Activate (0): Get 3 Tavern Dish Bananas."
+  },
+  "Timewarped Rylak": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Beast",
+   "atk": 6,
+   "hp": 4,
+   "text": "Taunt Deathrattle: Trigger the Battlecries of adjacent minions."
+  },
+  "Timewarped Assistant": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Demon",
+   "atk": 5,
+   "hp": 6,
+   "text": "Battlecry and Rally: Add a Fodder to your next 3 Refreshes."
+  },
+  "Timewarped Picky Eater": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Demon",
+   "atk": 3,
+   "hp": 3,
+   "text": "Activate (0): Choose a minion in the Tavern. Consume it to gain its Bonus Keywords and stats."
+  },
+  "Timewarped Reverber Drake": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 4,
+   "hp": 4,
+   "text": "Activate (0): Cast Echoing Roar on this and another friendly minion."
+  },
+  "Timewarped Traverser": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Dragon",
+   "atk": 6,
+   "hp": 8,
+   "text": "At the end of your turn, get a random Chromadrake and trigger its Battlecry."
+  },
+  "Timewarped Avalanche Caller": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Elemental",
+   "atk": 4,
+   "hp": 6,
+   "text": "Activate (0): Sell a friendly minion to gain its Bonus Keywords and stats."
+  },
+  "Timewarped Outpourer": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Elemental",
+   "atk": 6,
+   "hp": 6,
+   "text": "Whenever you play an Elemental, cast a random Elemental Invocation on it."
+  },
+  "Timewarped Muscle-o-Tron": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 4,
+   "hp": 4,
+   "text": "Mission: Magnetize 3 Mechs to this to double this minion's stats. (3 left!)"
+  },
+  "Timewarped Recyclebot": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Mech",
+   "atk": 8,
+   "hp": 10,
+   "text": "When you sell this, get a Magnetic Satellite with this minion's Bonus Keywords and stats."
+  },
+  "Timewarped Contortionist": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 3,
+   "hp": 5,
+   "text": "Rally: Your Tavern spells give an extra +1/+1 this game."
+  },
+  "Timewarped Holmes": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 4,
+   "hp": 4,
+   "text": "Activate (0): Guess which minion is in your next opponent's warband to get a copy of it."
+  },
+  "Timewarped Mycologist": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Murloc",
+   "atk": 5,
+   "hp": 7,
+   "text": "Activate (1): Discover a Tavern spell and get a 1/1 Murloc to teach that spell."
+  },
+  "Timewarped Breakout": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 5,
+   "hp": 4,
+   "text": "Battlecry, Deathrattle, and Rally: Get a Lockbox. If you already have one, it opens 1 turn sooner instead."
+  },
+  "Timewarped Cutlassier": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Pirate",
+   "atk": 6,
+   "hp": 5,
+   "text": "Mission: Add 15 cards to your hand for your Tavern spells to give an extra +5/+5 this game. (15 left!)"
+  },
+  "Timewarped Prophet of the Boar": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 4,
+   "hp": 8,
+   "text": "Taunt After you play a Quilboar, get a Blood Gem and play another on this."
+  },
+  "Timewarped Scrapsmith": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "Quilboar",
+   "atk": 7,
+   "hp": 3,
+   "text": "Battlecry and Deathrattle: Get a Blood Gem that gives a Quilboar Taunt, Divine Shield, or Reborn."
+  },
+  "Timewarped Graverobber": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 4,
+   "hp": 6,
+   "text": "Activate (0): Destroy another friendly minion to gain \"Deathrattle: Summon that minion\" until next turn."
+  },
+  "Timewarped Amalgam of the Deep": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "All",
+   "atk": 5,
+   "hp": 6,
+   "text": "Activate (1): Choose another friendly minion. Discover a minion of the same type."
+  },
+  "Timewarped Clan Trainer": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 4,
+   "hp": 4,
+   "text": "Activate (2): Double the stats of your two lowest-Attack minions."
+  },
+  "Timewarped Morchie": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 3,
+   "hp": 6,
+   "text": "Activate (4): Discover a 2-Cost minion from the Minor Timewarp."
+  },
+  "Timewarped Reflector": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 7,
+   "hp": 7,
+   "text": "After you cast a Tavern spell on a friendly minion, this casts it on the minion to the left of it."
+  },
+  "Timewarped Sr. Scout": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": 7,
+   "hp": 7,
+   "text": "When you sell this, Discover a Tier 2 minion with a Dark Gift. (Improves each turn!)"
+  },
+  "Power of Buttons": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Growing Collection' your second Hero Power."
+  },
+  "Power of Clocksworth": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Double Time' your second Hero Power."
+  },
+  "Power of Murozond": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Alternate Timeline' your second Hero Power."
+  },
+  "Power of Snake Eyes": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Lucky Roll' your second Hero Power."
+  },
+  "Power of Zerek": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Make 'Cloning Gallery' your second Hero Power."
+  },
+  "Timewarped Piggy Bank": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Gain 2 Gold. (Improves each turn!)"
+  },
+  "Timewarped Telescope": {
+   "section": "New Minor Timewarp Cards",
+   "tier": 3,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a minion of your most common type with a Dark Gift."
+  },
+  "Timewarped Nine Frogs": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 12,
+   "hp": 12,
+   "text": "After you buy a minion, get a random Tavern spell from the same Tier. (9 left!)"
+  },
+  "Timewarped Calligrapher": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 12,
+   "hp": 14,
+   "text": "Battlecry, Deathrattle, and Rally: Get a random Tavern spell."
+  },
+  "Timewarped Icky Imp": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 12,
+   "hp": 12,
+   "text": "Deathrattle: Summon 2 Imps with this minion's maximum stats."
+  },
+  "Timewarped Duskmaw": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 6,
+   "hp": 14,
+   "text": "Avenge (1): Give your Dragons +6/+4."
+  },
+  "Timewarped Hooktail": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon, Pirate",
+   "atk": 6,
+   "hp": 12,
+   "text": "Whenever you cast a Tavern spell, give your minions +2/+2."
+  },
+  "Timewarped Promo-Drake": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 6,
+   "hp": 6,
+   "text": "Start of Combat: Give your minions +5/+5. At the end of your turn, improve this."
+  },
+  "Timewarped Ichoron": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 7,
+   "hp": 4,
+   "text": "Divine Shield Whenever you play a minion, give it Divine Shield."
+  },
+  "Timewarped Stone Drake": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental, Dragon",
+   "atk": 6,
+   "hp": 6,
+   "text": "Start of Combat: Gain the stats of all the minions you sold this turn. (0/0)"
+  },
+  "Timewarped Swirler": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 9,
+   "hp": 9,
+   "text": "Your Elementals give an extra +3/+3 this game."
+  },
+  "Timewarped Whirl-O-Tron": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 7,
+   "hp": 5,
+   "text": "Start of Combat: Copy your two left-most Deathrattles (except other Whirl-O-Trons)."
+  },
+  "Timewarped Deadstomper": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead, Beast",
+   "atk": 6,
+   "hp": 12,
+   "text": "After you summon a minion, give your minions +4 Attack permanently."
+  },
+  "Timewarped Geist": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 10,
+   "hp": 6,
+   "text": "Deathrattle: Your Tavern spells give an extra +2/+2 this game."
+  },
+  "Timewarped Radio Star": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 1,
+   "hp": 1,
+   "text": "Deathrattle: Get a copy of the enemy minion that killed this with full Health and enchantments."
+  },
+  "Timewarped Lucky Egg": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": 2,
+   "hp": 2,
+   "text": "In two turns, choose from three Golden Tier 7 minions to transform into. (2 turns left!)"
+  },
+  "Timewarped Cloning Device": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose a friendly minion. Summon an exact copy of it."
+  },
+  "Timewarped Conch": {
+   "section": "Removed Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose a friendly Murloc. Summon an exact copy of it."
+  },
+  "Timewarped Chameleon": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 6,
+   "hp": 15,
+   "text": "Start of Combat: Transform into a copy of the minion to the left of this."
+  },
+  "Timewarped Goldrinn": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 12,
+   "hp": 12,
+   "text": "Deathrattle: Cast Goldrinn's Blessing twice."
+  },
+  "Timewarped Hawkstrider": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 8,
+   "hp": 4,
+   "text": "Start of Combat: Trigger all friendly Deathrattles."
+  },
+  "Timewarped Jungle King": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 8,
+   "hp": 12,
+   "text": "Stealth After you summon a Beast, give it +4/+3. Improves after you cast a spell."
+  },
+  "Timewarped Tamuzo": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 5,
+   "hp": 5,
+   "text": "After you summon a minion in combat, double its stats."
+  },
+  "Timewarped Archimonde": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 5,
+   "hp": 5,
+   "text": "After your hero takes damage, rewind it and reduce the Cost of your next Tavern spell by (1)."
+  },
+  "Timewarped Imp-filtrator": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 13,
+   "hp": 7,
+   "text": "After you spend 7 Gold, give minions in the Tavern +3/+3 this game. (7 Gold left!)"
+  },
+  "Timewarped Kil'jaeden": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 7,
+   "hp": 7,
+   "text": "The Tavern offers two extra Demons with +7/+7 whenever it is Refreshed. (Upgrades each turn!)"
+  },
+  "Timewarped Overfiend": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 7,
+   "hp": 13,
+   "text": "After you buy a card, give your Demons +4/+4."
+  },
+  "Timewarped Shivarra": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 4,
+   "hp": 2,
+   "text": "Whenever a minion is consumed, this gains its stats."
+  },
+  "Timewarped Centurion": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 8,
+   "hp": 8,
+   "text": "After you cast a Tavern spell, get an extra copy of it. (3 times per turn.)"
+  },
+  "Timewarped Poet": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 6,
+   "hp": 7,
+   "text": "Divine Shield All your Dragons keep Bonus Keywords and stats gained in combat."
+  },
+  "Timewarped Prismscale": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 8,
+   "hp": 12,
+   "text": "At the end of your turn, cast Azerite Empowerment twice."
+  },
+  "Timewarped Behemoth": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 9,
+   "hp": 11,
+   "text": "Taunt After you buy an Elemental, gain its stats."
+  },
+  "Timewarped Molten Rock": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 7,
+   "hp": 7,
+   "text": "After you play an Elemental, gain +1/+1 and improve this."
+  },
+  "Timewarped Nomi": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 10,
+   "hp": 10,
+   "text": "After you play an Elemental, give minions in the Tavern +5/+5 this game."
+  },
+  "Timewarped Sea Glass": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 10,
+   "hp": 8,
+   "text": "Divine Shield Rally: Double this minion's stats. (2 times per combat.)"
+  },
+  "Timewarped Stormcloud": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 11,
+   "hp": 9,
+   "text": "Deathrattle and Avenge (3): Get a Tavern Tempest."
+  },
+  "Timewarped Substrate": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 8,
+   "hp": 8,
+   "text": "Divine Shield At the end of your turn, get a Temperature Shift."
+  },
+  "Timewarped Summoner": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental, Naga",
+   "atk": 6,
+   "hp": 9,
+   "text": "Spellcraft: Choose a minion. Transform all minions in the Tavern into ones of its type, keeping Tiers."
+  },
+  "Timewarped Trumpeter": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 7,
+   "hp": 8,
+   "text": "After you sell 5 Elementals, get a random Elemental. (5 left!)"
+  },
+  "Timewarped Immortal": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 8,
+   "hp": 8,
+   "text": "Start of Combat: Gain the stats of adjacent minions."
+  },
+  "Timewarped Interpreter": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 6,
+   "hp": 8,
+   "text": "Whenever you play or Magnetize a Mech, give your Mechs +3/+3."
+  },
+  "Timewarped Wargear": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 5,
+   "hp": 5,
+   "text": "Magnetic After you Magnetize this, double the target's stats."
+  },
+  "Timewarped Astrogill": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 5,
+   "hp": 5,
+   "text": "While this is in your hand, after a different friendly Murloc gains stats, gain +3/+2."
+  },
+  "Timewarped Mrrrglr": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 8,
+   "hp": 8,
+   "text": "Start of Combat: Give adjacent Murlocs the stats of all the minions in your hand."
+  },
+  "Timewarped Murk-Eye": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 12,
+   "hp": 5,
+   "text": "At the end of your turn, trigger all friendly Battlecries."
+  },
+  "Timewarped Murky": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 5,
+   "hp": 5,
+   "text": "At the end of your turn, gain +2/+2. (Improved by each Battlecry you've triggered this game!)"
+  },
+  "Timewarped Mystic": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 6,
+   "hp": 6,
+   "text": "After you sell 3 Murlocs, your Tavern spells give an extra +2/+1 this game. (3 left!)"
+  },
+  "Timewarped Painter": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 4,
+   "hp": 9,
+   "text": "At the end of your turn, give your minions +1/+1. After you play a card from Tier 3 or below, improve this."
+  },
+  "Timewarped Squallfin": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 6,
+   "hp": 14,
+   "text": "After you play a Murloc, give minions in your hand and board +2/+2."
+  },
+  "Timewarped Glowscale": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Naga",
+   "atk": 6,
+   "hp": 12,
+   "text": "Taunt Spellcraft: Give a minion Divine Shield."
+  },
+  "Timewarped Collector": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 12,
+   "hp": 12,
+   "text": "Also damages adjacent minions. Rally: If you control another Golden minion, gain Divine Shield."
+  },
+  "Timewarped Peggy": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 9,
+   "hp": 5,
+   "text": "Whenever a card is added to your hand, give your Pirates +1/+1."
+  },
+  "Timewarped Plunderer": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 15,
+   "hp": 5,
+   "text": "Deathrattle: Increase your maximum Gold by 2."
+  },
+  "Timewarped Raider": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 14,
+   "hp": 6,
+   "text": "After you play a card from Tier 4 or above, give your Pirates +3/+2."
+  },
+  "Timewarped Tide Razor": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": 12,
+   "hp": 8,
+   "text": "Deathrattle: Summon and get 4 random Pirates."
+  },
+  "Timewarped Bandit": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 7,
+   "hp": 13,
+   "text": "Activate (0): Discard a card for this to play 4 Blood Gems on all your minions."
+  },
+  "Timewarped Bloodbinder": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 12,
+   "hp": 8,
+   "text": "Activate (0): Get 5 Blood Gems. They also count as Tavern spells."
+  },
+  "Timewarped Bonker": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 7,
+   "hp": 14,
+   "text": "Windfury Rally: This plays 2 permanent Blood Gems on all your other minions."
+  },
+  "Timewarped Gemsplitter": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 5,
+   "hp": 10,
+   "text": "Divine Shield. After a friendly minion loses Divine Shield, your Blood Gems give an extra +1 Attack this game."
+  },
+  "Timewarped Lil' Quilboar": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 5,
+   "hp": 5
+  },
+  "Timewarped Anub'arak": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 12,
+   "hp": 8,
+   "text": "After you play an Undead, your Undead have an extra +3 Attack this game."
+  },
+  "Timewarped Caretaker": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 5,
+   "hp": 5
+  },
+  "Timewarped Ghoul-acabra": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead, Beast",
+   "atk": 6,
+   "hp": 15,
+   "text": "After you trigger a Deathrattle, give your minions +3/+2 permanently."
+  },
+  "Timewarped Hag": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 6,
+   "hp": 8,
+   "text": "Start of Combat: Give the Undead to the right Reborn and \"This is Reborn with full Health and enchantments\"."
+  },
+  "Timewarped Warghoul": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 9,
+   "hp": 3,
+   "text": "Taunt. Deathrattle: Trigger an adjacent minion's Deathrattle (except Timewarped Warghoul)."
+  },
+  "Timewarped Mythrax": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "All",
+   "atk": 8,
+   "hp": 9,
+   "text": "Start of Combat: Gain the stats of 3 friendly minions of different types (except Timewarped Mythrax)."
+  },
+  "Timewarped Nalaa": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "All",
+   "atk": 13,
+   "hp": 13,
+   "text": "At end of turn, give a friendly minion of each type +3/+3. (Improved by each Tavern spell you've cast this turn!)"
+  },
+  "Timewarped Scout": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": 7,
+   "hp": 7,
+   "text": "When you sell this, get 1 random minion from Tier 7. (Improves each turn!)"
+  },
+  "Timewarped Armor Stash": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Casts When Bought Gain 10 Armor."
+  },
+  "Timewarped B.A.N.A.N.A.S.": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Fill your hand with Tavern Dish Bananas. Your Tavern spells give an extra +3/+3 this game."
+  },
+  "Timewarped Chef's Choice": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose a minion. Get a random minion of the same type from Tiers 4, 5, and 6."
+  },
+  "Timewarped Corpse": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a Deathrattle minion from Tier 5 or higher. Give it Reborn."
+  },
+  "Timewarped Evolution": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose a minion. Discover a Tier 6 minion to transform it into. Set its stats to 30/30."
+  },
+  "Timewarped Goldenizer": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose a minion. Make it Golden."
+  },
+  "Timewarped Master Thief": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a minion from your warband last game! It keeps its stats and Bonus Keywords."
+  },
+  "Timewarped On the House": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover 3 minions from your Tier."
+  },
+  "Timewarped Rat in a Cage": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give a minion +2/+2, then double its stats."
+  },
+  "Timewarped Revelation": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a 1-Cost and 2-Cost minion from the Minor Timewarp."
+  },
+  "Timewarped Ritual": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover two Tier 7 minions."
+  },
+  "Timewarped Secrecy": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a Golden Tier 7 minion."
+  },
+  "Timewarped Strike Oil": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Increase your maximum Gold by 4. Gain 4 Gold."
+  },
+  "Timewarped Thief": {
+   "section": "Returning Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover a minion from your warband last game! Set its stats to 20/20."
+  },
+  "Timewarped Converter": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 7,
+   "hp": 5,
+   "text": "Deathrattle: Give your Deity +4/+4. (Improved by each card you've discarded this game!)"
+  },
+  "Timewarped Eye of Go'rath": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 1,
+   "hp": 1,
+   "text": "Start of Combat: Gain the stats of your Deity."
+  },
+  "Timewarped K'Thir": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 6,
+   "hp": 7,
+   "text": "Activate (0): Discard all cards in your hand. Give your minions +5/+5 for each discarded."
+  },
+  "Timewarped Replicator": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 12,
+   "hp": 4,
+   "text": "Deathrattle: Discard your 2 right-most cards to summon a Timewarped Replicator."
+  },
+  "Timewarped Spawn of N'Zoth": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 7,
+   "hp": 7,
+   "text": "Deathrattle: Give this minion's maximum stats to your Deity."
+  },
+  "Timewarped Sweet Tooth": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 8,
+   "hp": 3,
+   "text": "Battlecry and Deathrattle: Get a Corrupted Coin."
+  },
+  "Timewarped Voidpriest": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Aberration",
+   "atk": 4,
+   "hp": 8,
+   "text": "After you discard a card, get a copy of it. (3 times per turn.)"
+  },
+  "Timewarped Cage Gnawer": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 4,
+   "hp": 12,
+   "text": "Whenever another friendly Beast attacks, cast Goldrinn's Blessing."
+  },
+  "Timewarped Sabercat": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Beast",
+   "atk": 10,
+   "hp": 6,
+   "text": "Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +1 Attack this game."
+  },
+  "Timewarped Mosher": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 10,
+   "hp": 11,
+   "text": "Resilient Activate (1): Give another Demon +15 Health and Resilient."
+  },
+  "Timewarped Terrorguard": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon",
+   "atk": 7,
+   "hp": 8,
+   "text": "After you cast a Tavern spell, add 2 Fodders to your next Refresh."
+  },
+  "Timewarped Tickatus": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Demon, Aberration",
+   "atk": 6,
+   "hp": 8,
+   "text": "Activate (3): Discover a Tier 3 Darkmoon Prize."
+  },
+  "Timewarped Engineer": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 8,
+   "hp": 10,
+   "text": "Activate (3): Trigger all friendly end of turn effects."
+  },
+  "Timewarped Future Fighter": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 6,
+   "hp": 6,
+   "text": "Battlecry minions in the Tavern cost (1) less."
+  },
+  "Timewarped Mount": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 5,
+   "hp": 7,
+   "text": "Battlecry, Deathrattle, and Rally: Get a Dragonstorm."
+  },
+  "Timewarped Murozond": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Dragon",
+   "atk": 8,
+   "hp": 8,
+   "text": "Activate (0): Discover a 2-Cost card from the Major Timewarp."
+  },
+  "Timewarped Nether Construct": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental, Demon",
+   "atk": 8,
+   "hp": 8,
+   "text": "Activate (1): Double the stats of minions in the Tavern."
+  },
+  "Timewarped Thunder Knight": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Elemental",
+   "atk": 5,
+   "hp": 5,
+   "text": "Battlecry and Deathrattle: Get a Command the Elements."
+  },
+  "Timewarped Bronze Gatekeeper": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 1,
+   "hp": 20,
+   "text": "Magnetic Resilient"
+  },
+  "Timewarped Bubblebot": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 3,
+   "hp": 8,
+   "text": "Start of Combat: Give adjacent minions Divine Shield. If any already have it, it takes 2 more hits to break."
+  },
+  "Timewarped Clunker": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 6,
+   "hp": 8,
+   "text": "Activate (2): Discover 3 Magnetic Mechs."
+  },
+  "Timewarped Hardlight": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 7,
+   "hp": 7,
+   "text": "Divine Shield. After a friendly Divine Shield prevents damage, gain that much Attack."
+  },
+  "Timewarped Mecherel": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech, Murloc",
+   "atk": 12,
+   "hp": 5,
+   "text": "Divine Shield. After another friendly minion loses Divine Shield, gain Divine Shield."
+  },
+  "Timewarped Sanctifier": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Mech",
+   "atk": 7,
+   "hp": 4,
+   "text": "At the end of your turn, cast Sanctify. Repeat for each friendly minion with Divine Shield."
+  },
+  "Timewarped Slinger": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Murloc",
+   "atk": 5,
+   "hp": 5,
+   "text": "Battlecry: Make another Murloc Golden."
+  },
+  "Timewarped Concierge": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 5,
+   "hp": 7,
+   "text": "Tavern spells that give stats cost (1) less."
+  },
+  "Timewarped Deliverer": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 4,
+   "hp": 9,
+   "text": "Activate (2): Discover a Golden Tier 4 minion."
+  },
+  "Timewarped Looter": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Pirate",
+   "atk": 6,
+   "hp": 10,
+   "text": "Whenever the Tavern would offer a minion from Tier 2 or below, it offers a Bounty instead."
+  },
+  "Timewarped Endurer": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 5,
+   "hp": 9,
+   "text": "After you play a Blood Gem on a minion, give it Resilient until next turn. (3 times per turn.)"
+  },
+  "Timewarped Flat Tusk": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 9,
+   "hp": 6,
+   "text": "Whenever you spend 5 Gold, this plays a Blood Gem on all your Quilboar. (5 Gold left!)"
+  },
+  "Timewarped Gem Smuggler": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Quilboar",
+   "atk": 6,
+   "hp": 6,
+   "text": "Battlecry and Activate (0): This plays 2 Blood Gems on all your other minions."
+  },
+  "Timewarped Huhuran": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead, Beast",
+   "atk": 8,
+   "hp": 9,
+   "text": "Whenever you play a Deathrattle or Rally minion, trigger its Deathrattles and Rallies."
+  },
+  "Timewarped Nightmare": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 8,
+   "hp": 5,
+   "text": "Deathrattle: Give a different friendly Undead \"Deathrattle: Summon a Timewarped Nightmare.\""
+  },
+  "Timewarped Sergeant": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "Undead",
+   "atk": 8,
+   "hp": 5,
+   "text": "Deathrattle: Give your other minions +3 Health. (Improves permanently after this gains Attack!)"
+  },
+  "Timewarped Amalgadon": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "All",
+   "atk": 8,
+   "hp": 8,
+   "text": "Divine Shield, Taunt, Windfury, Venomous Deathrattle: Summon two 1/1 Plants."
+  },
+  "Timewarped Ball of Minions": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "All",
+   "atk": 10,
+   "hp": 10,
+   "text": "Activate (3): Give a different friendly minion this minion's stats."
+  },
+  "Timewarped Phalanx": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "All",
+   "atk": 5,
+   "hp": 5,
+   "text": "Deathrattle: Give a friendly minion of each type +2/+2 permanently. Improves after you play a minion with no type."
+  },
+  "Timewarped Tour Group": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "All",
+   "atk": 6,
+   "hp": 7,
+   "text": "Whenever you play a card, give friendly minions of its Tier or higher +2/+2."
+  },
+  "Timewarped Mirror Mage": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": 9,
+   "hp": 9,
+   "text": "Activate (0): Get a plain copy of a random friendly minion (except Timewarped minions)."
+  },
+  "Timewarped Wallow": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": 10,
+   "hp": 10,
+   "text": "Activate (3): Discover a minion of your most common type from Tier 4 or above with a Dark Gift."
+  },
+  "Timewarped Fuel": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Discover two Tier 6 minions with Dark Gifts."
+  },
+  "Timewarped Rite of Atrocity": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Choose a minion to get a plain copy of. Then choose a Dark Gift to give it."
+  },
+  "Timewarped Story": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Give a minion every Bonus Keyword."
+  },
+  "Timewarped Wisdomball": {
+   "section": "New Major Timewarp Cards",
+   "tier": 5,
+   "types": "",
+   "atk": null,
+   "hp": null,
+   "text": "Your Refreshes this turn will occasionally be helpful."
+  }
+ }
+}

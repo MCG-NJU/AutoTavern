@@ -102,7 +102,7 @@ fn selling_counts_down_flurgl_and_grows_ozumats_tentacle() {
     assert_eq!(
         text(&mut g, ozumat).as_deref(),
         Some(
-            "When you have space in combat, summon a 5/5 Tentacle with Taunt. (Gains +1/+1 \
+            "Once you have space each combat, summon a 5/5 Tentacle with Taunt. (Gains +1/+1 \
              after you sell a minion!)"
         )
     );

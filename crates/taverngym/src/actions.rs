@@ -58,6 +58,7 @@ pub enum Action {
     HeroPower(usize),
     DarkGift,
     Cancel,
+    NextHandPage,
     Buy(usize),
     Sell(usize),
     Activate(usize),
@@ -77,6 +78,8 @@ impl Action {
             Action::HeroPower(slot) => A_HERO_POWER + slot,
             Action::DarkGift => A_DARK_GIFT,
             Action::Cancel => A_CANCEL,
+            // Moving board position zero to itself was always illegal.
+            Action::NextHandPage => A_MOVE,
             Action::Buy(i) => A_BUY + i,
             Action::Sell(i) => A_SELL + i,
             Action::Activate(i) => A_ACTIVATE + i,
@@ -114,6 +117,7 @@ impl Action {
                     board: k % N_BOARD,
                 }
             }
+            A_MOVE => Action::NextHandPage,
             _ if a < N_ACTIONS => {
                 let k = a - A_MOVE;
                 Action::Move {
@@ -141,9 +145,7 @@ impl Game {
             *n = n.saturating_sub(1);
         }
         self.recruit_deaths();
-        if self.cfg.experimental_mode {
-            self.players[p].normalize_timewarp_hand_limit(self.cfg.hand_size);
-        }
+        self.players[p].normalize_timewarp_hand_limit(self.cfg.hand_size);
         if self.players[p].alive && !self.players[p].hand_queue.is_empty() {
             self.flush_hand_queue(p);
         }
@@ -160,6 +162,22 @@ impl Game {
         match a {
             Action::Choose(i) => self.choose(p, i),
             Action::Cancel => self.cancel(p),
+            Action::NextHandPage => {
+                let pl = &mut self.players[p];
+                let pages = pl.hand.len().div_ceil(N_HAND);
+                if self.phase != Phase::Recruit
+                    || !pl.alive
+                    || pl.ended_turn
+                    || pl.skipping
+                    || !pl.pending.is_empty()
+                    || pages <= 1
+                    || (!pl.uncapped && pl.actions_this_turn > self.cfg.action_cap(self.turn))
+                {
+                    return Err("no other hand page available");
+                }
+                pl.hand_page = (pl.hand_page + 1) % pages;
+                Ok(())
+            }
             _ if self.phase == Phase::HeroSelect => Err("choose a hero first"),
             Action::EndTurn => self.end_turn(p),
             _ if !self.players[p].uncapped
@@ -197,7 +215,18 @@ impl Game {
     }
 
     pub fn apply_index(&mut self, p: PlayerId, a: usize) -> ActResult {
-        let act = Action::decode(a).ok_or("bad action index")?;
+        let offset = self.players[p].hand_page * N_HAND;
+        let act = match Action::decode(a).ok_or("bad action index")? {
+            Action::Play { hand, pos } => Action::Play {
+                hand: offset + hand,
+                pos,
+            },
+            Action::Magnetize { hand, board } => Action::Magnetize {
+                hand: offset + hand,
+                board,
+            },
+            other => other,
+        };
         self.apply(p, act)
     }
 
@@ -256,7 +285,9 @@ impl Game {
             m[A_ACTIVATE + i] = self.can_activate(p, i);
         }
         let board_full = pl.board.len() >= cfg.board_size;
-        for (h, card) in pl.hand.iter().enumerate().take(N_HAND) {
+        m[A_MOVE] = pl.hand.len() > N_HAND;
+        let offset = pl.hand_page * N_HAND;
+        for (h, card) in pl.hand.iter().skip(offset).take(N_HAND).enumerate() {
             if card.locked > 0 {
                 continue;
             }
@@ -268,7 +299,7 @@ impl Game {
                         }
                     }
                     for b in 0..pl.board.len().min(N_BOARD) {
-                        m[A_MAGNETIZE + h * N_BOARD + b] = self.can_magnetize(p, h, b);
+                        m[A_MAGNETIZE + h * N_BOARD + b] = self.can_magnetize(p, offset + h, b);
                     }
                 }
                 Item::Spell { card: c, .. } => {

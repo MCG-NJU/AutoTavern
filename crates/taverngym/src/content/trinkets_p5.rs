@@ -150,7 +150,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         ids.iter().filter_map(|e| c.minion(*e).cloned()).collect();
                     c.cs[me.side]
                         .stored
-                        .insert(FERMENTER_KEY - u32::from(me.card.0), copies);
+                        .insert(FERMENTER_KEY - me.card.0, copies);
                     for e in ids {
                         c.destroy(e);
                     }
@@ -163,9 +163,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     if !c.friendly(me.side).is_empty() {
                         return;
                     }
-                    let Some(saved) = c.cs[me.side]
-                        .stored
-                        .remove(&(FERMENTER_KEY - u32::from(me.card.0)))
+                    let Some(saved) = c.cs[me.side].stored.remove(&(FERMENTER_KEY - me.card.0))
                     else {
                         return;
                     };

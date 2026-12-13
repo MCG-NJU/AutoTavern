@@ -138,17 +138,18 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
 /// Phase 1 Dragons.
 pub fn scripts_p1() -> Vec<(&'static str, Script)> {
     vec![
-        // Scarlet Survivor: once this reaches 6 Attack, gain Divine Shield (counter = done).
+        // Scarlet Survivor: Mission: once this reaches 6 Attack, gain Divine Shield permanently
+        // (37.2; counter = done). Reached in combat, the warband minion keeps the Divine Shield
+        // and the completed Mission.
         (
             "BG35_814",
             Script {
                 on_stats: Some(|c, me| {
-                    if let Some(m) = c.minion_mut(me.eid)
-                        && m.counter == 0
-                        && m.atk >= 6
+                    if c.minion(me.eid)
+                        .is_some_and(|m| m.counter == 0 && m.atk >= 6)
                     {
-                        m.counter = 1;
-                        c.give_kw(me.eid, Kw::DIVINE_SHIELD);
+                        c.counter_perm(me.side, me.eid, 1);
+                        c.give_kw_perm(me.side, me.eid, Kw::DIVINE_SHIELD);
                     }
                 }),
                 on_create: Some(|m| {

@@ -57,6 +57,9 @@ fn take_source(c: &mut Ctx, side: Side) -> bool {
         c.set_card_data(side, knockoff, left - 1);
         return true;
     }
+    if super::new372_d::wisdomball_helps(c, side) {
+        return true;
+    }
     let chromie = cid(CHROMIE);
     if let Some(m) = c.boards[side]
         .iter_mut()

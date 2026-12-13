@@ -128,10 +128,7 @@ fn describe((site, arg): (u8, u32)) -> String {
         Some(Site::Deaths) => format!("depth {arg}"),
         Some(Site::Triples) => format!("side {arg}"),
         _ if arg == u32::MAX => return name.to_string(),
-        _ => match u16::try_from(arg)
-            .ok()
-            .and_then(|c| db().try_get(CardId(c)))
-        {
+        _ => match db().try_get(CardId(arg)) {
             Some(c) => format!("{} {}", c.id, c.name),
             None => format!("{arg}"),
         },

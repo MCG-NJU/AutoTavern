@@ -59,10 +59,12 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Rescue Bot: Deathrattle: get 1 (2) Repair Jobs.
+        // Rescue Bot: Battlecry and Deathrattle: get 1 (2) Repair Jobs (37.2: the Battlecry is
+        // new).
         (
             "BG36_854",
             Script {
+                battlecry: Some(|c, me, _| give_n(c, me.side, "BG36_624", me.g() as usize)),
                 deathrattle: Some(|c, me| give_n(c, me.side, "BG36_624", me.g() as usize)),
                 ..E
             },

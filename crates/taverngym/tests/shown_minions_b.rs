@@ -137,15 +137,15 @@ fn hackerfin_counts_the_bonus_keywords_of_the_warband() {
     assert_eq!(
         hand_text(&mut g, 0).as_deref(),
         Some(
-            "Battlecry: Give your other minions +9/+6. (Improved by each different Bonus \
-             Keyword in your warband!)"
+            "Battlecry: Give your other minions +9/+6. Repeat for each different Bonus \
+             Keyword in your warband."
         )
     );
     assert_eq!(
         fresh_text(&mut g, "BG31_148_G").as_deref(),
         Some(
-            "Battlecry: Give your other minions +18/+12. (Improved by each different Bonus \
-             Keyword in your warband!)"
+            "Battlecry: Give your other minions +18/+12. Repeat for each different Bonus \
+             Keyword in your warband."
         )
     );
     play_last(&mut g, 0);
@@ -272,7 +272,7 @@ fn gold_counters_show_the_gold_left() {
     );
     assert_eq!(
         board_text(&mut g, 2).as_deref(),
-        Some("After you spend 9 Gold, get a random Bounty. (5 Gold left!)")
+        Some("After you spend 10 Gold, get a random Bounty. (6 Gold left!)")
     );
     // 7 Gold spent: both five-Gold thresholds have fired once, with remainder 2.
     spend(&mut g, 3);
@@ -289,7 +289,7 @@ fn gold_counters_show_the_gold_left() {
     );
     assert_eq!(
         board_text(&mut g, 2).as_deref(),
-        Some("After you spend 9 Gold, get a random Bounty. (2 Gold left!)")
+        Some("After you spend 10 Gold, get a random Bounty. (3 Gold left!)")
     );
     // The normal Escapee prints "1 turn sooner".
     set_board(&mut g, 0, &[ESCAPEE]);
@@ -367,14 +367,14 @@ fn hooktusk_shows_the_golden_minions_played() {
     assert_eq!(
         board_text(&mut g, 0).as_deref(),
         Some(
-            "After you Discover a card, give your Pirates +3/+3. (Improved by Golden \
+            "After you Discover a card, give your other Pirates +6/+6. (Improved by Golden \
              minions you played this game!)"
         )
     );
     assert_eq!(
         board_text(&mut g, 1).as_deref(),
         Some(
-            "After you Discover a card, give your Pirates +6/+6. (Improved by Golden \
+            "After you Discover a card, give your other Pirates +12/+12. (Improved by Golden \
              minions you played this game!)"
         )
     );

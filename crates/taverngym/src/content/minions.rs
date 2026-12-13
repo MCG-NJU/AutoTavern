@@ -70,6 +70,8 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
+        // Zoatroid: when you sell this, get 1 (2) 1/1 Tentacles (37.2: the Tentacle is a 1/1
+        // without Taunt, `tools/overlays/37.2.manual.json`).
         (
             "BG36_098",
             Script {
@@ -544,7 +546,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             "BG34_856",
             Script {
                 deathrattle: Some(|c, me| c.add_player_effect(me.side, me.card, me.g())),
-                ..refresh_effect(|c, me, e| refresh_random_tavern_minion(c, me, e, 4, 4))
+                ..refresh_effect(|c, me, e| refresh_random_tavern_minion(c, me, e, 6, 6))
             },
         ),
         // En-Djinn Blazer: Battlecry: same, +10/+10 (golden: twice).
@@ -757,11 +759,11 @@ fn scarlet_skull(c: &mut Ctx, me: Me) {
     }
 }
 
-/// Humming Bird: a combat-wide aura (`SideState::beast_atk_aura`), so Beasts summoned later
+/// Humming Bird: a combat-wide aura (`SideState::bird_atk_aura`), so minions summoned later
 /// get it too, once, even after the Bird dies.
 fn humming_bird(c: &mut Ctx, me: Me) {
-    c.cs[me.side].beast_atk_aura += me.g();
-    for e in c.friendly_where(me.side, |m| m.is(Races::BEAST)) {
+    c.cs[me.side].bird_atk_aura += me.g();
+    for e in c.friendly(me.side) {
         c.buff(e, me.g(), 0);
     }
 }
@@ -817,11 +819,13 @@ fn shown_baller(c: &Ctx, sh: &crate::script::Shown) -> Vec<i32> {
     vec![(1 + bonus) * sh.g()]
 }
 
+/// Surfing Sylvar: at the end of your turn, give adjacent minions +2 (+4) Attack, repeated for
+/// each friendly Golden minion (37.2; +1 (+2) before).
 fn surfing_sylvar(c: &mut Ctx, me: Me) {
     let goldens = c.boards[me.side].iter().filter(|m| m.golden).count() as i32;
     for _ in 0..(1 + goldens) {
         for n in c.neighbors(me.eid) {
-            c.buff(n, me.g(), 0);
+            c.buff(n, 2 * me.g(), 0);
         }
     }
 }
@@ -921,7 +925,7 @@ fn boom_in_a_box(c: &mut Ctx, me: Me) {
 }
 
 fn plaguerunner(c: &mut Ctx, me: Me) {
-    let v = if c.combat { 2 } else { 4 } * me.g();
+    let v = if c.combat { 3 } else { 6 } * me.g();
     c.bump_player_stat(me.side, |st| {
         st.undead_atk = st.undead_atk.saturating_add(v)
     });
@@ -962,15 +966,17 @@ fn cutthroat_kthir(c: &mut Ctx, me: Me, e: &Event) {
 
 /// Goldrinn: Beasts have +7/+7 until next turn -- in combat a combat-wide aura, so Beasts summoned
 /// later get it too (33.2.2 wording "rest of this combat").
+/// Goldrinn (37.2): "Your Beasts have +5/+5 (+10/+10) this game (wherever they are)".
 fn goldrinn(c: &mut Ctx, me: Me) {
-    let k = 7 * me.g();
-    if c.combat {
-        c.cs[me.side].beast_atk_aura += k;
-        c.cs[me.side].beast_hp_aura += k;
-    }
-    for e in c.friendly_where(me.side, |m| m.is(Races::BEAST)) {
-        c.buff_temp(e, k, k);
-    }
+    beasts_this_game(c, me.side, 6 * me.g());
+}
+
+/// "Your Beasts have +k/+k this game (wherever they are)": Goldrinn, Goldrinn's Blessing.
+pub(crate) fn beasts_this_game(c: &mut Ctx, side: Side, k: i32) {
+    c.bump_player_stat(side, |s| {
+        s.beast_atk = s.beast_atk.saturating_add(k);
+        s.beast_hp = s.beast_hp.saturating_add(k);
+    });
 }
 
 fn ghastcoiler(c: &mut Ctx, me: Me) {
@@ -1029,7 +1035,7 @@ fn kalecgos(c: &mut Ctx, me: Me, e: &Event) {
         return;
     }
     for x in c.friendly_where(me.side, |m| m.is(Races::DRAGON)) {
-        c.buff(x, 2 * me.g(), 2 * me.g());
+        c.buff(x, 3 * me.g(), 3 * me.g());
     }
 }
 

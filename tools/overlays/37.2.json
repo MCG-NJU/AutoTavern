@@ -1,0 +1,8392 @@
+{
+ "meta": {
+  "server_patch": "37.2",
+  "overlay": "tools/overlays/37.2.json (tools/blizzard_cards.py, card library snapshot 2026-11-29)"
+ },
+ "new_cards": [
+  {
+   "id": "DBF_1694",
+   "dbf": 1694,
+   "kind": "spell",
+   "name": "Bananas",
+   "name_zh": "香蕉",
+   "tier": 0,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [],
+   "text": "Give a minion +1/+1.",
+   "text_zh": "使一个随从获得+1/+1。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_105523",
+   "dbf": 105523,
+   "kind": "minion",
+   "name": "Emerald Proto-Whelp",
+   "name_zh": "翡翠始祖雏龙",
+   "tier": 1,
+   "atk": 0,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "DBF_105529",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "At the end of your turn, gain +1/+1.",
+   "text_zh": "在你的回合结束时，获得+1/+1。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_105529",
+   "dbf": 105529,
+   "kind": "minion",
+   "name": "Emerald Proto-Whelp",
+   "name_zh": "翡翠始祖雏龙",
+   "tier": 1,
+   "atk": 0,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "",
+   "normal": "DBF_105523",
+   "pools": [],
+   "text": "At the end of your turn, gain +2/+2.",
+   "text_zh": "在你的回合结束时，获得+2/+2。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134513",
+   "dbf": 134513,
+   "kind": "minion",
+   "name": "Obsessive Artisan",
+   "name_zh": "着魔的工匠",
+   "tier": 2,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DISCOVER",
+    "MISSION"
+   ],
+   "golden": "DBF_134514",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Mission: Buy 5 cards to Discover a Tier 4 minion. (5 left!)",
+   "text_zh": "使命：购买5张牌，即可发现一个等级4的随从。（还剩5张！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134514",
+   "dbf": 134514,
+   "kind": "minion",
+   "name": "Obsessive Artisan",
+   "name_zh": "着魔的工匠",
+   "tier": 2,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DISCOVER",
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_134513",
+   "pools": [],
+   "text": "Mission: Buy 5 cards to Discover two Tier 4 minions. (5 left!)",
+   "text_zh": "使命：购买5张牌，即可发现两个等级4的随从。（还剩5张！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134521",
+   "dbf": 134521,
+   "kind": "minion",
+   "name": "Hardy Felhound",
+   "name_zh": "强韧地狱犬",
+   "tier": 2,
+   "atk": 1,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "RESILIENT"
+   ],
+   "golden": "DBF_134522",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Resilient",
+   "text_zh": "坚韧",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134522",
+   "dbf": 134522,
+   "kind": "minion",
+   "name": "Hardy Felhound",
+   "name_zh": "强韧地狱犬",
+   "tier": 2,
+   "atk": 2,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "RESILIENT"
+   ],
+   "golden": "",
+   "normal": "DBF_134521",
+   "pools": [],
+   "text": "Resilient",
+   "text_zh": "坚韧",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134523",
+   "dbf": 134523,
+   "kind": "minion",
+   "name": "Nonchalant Napper",
+   "name_zh": "散漫的睡魔",
+   "tier": 5,
+   "atk": 6,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "RESILIENT"
+   ],
+   "golden": "DBF_134524",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Resilient Whenever this is attacked, get a random Tavern spell.",
+   "text_zh": "坚韧。每当本随从被攻击时，随机获取一张酒馆法术牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134524",
+   "dbf": 134524,
+   "kind": "minion",
+   "name": "Nonchalant Napper",
+   "name_zh": "散漫的睡魔",
+   "tier": 5,
+   "atk": 12,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "RESILIENT"
+   ],
+   "golden": "",
+   "normal": "DBF_134523",
+   "pools": [],
+   "text": "Resilient Whenever this is attacked, get 2 random Tavern spells.",
+   "text_zh": "坚韧。每当本随从被攻击时，随机获取2张酒馆法术牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134525",
+   "dbf": 134525,
+   "kind": "minion",
+   "name": "Pain Promoter",
+   "name_zh": "痛苦汇集者",
+   "tier": 4,
+   "atk": 6,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [],
+   "golden": "DBF_134526",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Has +1/+2 for each damage your hero has taken this game (wherever this is).",
+   "text_zh": "在本局对战中，你的英雄每受到过一点伤害，便拥有+1/+2（无论本随从在哪）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134526",
+   "dbf": 134526,
+   "kind": "minion",
+   "name": "Pain Promoter",
+   "name_zh": "痛苦汇集者",
+   "tier": 4,
+   "atk": 12,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134525",
+   "pools": [],
+   "text": "Has +2/+4 for each damage your hero has taken this game (wherever this is).",
+   "text_zh": "在本局对战中，你的英雄每受到过一点伤害，便拥有+2/+4（无论本随从在哪）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134527",
+   "dbf": 134527,
+   "kind": "minion",
+   "name": "Imp-erial",
+   "name_zh": "小鬼大帝",
+   "tier": 3,
+   "atk": 4,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "MISSION",
+    "RESILIENT",
+    "TAUNT"
+   ],
+   "golden": "DBF_134528",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Taunt, Resilient Mission: Once this is attacked 5 times, get a random Golden Demon. (5 left!)",
+   "text_zh": "嘲讽。坚韧。使命：一旦本随从被攻击5次，随机获取一张金色恶魔牌。（还剩5次！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134528",
+   "dbf": 134528,
+   "kind": "minion",
+   "name": "Imp-erial",
+   "name_zh": "小鬼大帝",
+   "tier": 3,
+   "atk": 8,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "MISSION",
+    "RESILIENT",
+    "TAUNT"
+   ],
+   "golden": "",
+   "normal": "DBF_134527",
+   "pools": [],
+   "text": "Taunt, Resilient Mission: Once this is attacked 5 times, get two random Golden Demons. (5 left!)",
+   "text_zh": "嘲讽。坚韧。使命：一旦本随从被攻击5次，随机获取两张金色恶魔牌。（还剩5次！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134529",
+   "dbf": 134529,
+   "kind": "minion",
+   "name": "Future Fighter",
+   "name_zh": "未来的斗士",
+   "tier": 2,
+   "atk": 2,
+   "hp": 2,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "DBF_134530",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "At the end of your turn, reduce the cost of the next Battlecry minion you buy by (1).",
+   "text_zh": "在你的回合结束时，使你购买的下一张战吼随从牌的消耗减少（1）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134530",
+   "dbf": 134530,
+   "kind": "minion",
+   "name": "Future Fighter",
+   "name_zh": "未来的斗士",
+   "tier": 2,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "",
+   "normal": "DBF_134529",
+   "pools": [],
+   "text": "At the end of your turn, reduce the cost of the next two Battlecry minions you buy by (1).",
+   "text_zh": "在你的回合结束时，使你购买的下两张战吼随从牌的消耗减少（1）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134533",
+   "dbf": 134533,
+   "kind": "minion",
+   "name": "Scaled Sovereign",
+   "name_zh": "鳞甲龙君",
+   "tier": 6,
+   "atk": 5,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [],
+   "golden": "DBF_134534",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Activate (2): Cast Dragonstorm. After you play a Dragon, refresh this.",
+   "text_zh": "发动（2）：施放巨龙风暴。在你使用一张龙牌后，复原此效果。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134534",
+   "dbf": 134534,
+   "kind": "minion",
+   "name": "Scaled Sovereign",
+   "name_zh": "鳞甲龙君",
+   "tier": 6,
+   "atk": 10,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134533",
+   "pools": [],
+   "text": "Activate (2): Cast Dragonstorm. After you play a Dragon, refresh this.",
+   "text_zh": "发动（2）：施放巨龙风暴。在你使用一张龙牌后，复原此效果。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134535",
+   "dbf": 134535,
+   "kind": "minion",
+   "name": "Twilight Traverser",
+   "name_zh": "暮光截击飞龙",
+   "tier": 4,
+   "atk": 3,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "DBF_134536",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "At the end of your turn, get a random Chromadrake.",
+   "text_zh": "在你的回合结束时，随机获取一张多彩幼龙。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134536",
+   "dbf": 134536,
+   "kind": "minion",
+   "name": "Twilight Traverser",
+   "name_zh": "暮光截击飞龙",
+   "tier": 4,
+   "atk": 6,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "",
+   "normal": "DBF_134535",
+   "pools": [],
+   "text": "At the end of your turn, get 2 random Chromadrakes.",
+   "text_zh": "在你的回合结束时，随机获取2张多彩幼龙。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134537",
+   "dbf": 134537,
+   "kind": "minion",
+   "name": "Thunder Knight",
+   "name_zh": "雷霆骑士",
+   "tier": 5,
+   "atk": 5,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "DBF_134538",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "When you sell this, get a Command the Elements.",
+   "text_zh": "当你出售本随从时，获取一张号令元素。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134538",
+   "dbf": 134538,
+   "kind": "minion",
+   "name": "Thunder Knight",
+   "name_zh": "雷霆骑士",
+   "tier": 5,
+   "atk": 10,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134537",
+   "pools": [],
+   "text": "When you sell this, get 2 copies of Command the Elements.",
+   "text_zh": "当你出售本随从时，获取2张号令元素。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134539",
+   "dbf": 134539,
+   "kind": "minion",
+   "name": "Land Upheaver",
+   "name_zh": "裂地元素",
+   "tier": 6,
+   "atk": 8,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_134540",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Deathrattle: Give your Elementals +2/+2. (Improved by each Elemental you played this game!)",
+   "text_zh": "亡语：使你的元素获得+2/+2。（在本局对战中，你每使用过一张元素牌都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134540",
+   "dbf": 134540,
+   "kind": "minion",
+   "name": "Land Upheaver",
+   "name_zh": "裂地元素",
+   "tier": 6,
+   "atk": 16,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_134539",
+   "pools": [],
+   "text": "Deathrattle: Give your Elementals +2/+2 twice. (Improved by each Elemental you played this game!)",
+   "text_zh": "亡语：使你的元素获得+2/+2，触发两次。（在本局对战中，你每使用过一张元素牌都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134541",
+   "dbf": 134541,
+   "kind": "minion",
+   "name": "Tsunami Surfer",
+   "name_zh": "海啸冲浪者",
+   "tier": 3,
+   "atk": 3,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "DBF_134542",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "At the end of your turn, get a random Elemental Invocation.",
+   "text_zh": "在你的回合结束时，随机获取一张元素祈咒。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134542",
+   "dbf": 134542,
+   "kind": "minion",
+   "name": "Tsunami Surfer",
+   "name_zh": "海啸冲浪者",
+   "tier": 3,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "",
+   "normal": "DBF_134541",
+   "pools": [],
+   "text": "At the end of your turn, get 2 random Elemental Invocations.",
+   "text_zh": "在你的回合结束时，随机获取2张元素祈咒。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134543",
+   "dbf": 134543,
+   "kind": "minion",
+   "name": "Effusive Dancer",
+   "name_zh": "热火舞者",
+   "tier": 4,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_134544",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Battlecry and Deathrattle: Get a random Elemental Invocation.",
+   "text_zh": "战吼，亡语：随机获取一张元素祈咒。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134544",
+   "dbf": 134544,
+   "kind": "minion",
+   "name": "Effusive Dancer",
+   "name_zh": "热火舞者",
+   "tier": 4,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_134543",
+   "pools": [],
+   "text": "Battlecry and Deathrattle: Get 2 random Elemental Invocations.",
+   "text_zh": "战吼，亡语：随机获取2张元素祈咒。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134547",
+   "dbf": 134547,
+   "kind": "minion",
+   "name": "Prototype Builder",
+   "name_zh": "原型构筑机",
+   "tier": 3,
+   "atk": 1,
+   "hp": 1,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [],
+   "golden": "DBF_134548",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Once you have space each combat, summon an Ancestral Automaton. Give it this minion's Bonus Keywords.",
+   "text_zh": "每场战斗中，一旦你有空位，召唤一个星元自动机，并使其获得本随从的额外关键词。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134548",
+   "dbf": 134548,
+   "kind": "minion",
+   "name": "Prototype Builder",
+   "name_zh": "原型构筑机",
+   "tier": 3,
+   "atk": 2,
+   "hp": 2,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134547",
+   "pools": [],
+   "text": "Once you have space each combat, summon a Golden Ancestral Automaton. Give it this minion's Bonus Keywords.",
+   "text_zh": "每场战斗中，一旦你有空位，召唤一个金色星元自动机，并使其获得本随从的额外关键词。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134549",
+   "dbf": 134549,
+   "kind": "minion",
+   "name": "Hammer Hero",
+   "name_zh": "硬锤英雄",
+   "tier": 4,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "MAGNETIC"
+   ],
+   "golden": "DBF_134550",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "After a friendly minion loses Divine Shield, give your minions +1/+1. After you Magnetize, improve this.",
+   "text_zh": "在一个友方随从失去圣盾后，使你的随从获得+1/+1。在你磁力吸附后，提升此效果。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134550",
+   "dbf": 134550,
+   "kind": "minion",
+   "name": "Hammer Hero",
+   "name_zh": "硬锤英雄",
+   "tier": 4,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "MAGNETIC"
+   ],
+   "golden": "",
+   "normal": "DBF_134549",
+   "pools": [],
+   "text": "After a friendly minion loses Divine Shield, give your minions +2/+2. After you Magnetize, improve this.",
+   "text_zh": "在一个友方随从失去圣盾后，使你的随从获得+2/+2。在你磁力吸附后，提升此效果。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134555",
+   "dbf": 134555,
+   "kind": "minion",
+   "name": "Gorloc Gardener",
+   "name_zh": "鳄鱼人园丁",
+   "tier": 5,
+   "atk": 4,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [],
+   "golden": "DBF_134556",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "After you play 3 minions, get a random Tier 3 Tavern spell. (3 left!)",
+   "text_zh": "在你使用3张随从牌后，随机获取一张等级3的酒馆法术牌。（还剩3张！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134556",
+   "dbf": 134556,
+   "kind": "minion",
+   "name": "Gorloc Gardener",
+   "name_zh": "鳄鱼人园丁",
+   "tier": 5,
+   "atk": 8,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134555",
+   "pools": [],
+   "text": "After you play 3 minions, get two random Tier 3 Tavern spells. (3 left!)",
+   "text_zh": "在你使用3张随从牌后，随机获取两张等级3的酒馆法术牌。（还剩3张！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134557",
+   "dbf": 134557,
+   "kind": "minion",
+   "name": "Bloodfin Scholar",
+   "name_zh": "血鳍智者",
+   "tier": 5,
+   "atk": 6,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "DBF_134558",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "At the end of your turn, cast a copy of the left-most Tavern spell in your hand (targets this if possible).",
+   "text_zh": "在你的回合结束时，施放你手牌中最左边的酒馆法术牌的一张复制（尽可能以本随从为目标）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134558",
+   "dbf": 134558,
+   "kind": "minion",
+   "name": "Bloodfin Scholar",
+   "name_zh": "血鳍智者",
+   "tier": 5,
+   "atk": 12,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "",
+   "normal": "DBF_134557",
+   "pools": [],
+   "text": "At the end of your turn, cast a copy of the left-most Tavern spell in your hand twice (targets this if possible).",
+   "text_zh": "在你的回合结束时，施放你手牌中最左边的酒馆法术牌的一张复制，触发两次（尽可能以本随从为目标）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134573",
+   "dbf": 134573,
+   "kind": "minion",
+   "name": "Hostile Haggler",
+   "name_zh": "恶意砍价者",
+   "tier": 2,
+   "atk": 3,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "DBF_134574",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "At the start of your turn, reduce the cost of two random cards in the Tavern by (1).",
+   "text_zh": "在你的回合开始时，随机使酒馆中两张牌的消耗减少（1）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134574",
+   "dbf": 134574,
+   "kind": "minion",
+   "name": "Hostile Haggler",
+   "name_zh": "恶意砍价者",
+   "tier": 2,
+   "atk": 6,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134573",
+   "pools": [],
+   "text": "At the start of your turn, reduce the cost of two random cards in the Tavern by (2).",
+   "text_zh": "在你的回合开始时，随机使酒馆中两张牌的消耗减少（2）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134577",
+   "dbf": 134577,
+   "kind": "minion",
+   "name": "Freedom Fighter",
+   "name_zh": "自由斗士",
+   "tier": 5,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "DBF_134578",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever you buy a card that costs (2) or less, give your Pirates +4/+4.",
+   "text_zh": "每当你购买消耗为（2）或以下的牌，使你的海盗获得+4/+4。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134578",
+   "dbf": 134578,
+   "kind": "minion",
+   "name": "Freedom Fighter",
+   "name_zh": "自由斗士",
+   "tier": 5,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134577",
+   "pools": [],
+   "text": "Whenever you buy a card that costs (2) or less, give your Pirates +4/+4 twice.",
+   "text_zh": "每当你购买消耗为（2）或以下的牌，使你的海盗获得+4/+4，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134579",
+   "dbf": 134579,
+   "kind": "minion",
+   "name": "Voidtouched Geopriestess",
+   "name_zh": "虚触大地祭司",
+   "tier": 5,
+   "atk": 5,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [],
+   "golden": "DBF_134580",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever a friendly minion gains a Bonus Keyword, this plays 2 Blood Gems on all your minions.",
+   "text_zh": "每当一个友方随从获得一个额外关键词，本随从对你的所有随从各使用2张鲜血宝石。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134580",
+   "dbf": 134580,
+   "kind": "minion",
+   "name": "Voidtouched Geopriestess",
+   "name_zh": "虚触大地祭司",
+   "tier": 5,
+   "atk": 10,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134579",
+   "pools": [],
+   "text": "Whenever a friendly minion gains a Bonus Keyword, this plays 4 Blood Gems on all your minions.",
+   "text_zh": "每当一个友方随从获得一个额外关键词，本随从对你的所有随从各使用4张鲜血宝石。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134581",
+   "dbf": 134581,
+   "kind": "minion",
+   "name": "Dauntless Adventurer",
+   "name_zh": "无畏的冒险者",
+   "tier": 5,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "DBF_134582",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Battlecry: This plays 2 Blood Gems on a friendly Quilboar. (Improved by each different Bonus Keyword in your warband!)",
+   "text_zh": "战吼：本随从对一个友方野猪人使用2张鲜血宝石。（你的战队中每有一个不同的额外关键词都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134582",
+   "dbf": 134582,
+   "kind": "minion",
+   "name": "Dauntless Adventurer",
+   "name_zh": "无畏的冒险者",
+   "tier": 5,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "",
+   "normal": "DBF_134581",
+   "pools": [],
+   "text": "Battlecry: This plays 4 Blood Gems on a friendly Quilboar. (Improved by each different Bonus Keyword in your warband!)",
+   "text_zh": "战吼：本随从对一个友方野猪人使用4张鲜血宝石。（你的战队中每有一个不同的额外关键词都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134585",
+   "dbf": 134585,
+   "kind": "minion",
+   "name": "Tenacious Thorn-witch",
+   "name_zh": "顽强的棘刺女巫",
+   "tier": 3,
+   "atk": 3,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "DBF_134586",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Mission: Once 8 spells are cast on this, your Blood Gems give an extra +2/+3 this game. (8 left!)",
+   "text_zh": "使命：一旦对本随从施放8个法术，你的鲜血宝石在本局对战中使随从额外获得+2/+3。（还剩8个！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134586",
+   "dbf": 134586,
+   "kind": "minion",
+   "name": "Tenacious Thorn-witch",
+   "name_zh": "顽强的棘刺女巫",
+   "tier": 3,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_134585",
+   "pools": [],
+   "text": "Mission: Once 8 spells are cast on this, your Blood Gems give an extra +4/+6 this game. (8 left!)",
+   "text_zh": "使命：一旦对本随从施放8个法术，你的鲜血宝石在本局对战中使随从额外获得+4/+6。（还剩8个！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134587",
+   "dbf": 134587,
+   "kind": "minion",
+   "name": "Brutal Bristlethorn",
+   "name_zh": "残暴的刺棘野猪人",
+   "tier": 4,
+   "atk": 4,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [],
+   "golden": "DBF_134588",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "After you spend 5 Gold, gain a random Bonus Keyword until next turn. (5 left!)",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134588",
+   "dbf": 134588,
+   "kind": "minion",
+   "name": "Brutal Bristlethorn",
+   "name_zh": "残暴的刺棘野猪人",
+   "tier": 4,
+   "atk": 8,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134587",
+   "pools": [],
+   "text": "After you spend Gold, gain two random Bonus Keywords until next turn. (5 left!)",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134589",
+   "dbf": 134589,
+   "kind": "minion",
+   "name": "Saronite Colossus",
+   "name_zh": "萨隆邪铁巨怪",
+   "tier": 4,
+   "atk": 4,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [],
+   "golden": "DBF_134590",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever you would summon an excess minion, give your highest-Health minion +10/+10.",
+   "text_zh": "每当你即将召唤放不下的随从，使你生命值最高的随从获得+10/+10。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134590",
+   "dbf": 134590,
+   "kind": "minion",
+   "name": "Saronite Colossus",
+   "name_zh": "萨隆邪铁巨怪",
+   "tier": 4,
+   "atk": 8,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134589",
+   "pools": [],
+   "text": "Whenever you would summon an excess minion, give your highest-Health minion +20/+20.",
+   "text_zh": "每当你即将召唤放不下的随从，使你生命值最高的随从获得+20/+20。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134593",
+   "dbf": 134593,
+   "kind": "minion",
+   "name": "Patrolling Gargoyle",
+   "name_zh": "巡逻石像鬼",
+   "tier": 2,
+   "atk": 3,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "DBF_134594",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Battlecry: Get an Unholy Ritual.",
+   "text_zh": "战吼：获取一张邪恶仪式。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134594",
+   "dbf": 134594,
+   "kind": "minion",
+   "name": "Patrolling Gargoyle",
+   "name_zh": "巡逻石像鬼",
+   "tier": 2,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "",
+   "normal": "DBF_134593",
+   "pools": [],
+   "text": "Battlecry: Get 2 Unholy Rituals.",
+   "text_zh": "战吼：获取2张邪恶仪式。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134595",
+   "dbf": 134595,
+   "kind": "minion",
+   "name": "Crypt Crawler",
+   "name_zh": "地穴爬行者",
+   "tier": 3,
+   "atk": 5,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "DBF_134596",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Mission: Once 18 friendly minions die, your Undead have +10 Attack this game, wherever they are. (18 left!)",
+   "text_zh": "使命：一旦18个友方随从死亡，在本局对战中你的亡灵拥有+10攻击力，无论它们在哪。（还剩18个！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134596",
+   "dbf": 134596,
+   "kind": "minion",
+   "name": "Crypt Crawler",
+   "name_zh": "地穴爬行者",
+   "tier": 3,
+   "atk": 10,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_134595",
+   "pools": [],
+   "text": "Mission: Once 18 friendly minions die, your Undead have +20 Attack this game, wherever they are. (18 left!)",
+   "text_zh": "使命：一旦18个友方随从死亡，在本局对战中你的亡灵拥有+20攻击力，无论它们在哪。（还剩18个！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134609",
+   "dbf": 134609,
+   "kind": "minion",
+   "name": "Tainted Tormentor",
+   "name_zh": "污秽拷问者",
+   "tier": 5,
+   "atk": 4,
+   "hp": 9,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_134610",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever you summon an Aberration, give it +3 Attack. (Improved by each card you've discarded this game!)",
+   "text_zh": "每当你召唤一个畸变怪，使其获得+3攻击力。（在本局对战中你每弃掉一张牌都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134610",
+   "dbf": 134610,
+   "kind": "minion",
+   "name": "Tainted Tormentor",
+   "name_zh": "污秽拷问者",
+   "tier": 5,
+   "atk": 8,
+   "hp": 18,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134609",
+   "pools": [],
+   "text": "Whenever you summon an Aberration, give it +6 Attack. (Improved by each card you've discarded this game!)",
+   "text_zh": "每当你召唤一个畸变怪，使其获得+6攻击力。（在本局对战中你每弃掉一张牌都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134611",
+   "dbf": 134611,
+   "kind": "minion",
+   "name": "Erupting Eyestalk",
+   "name_zh": "迸裂眼柄",
+   "tier": 3,
+   "atk": 1,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_134612",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever you summon an Aberration, give this and your Deity +2/+1.",
+   "text_zh": "每当你召唤一个畸变怪，使本随从和你的神明获得+2/+1。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134612",
+   "dbf": 134612,
+   "kind": "minion",
+   "name": "Erupting Eyestalk",
+   "name_zh": "迸裂眼柄",
+   "tier": 3,
+   "atk": 2,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134611",
+   "pools": [],
+   "text": "Whenever you summon an Aberration, give this and your Deity +4/+2.",
+   "text_zh": "每当你召唤一个畸变怪，使本随从和你的神明获得+4/+2。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134613",
+   "dbf": 134613,
+   "kind": "minion",
+   "name": "Underrot Infestor",
+   "name_zh": "孢林感染者",
+   "tier": 4,
+   "atk": 6,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_134614",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Deathrattle: Summon two 1/1 Tentacles. Give them this minion's Attack.",
+   "text_zh": "亡语：召唤两个1/1的触手，并使其获得本随从的攻击力。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134614",
+   "dbf": 134614,
+   "kind": "minion",
+   "name": "Underrot Infestor",
+   "name_zh": "孢林感染者",
+   "tier": 4,
+   "atk": 12,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_134613",
+   "pools": [],
+   "text": "Deathrattle: Summon four 1/1 Tentacles. Give them this minion's Attack.",
+   "text_zh": "亡语：召唤四个1/1的触手，并使其获得本随从的攻击力。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134615",
+   "dbf": 134615,
+   "kind": "minion",
+   "name": "Shambling Shadowfiend",
+   "name_zh": "蹒跚的暗影魔",
+   "tier": 5,
+   "atk": 4,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_134616",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Activate (0): Discard a card and its neighbors. Gain 1 Gold for each discarded.",
+   "text_zh": "发动（0）：弃一张牌以及相邻的牌。每弃掉一张，获得1枚铸币。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134616",
+   "dbf": 134616,
+   "kind": "minion",
+   "name": "Shambling Shadowfiend",
+   "name_zh": "蹒跚的暗影魔",
+   "tier": 5,
+   "atk": 8,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_134615",
+   "pools": [],
+   "text": "Activate (0): Discard a card and its neighbors. Gain 2 Gold for each discarded.",
+   "text_zh": "发动（0）：弃一张牌以及相邻的牌。每弃掉一张，获得2枚铸币。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134619",
+   "dbf": 134619,
+   "kind": "minion",
+   "name": "Vindictive Preacher",
+   "name_zh": "复仇的布道者",
+   "tier": 4,
+   "atk": 2,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "AVENGE"
+   ],
+   "golden": "DBF_134620",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Avenge (3): Give your Deity +7/+7.",
+   "text_zh": "复仇（3）：使你的神明获得+7/+7。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_134620",
+   "dbf": 134620,
+   "kind": "minion",
+   "name": "Vindictive Preacher",
+   "name_zh": "复仇的布道者",
+   "tier": 4,
+   "atk": 4,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "AVENGE"
+   ],
+   "golden": "",
+   "normal": "DBF_134619",
+   "pools": [],
+   "text": "Avenge (3): Give your Deity +14/+14.",
+   "text_zh": "复仇（3）：使你的神明获得+14/+14。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135007",
+   "dbf": 135007,
+   "kind": "minion",
+   "name": "Timewarped Muscle-o-Tron",
+   "name_zh": "时空扭曲健身肌器人",
+   "tier": 3,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "MAGNETIC",
+    "MISSION"
+   ],
+   "golden": "DBF_135008",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Mission: Magnetize 3 Mechs to this to double this minion's stats. (3 left!)",
+   "text_zh": "使命：对本随从磁力吸附3个机械即可使本随从属性值翻倍。（还剩3个！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135008",
+   "dbf": 135008,
+   "kind": "minion",
+   "name": "Timewarped Muscle-o-Tron",
+   "name_zh": "时空扭曲健身肌器人",
+   "tier": 3,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "MAGNETIC",
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_135007",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Mission: Magnetize 3 Mechs to this to triple this minion's stats. (3 left!)",
+   "text_zh": "使命：对本随从磁力吸附3个机械即可使本随从属性值变为三倍。（还剩3个！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135013",
+   "dbf": 135013,
+   "kind": "minion",
+   "name": "Surging Sanctifier",
+   "name_zh": "电涌圣洁庇护机",
+   "tier": 6,
+   "atk": 4,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [],
+   "golden": "DBF_135014",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "After you cast a spell on this, cast Sanctify.",
+   "text_zh": "在你对本随从施放法术后，施放圣洁庇护。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135014",
+   "dbf": 135014,
+   "kind": "minion",
+   "name": "Surging Sanctifier",
+   "name_zh": "电涌圣洁庇护机",
+   "tier": 6,
+   "atk": 8,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135013",
+   "pools": [],
+   "text": "After you cast a spell on this, cast Sanctify twice.",
+   "text_zh": "在你对本随从施放法术后，施放圣洁庇护，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135019",
+   "dbf": 135019,
+   "kind": "minion",
+   "name": "Timewarped Hardlight",
+   "name_zh": "时空扭曲强光护卫",
+   "tier": 5,
+   "atk": 7,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD"
+   ],
+   "golden": "DBF_135020",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Divine Shield. After a friendly Divine Shield prevents damage, gain that much Attack.",
+   "text_zh": "圣盾。在一个友方圣盾防止伤害后，获得与伤害等量的攻击力。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135020",
+   "dbf": 135020,
+   "kind": "minion",
+   "name": "Timewarped Hardlight",
+   "name_zh": "时空扭曲强光护卫",
+   "tier": 5,
+   "atk": 14,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD"
+   ],
+   "golden": "",
+   "normal": "DBF_135019",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Divine Shield. After a friendly Divine Shield prevents damage, gain twice that much Attack.",
+   "text_zh": "圣盾。在一个友方圣盾防止伤害后，获得伤害量两倍的攻击力。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135023",
+   "dbf": 135023,
+   "kind": "minion",
+   "name": "Light Generator",
+   "name_zh": "明光生成机",
+   "tier": 6,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD"
+   ],
+   "golden": "DBF_135024",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "After a friendly minion loses Divine Shield, your Tavern spells give an extra +1 Attack this game.",
+   "text_zh": "在一个友方随从失去圣盾后，你的酒馆法术在本局对战中使随从额外获得+1攻击力。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135024",
+   "dbf": 135024,
+   "kind": "minion",
+   "name": "Light Generator",
+   "name_zh": "明光生成机",
+   "tier": 6,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD"
+   ],
+   "golden": "",
+   "normal": "DBF_135023",
+   "pools": [],
+   "text": "After a friendly minion loses Divine Shield, your Tavern spells give an extra +2 Attack this game.",
+   "text_zh": "在一个友方随从失去圣盾后，你的酒馆法术在本局对战中使随从额外获得+2攻击力。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135215",
+   "dbf": 135215,
+   "kind": "minion",
+   "name": "Wave Watcher",
+   "name_zh": "观潮元素",
+   "tier": 5,
+   "atk": 4,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "DBF_135216",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "At the end of your turn, give your Elementals +3/+3. Repeat for each different Bonus Keyword in your warband.",
+   "text_zh": "在你的回合结束时，使你的元素获得+3/+3。你的战队中每有一个不同的额外关键词，重复一次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135216",
+   "dbf": 135216,
+   "kind": "minion",
+   "name": "Wave Watcher",
+   "name_zh": "观潮元素",
+   "tier": 5,
+   "atk": 8,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "",
+   "normal": "DBF_135215",
+   "pools": [],
+   "text": "At the end of your turn, give your Elementals +3/+3 twice. Repeat for each different Bonus Keyword in your warband.",
+   "text_zh": "在你的回合结束时，使你的元素获得+3/+3，触发两次。你的战队中每有一个不同的额外关键词，重复一次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135222",
+   "dbf": 135222,
+   "kind": "tavern_spell",
+   "name": "Invocation of Water",
+   "name_zh": "水之祈咒",
+   "tier": 5,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [
+    "DIVINE_SHIELD"
+   ],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "spell"
+   ],
+   "text": "Give a minion +6/+6. If it's an Elemental, also give it Divine Shield until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135223",
+   "dbf": 135223,
+   "kind": "tavern_spell",
+   "name": "Invocation of Earth",
+   "name_zh": "土之祈咒",
+   "tier": 2,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [
+    "TAUNT"
+   ],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "spell"
+   ],
+   "text": "Give a minion +3/+3. If it's an Elemental, also give it Taunt until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135224",
+   "dbf": 135224,
+   "kind": "tavern_spell",
+   "name": "Invocation of Fire",
+   "name_zh": "火之祈咒",
+   "tier": 3,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "spell"
+   ],
+   "text": "Give a minion +4/+4. If it's an Elemental, also give it Reborn until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135225",
+   "dbf": 135225,
+   "kind": "tavern_spell",
+   "name": "Invocation of Air",
+   "name_zh": "气之祈咒",
+   "tier": 4,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [
+    "WINDFURY"
+   ],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "spell"
+   ],
+   "text": "Give a minion +5/+5. If it's an Elemental, also give it Windfury until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135226",
+   "dbf": 135226,
+   "kind": "tavern_spell",
+   "name": "Command the Elements",
+   "name_zh": "号令元素",
+   "tier": 5,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "spell"
+   ],
+   "text": "Get all 4 Elemental Invocations.",
+   "text_zh": "获取全部4张元素祈咒。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135238",
+   "dbf": 135238,
+   "kind": "minion",
+   "name": "Scaretaker",
+   "name_zh": "惊悚管理员",
+   "tier": 4,
+   "atk": 5,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [],
+   "golden": "DBF_135239",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Activate (1): Cast Unholy Ritual on another Undead.",
+   "text_zh": "发动（1）：对另一个亡灵施放邪恶仪式。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135239",
+   "dbf": 135239,
+   "kind": "minion",
+   "name": "Scaretaker",
+   "name_zh": "惊悚管理员",
+   "tier": 4,
+   "atk": 10,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135238",
+   "pools": [],
+   "text": "Activate (1): Cast Unholy Ritual on another Undead twice.",
+   "text_zh": "发动（1）：对另一个亡灵施放邪恶仪式，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135242",
+   "dbf": 135242,
+   "kind": "minion",
+   "name": "Graveyard Skulker",
+   "name_zh": "墓地潜伏者",
+   "tier": 3,
+   "atk": 5,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [],
+   "golden": "DBF_135243",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Activate (0): Destroy another friendly Undead to gain 2 Gold.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135243",
+   "dbf": 135243,
+   "kind": "minion",
+   "name": "Graveyard Skulker",
+   "name_zh": "墓地潜伏者",
+   "tier": 3,
+   "atk": 10,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135242",
+   "pools": [],
+   "text": "Activate (4): Destroy another friendly Undead to gain Gold.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135260",
+   "dbf": 135260,
+   "kind": "tavern_spell",
+   "name": "Unholy Ritual",
+   "name_zh": "邪恶仪式",
+   "tier": 3,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "spell"
+   ],
+   "text": "Give an Undead \"Deathrattle: Summon two 1/1 Skeletons.\"",
+   "text_zh": "使一个亡灵获得“亡语：召唤两个1/1的骷髅。”",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135473",
+   "dbf": 135473,
+   "kind": "minion",
+   "name": "Greymist Infiltrator",
+   "name_zh": "灰雾渗透者",
+   "tier": 3,
+   "atk": 4,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "DBF_135474",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Mission: Once this takes 20 damage, get a Big Brann Play. (20 left!)",
+   "text_zh": "使命：一旦本随从受到20点伤害，获取一张布莱恩的好戏。（还剩20点！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135474",
+   "dbf": 135474,
+   "kind": "minion",
+   "name": "Greymist Infiltrator",
+   "name_zh": "灰雾渗透者",
+   "tier": 3,
+   "atk": 8,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_135473",
+   "pools": [],
+   "text": "Mission: Once this takes 20 damage, get two Big Brann Plays. (20 left!)",
+   "text_zh": "使命：一旦本随从受到20点伤害，获取两张布莱恩的好戏。（还剩20点！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135479",
+   "dbf": 135479,
+   "kind": "minion",
+   "name": "Squirky",
+   "name_zh": "滑滑",
+   "tier": 3,
+   "atk": 4,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [],
+   "golden": "DBF_135480",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Activate (0): Choose a Tavern spell in your hand that gives stats. It gives an extra +3/+3.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135480",
+   "dbf": 135480,
+   "kind": "minion",
+   "name": "Squirky",
+   "name_zh": "滑滑",
+   "tier": 3,
+   "atk": 8,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135479",
+   "pools": [],
+   "text": "Activate ( ): Choose a Tavern spell in your hand that gives stats. It gives an extra +6/+6.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135611",
+   "dbf": 135611,
+   "kind": "minion",
+   "name": "Timeless Mount",
+   "name_zh": "越时坐骑",
+   "tier": 4,
+   "atk": 4,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_135612",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Deathrattle and Rally: Get an Echoing Roar.",
+   "text_zh": "亡语，进击：获取一张回响咆哮。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135612",
+   "dbf": 135612,
+   "kind": "minion",
+   "name": "Timeless Mount",
+   "name_zh": "越时坐骑",
+   "tier": 4,
+   "atk": 8,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_135611",
+   "pools": [],
+   "text": "Deathrattle and Rally: Get 2 Echoing Roars.",
+   "text_zh": "亡语，进击：获取2张回响咆哮。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135699",
+   "dbf": 135699,
+   "kind": "minion",
+   "name": "Bot Launcher",
+   "name_zh": "机器人发射机",
+   "tier": 3,
+   "atk": 3,
+   "hp": 1,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "MAGNETIC",
+    "MISSION"
+   ],
+   "golden": "DBF_135700",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Divine Shield. Mission: Once 5 friendly minions lose Divine Shield, get two random Magnetic Mechs. (5 left!)",
+   "text_zh": "圣盾。使命：一旦5个友方随从失去圣盾，随机获取两张磁力机械牌。（还剩5个！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135700",
+   "dbf": 135700,
+   "kind": "minion",
+   "name": "Bot Launcher",
+   "name_zh": "机器人发射机",
+   "tier": 3,
+   "atk": 6,
+   "hp": 2,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "MAGNETIC",
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_135699",
+   "pools": [],
+   "text": "Divine Shield. Mission: Once 5 friendly minions lose Divine Shield, get four random Magnetic Mechs. (5 left!)",
+   "text_zh": "圣盾。使命：一旦5个友方随从失去圣盾，随机获取四张磁力机械牌。（还剩5个！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135703",
+   "dbf": 135703,
+   "kind": "minion",
+   "name": "Crooked Banker",
+   "name_zh": "违规的银行职员",
+   "tier": 4,
+   "atk": 5,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "DBF_135704",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Activate (1): Reduce the cost of cards in the Tavern by (1).",
+   "text_zh": "发动（1）：酒馆中卡牌消耗的铸币减少（1）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135704",
+   "dbf": 135704,
+   "kind": "minion",
+   "name": "Crooked Banker",
+   "name_zh": "违规的银行职员",
+   "tier": 4,
+   "atk": 10,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135703",
+   "pools": [],
+   "text": "Activate (1): Reduce the cost of cards in the Tavern by (2).",
+   "text_zh": "发动（1）：酒馆中卡牌消耗的铸币减少（2）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135705",
+   "dbf": 135705,
+   "kind": "minion",
+   "name": "Ruthless Pursuer",
+   "name_zh": "无情的追猎者",
+   "tier": 3,
+   "atk": 4,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "DBF_135706",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "When you sell this, Refresh the Tavern with two extra Bounties that cost (1).",
+   "text_zh": "当你出售本随从时，刷新酒馆，使其中额外加入两张消耗为（1）的悬赏令。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135706",
+   "dbf": 135706,
+   "kind": "minion",
+   "name": "Ruthless Pursuer",
+   "name_zh": "无情的追猎者",
+   "tier": 3,
+   "atk": 8,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135705",
+   "pools": [],
+   "text": "When you sell this, Refresh the Tavern with four extra Bounties that cost (1).",
+   "text_zh": "当你出售本随从时，刷新酒馆，使其中额外加入四张消耗为（1）的悬赏令。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135750",
+   "dbf": 135750,
+   "kind": "minion",
+   "name": "Timewarped Mecherel",
+   "name_zh": "时空扭曲机鱼圣者",
+   "tier": 5,
+   "atk": 12,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL",
+    "MURLOC"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD"
+   ],
+   "golden": "DBF_135751",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Divine Shield. After another friendly minion loses Divine Shield, gain Divine Shield.",
+   "text_zh": "圣盾。在另一个友方随从失去圣盾后，获得圣盾。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135751",
+   "dbf": 135751,
+   "kind": "minion",
+   "name": "Timewarped Mecherel",
+   "name_zh": "时空扭曲机鱼圣者",
+   "tier": 5,
+   "atk": 24,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL",
+    "MURLOC"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD"
+   ],
+   "golden": "",
+   "normal": "DBF_135750",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Divine Shield. After another friendly minion loses Divine Shield, gain Divine Shield.",
+   "text_zh": "圣盾。在另一个友方随从失去圣盾后，获得圣盾。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135872",
+   "dbf": 135872,
+   "kind": "minion",
+   "name": "Crafty Cookfire",
+   "name_zh": "整蛊灶火",
+   "tier": 4,
+   "atk": 7,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "DBF_135873",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Mission: Once friendly minions gain Bonus Keywords 8 times, get an Elemental of Surprise. (8 left!)",
+   "text_zh": "使命：一旦友方随从获得额外关键词总计8次，获取一张惊喜元素。（还剩8次！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135873",
+   "dbf": 135873,
+   "kind": "minion",
+   "name": "Crafty Cookfire",
+   "name_zh": "整蛊灶火",
+   "tier": 4,
+   "atk": 14,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_135872",
+   "pools": [],
+   "text": "Mission: Once friendly minions gain Bonus Keywords 8 times, get two Elementals of Surprise. (8 left!)",
+   "text_zh": "使命：一旦友方随从获得额外关键词总计8次，获取两张惊喜元素。（还剩8次！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135874",
+   "dbf": 135874,
+   "kind": "minion",
+   "name": "Driftaway Djinni",
+   "name_zh": "飘荡灯神",
+   "tier": 3,
+   "atk": 6,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "DBF_135875",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever a friendly minion gains a Bonus Keyword, gain +3/+4.",
+   "text_zh": "每当一个友方元素获得一个额外关键词，获得+3/+4。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135875",
+   "dbf": 135875,
+   "kind": "minion",
+   "name": "Driftaway Djinni",
+   "name_zh": "飘荡灯神",
+   "tier": 3,
+   "atk": 12,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135874",
+   "pools": [],
+   "text": "Whenever a friendly minion gains a Bonus Keyword, gain +3/+4 twice.",
+   "text_zh": "每当一个友方元素获得一个额外关键词，获得+3/+4，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135876",
+   "dbf": 135876,
+   "kind": "minion",
+   "name": "Desert Duelist",
+   "name_zh": "沙漠决斗者",
+   "tier": 6,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "DBF_135877",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever a friendly minion gains a Bonus Keyword, give your minions +6/+6.",
+   "text_zh": "每当一个友方元素获得一个额外关键词，使你的随从获得+6/+6。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135877",
+   "dbf": 135877,
+   "kind": "minion",
+   "name": "Desert Duelist",
+   "name_zh": "沙漠决斗者",
+   "tier": 6,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135876",
+   "pools": [],
+   "text": "Whenever a friendly minion gains a Bonus Keyword, give your minions +6/+6 twice.",
+   "text_zh": "每当一个友方元素获得一个额外关键词，使你的随从获得+6/+6，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135896",
+   "dbf": 135896,
+   "kind": "minion",
+   "name": "Timewarped Thunder Knight",
+   "name_zh": "时空扭曲雷霆骑士",
+   "tier": 5,
+   "atk": 5,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_135897",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Deathrattle: Get a Command the Elements.",
+   "text_zh": "战吼，亡语：获取一张号令元素。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135897",
+   "dbf": 135897,
+   "kind": "minion",
+   "name": "Timewarped Thunder Knight",
+   "name_zh": "时空扭曲雷霆骑士",
+   "tier": 5,
+   "atk": 10,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_135896",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Deathrattle: Get 2 copies of Command the Elements.",
+   "text_zh": "战吼，亡语：获取2张号令元素。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135898",
+   "dbf": 135898,
+   "kind": "minion",
+   "name": "Timewarped Nether Construct",
+   "name_zh": "时空扭曲虚空构造体",
+   "tier": 5,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON",
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "DBF_135899",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (1): Double the stats of minions in the Tavern.",
+   "text_zh": "发动（1）：酒馆中的随从属性值翻倍。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135899",
+   "dbf": 135899,
+   "kind": "minion",
+   "name": "Timewarped Nether Construct",
+   "name_zh": "时空扭曲虚空构造体",
+   "tier": 5,
+   "atk": 16,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON",
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135898",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (1): Triple the stats of minions in the Tavern.",
+   "text_zh": "发动（1）：酒馆中的随从属性值变为三倍。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135902",
+   "dbf": 135902,
+   "kind": "minion",
+   "name": "Timewarped Slinger",
+   "name_zh": "时空扭曲投喂手",
+   "tier": 5,
+   "atk": 5,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "DBF_135903",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry: Make another Murloc Golden.",
+   "text_zh": "战吼：使另一个鱼人变为金色。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135903",
+   "dbf": 135903,
+   "kind": "minion",
+   "name": "Timewarped Slinger",
+   "name_zh": "时空扭曲投喂手",
+   "tier": 5,
+   "atk": 10,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "",
+   "normal": "DBF_135902",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry: Make two other Murlocs Golden.",
+   "text_zh": "战吼：使两个其他鱼人变为金色。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135904",
+   "dbf": 135904,
+   "kind": "minion",
+   "name": "Timewarped Flat Tusk",
+   "name_zh": "时空扭曲獠牙队长",
+   "tier": 5,
+   "atk": 9,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [],
+   "golden": "DBF_135905",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you spend 5 Gold, this plays a Blood Gem on all your Quilboar. (5 Gold left!)",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135905",
+   "dbf": 135905,
+   "kind": "minion",
+   "name": "Timewarped Flat Tusk",
+   "name_zh": "时空扭曲獠牙队长",
+   "tier": 5,
+   "atk": 18,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135904",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you spend Gold, this plays two Blood Gems on all your Quilboar. (5 Gold left!)",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135906",
+   "dbf": 135906,
+   "kind": "minion",
+   "name": "Timewarped Sergeant",
+   "name_zh": "时空扭曲中士",
+   "tier": 5,
+   "atk": 8,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_135907",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give your other minions +3 Health. (Improves permanently after this gains Attack!)",
+   "text_zh": "亡语：使你的其他随从获得+3生命值。（在本随从获得攻击力后永久提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135907",
+   "dbf": 135907,
+   "kind": "minion",
+   "name": "Timewarped Sergeant",
+   "name_zh": "时空扭曲中士",
+   "tier": 5,
+   "atk": 16,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_135906",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give your other minions +6 Health. (Improves permanently after this gains Attack!)",
+   "text_zh": "亡语：使你的其他随从获得+6生命值。（在本随从获得攻击力后永久提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135908",
+   "dbf": 135908,
+   "kind": "minion",
+   "name": "Timewarped Clan Trainer",
+   "name_zh": "时空扭曲氏族训练官",
+   "tier": 3,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "DBF_135909",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (2): Double the stats of your two lowest-Attack minions.",
+   "text_zh": "发动（2）：使你攻击力最低的两个随从的属性值翻倍。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135909",
+   "dbf": 135909,
+   "kind": "minion",
+   "name": "Timewarped Clan Trainer",
+   "name_zh": "时空扭曲氏族训练官",
+   "tier": 3,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135908",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (2): Triple the stats of your two lowest-Attack minions.",
+   "text_zh": "发动（2）：使你攻击力最低的两个随从的属性值变为三倍。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135910",
+   "dbf": 135910,
+   "kind": "minion",
+   "name": "Timewarped Wallow",
+   "name_zh": "时空扭曲瓦洛",
+   "tier": 5,
+   "atk": 10,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "DBF_135911",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (3): Discover a minion of your most common type from Tier 4 or above with a Dark Gift.",
+   "text_zh": "发动（3）：发现一张等级4或以上的具有黑暗之赐的你多数随从的类型的随从牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135911",
+   "dbf": 135911,
+   "kind": "minion",
+   "name": "Timewarped Wallow",
+   "name_zh": "时空扭曲瓦洛",
+   "tier": 5,
+   "atk": 20,
+   "hp": 20,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "DBF_135910",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (3): Discover two minions of your most common type from Tier 4 or above with Dark Gifts.",
+   "text_zh": "发动（3）：发现两张等级4或以上的具有黑暗之赐的你多数随从的类型的随从牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135912",
+   "dbf": 135912,
+   "kind": "minion",
+   "name": "Timewarped Contortionist",
+   "name_zh": "时空扭曲柔术鱼人",
+   "tier": 3,
+   "atk": 3,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "BACON_RALLY"
+   ],
+   "golden": "DBF_135913",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Rally: Your Tavern spells give an extra +1/+1 this game.",
+   "text_zh": "进击：你的酒馆法术在本局对战中使随从额外获得+1/+1。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135913",
+   "dbf": 135913,
+   "kind": "minion",
+   "name": "Timewarped Contortionist",
+   "name_zh": "时空扭曲柔术鱼人",
+   "tier": 3,
+   "atk": 6,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "BACON_RALLY"
+   ],
+   "golden": "",
+   "normal": "DBF_135912",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Rally: Your Tavern spells give an extra +2/+2 this game.",
+   "text_zh": "进击：你的酒馆法术在本局对战中使随从额外获得+2/+2。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135914",
+   "dbf": 135914,
+   "kind": "minion",
+   "name": "Shackled Shade",
+   "name_zh": "被缚的影魔",
+   "tier": 5,
+   "atk": 4,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_135915",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever a friendly Deathrattle minion dies, your Undead have +2 Attack this game (wherever they are).",
+   "text_zh": "每当一个友方亡语随从死亡，你的亡灵在本局对战中拥有+2攻击力（无论它们在哪）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135915",
+   "dbf": 135915,
+   "kind": "minion",
+   "name": "Shackled Shade",
+   "name_zh": "被缚的影魔",
+   "tier": 5,
+   "atk": 8,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_135914",
+   "pools": [],
+   "text": "Whenever a friendly Deathrattle minion dies, your Undead have +4 Attack this game (wherever they are).",
+   "text_zh": "每当一个友方亡语随从死亡，你的亡灵在本局对战中拥有+4攻击力（无论它们在哪）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135916",
+   "dbf": 135916,
+   "kind": "minion",
+   "name": "Defense Mechanism",
+   "name_zh": "防御机械体",
+   "tier": 5,
+   "atk": 3,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "TAUNT"
+   ],
+   "golden": "DBF_135917",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Taunt Whenever this is attacked, give a different friendly minion Divine Shield.",
+   "text_zh": "嘲讽。每当本随从被攻击，使一个不同的友方随从获得圣盾。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135917",
+   "dbf": 135917,
+   "kind": "minion",
+   "name": "Defense Mechanism",
+   "name_zh": "防御机械体",
+   "tier": 5,
+   "atk": 6,
+   "hp": 20,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "TAUNT"
+   ],
+   "golden": "",
+   "normal": "DBF_135916",
+   "pools": [],
+   "text": "Taunt Whenever this is attacked, give 2 different friendly minions Divine Shield.",
+   "text_zh": "嘲讽。每当本随从被攻击，使2个不同的友方随从获得圣盾。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135940",
+   "dbf": 135940,
+   "kind": "minion",
+   "name": "Ambitious Recruit",
+   "name_zh": "豪壮的新兵",
+   "tier": 4,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "DBF_135941",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Battlecry: Give a minion in your hand +6/+6. (Improved by Tavern spells you've cast this turn!)",
+   "text_zh": "战吼：使你手牌中的一张随从牌获得+6/+6。（在本回合中你每施放过一个酒馆法术都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135941",
+   "dbf": 135941,
+   "kind": "minion",
+   "name": "Ambitious Recruit",
+   "name_zh": "豪壮的新兵",
+   "tier": 4,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "",
+   "normal": "DBF_135940",
+   "pools": [],
+   "text": "Battlecry: Give a minion in your hand +12/+12. (Improved by Tavern spells you've cast this turn!)",
+   "text_zh": "战吼：使你手牌中的一张随从牌获得+12/+12。（在本回合中你每施放过一个酒馆法术都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135959",
+   "dbf": 135959,
+   "kind": "tavern_spell",
+   "name": "Timewarped Telescope",
+   "name_zh": "时空扭曲位面望远镜",
+   "tier": 3,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 2,
+   "races": [],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Discover a minion of your most common type with a Dark Gift.",
+   "text_zh": "发现一张具有黑暗之赐的你多数随从的类型的随从牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135960",
+   "dbf": 135960,
+   "kind": "minion",
+   "name": "Timewarped Outpourer",
+   "name_zh": "时空扭曲喷涌元素",
+   "tier": 3,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "DBF_135961",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you play an Elemental, cast a random Elemental Invocation on it.",
+   "text_zh": "每当你使用一张元素牌，随机对其施放一个元素祈咒。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135961",
+   "dbf": 135961,
+   "kind": "minion",
+   "name": "Timewarped Outpourer",
+   "name_zh": "时空扭曲喷涌元素",
+   "tier": 3,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135960",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you play an Elemental, cast 2 random Elemental Invocations on it.",
+   "text_zh": "每当你使用一张元素牌，随机对其施放2个元素祈咒。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135962",
+   "dbf": 135962,
+   "kind": "minion",
+   "name": "Timewarped Avalanche Caller",
+   "name_zh": "时空扭曲雪崩召唤者",
+   "tier": 3,
+   "atk": 4,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "DBF_135963",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Sell a friendly minion to gain its Bonus Keywords and stats.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135963",
+   "dbf": 135963,
+   "kind": "minion",
+   "name": "Timewarped Avalanche Caller",
+   "name_zh": "时空扭曲雪崩召唤者",
+   "tier": 3,
+   "atk": 8,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ELEMENTAL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135962",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate ( ): Sell a friendly minion to gain its Bonus Keywords and double its stats.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135964",
+   "dbf": 135964,
+   "kind": "minion",
+   "name": "Timewarped Prophet of the Boar",
+   "name_zh": "时空扭曲野猪预言者",
+   "tier": 3,
+   "atk": 4,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "TAUNT"
+   ],
+   "golden": "DBF_135965",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Taunt After you play a Quilboar, get a Blood Gem and play another on this.",
+   "text_zh": "嘲讽。在你使用一张野猪人后，获取一张鲜血宝石，并对本随从使用一张。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135965",
+   "dbf": 135965,
+   "kind": "minion",
+   "name": "Timewarped Prophet of the Boar",
+   "name_zh": "时空扭曲野猪预言者",
+   "tier": 3,
+   "atk": 8,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "TAUNT"
+   ],
+   "golden": "",
+   "normal": "DBF_135964",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Taunt After you play a Quilboar, get 2 Blood Gems and play 2 more on this.",
+   "text_zh": "嘲讽。在你使用一张野猪人后，获取2张鲜血宝石，并对本随从使用2张。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135966",
+   "dbf": 135966,
+   "kind": "minion",
+   "name": "Timewarped Scrapsmith",
+   "name_zh": "时空扭曲废料铁匠",
+   "tier": 3,
+   "atk": 7,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE",
+    "DIVINE_SHIELD",
+    "TAUNT"
+   ],
+   "golden": "DBF_135967",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Deathrattle: Get a Blood Gem that gives a Quilboar Taunt, Divine Shield, or Reborn.",
+   "text_zh": "战吼，亡语：获取一张能使野猪人获得嘲讽，圣盾或复生的鲜血宝石。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135967",
+   "dbf": 135967,
+   "kind": "minion",
+   "name": "Timewarped Scrapsmith",
+   "name_zh": "时空扭曲废料铁匠",
+   "tier": 3,
+   "atk": 14,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE",
+    "DIVINE_SHIELD",
+    "TAUNT"
+   ],
+   "golden": "",
+   "normal": "DBF_135966",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Deathrattle: Get 2 Blood Gems that give a Quilboar Taunt, Divine Shield, or Reborn.",
+   "text_zh": "战吼，亡语：获取2张能使野猪人获得嘲讽，圣盾或复生的鲜血宝石。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135968",
+   "dbf": 135968,
+   "kind": "minion",
+   "name": "Timewarped Sr. Scout",
+   "name_zh": "时空扭曲高级侦查员",
+   "tier": 3,
+   "atk": 7,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "DBF_135969",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "When you sell this, Discover a Tier 2 minion with a Dark Gift. (Improves each turn!)",
+   "text_zh": "当你出售本随从时，发现一张具有黑暗之赐的等级2的随从牌。（每回合都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135969",
+   "dbf": 135969,
+   "kind": "minion",
+   "name": "Timewarped Sr. Scout",
+   "name_zh": "时空扭曲高级侦查员",
+   "tier": 3,
+   "atk": 14,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "DBF_135968",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "When you sell this, Discover two Tier 2 minions with Dark Gifts. (Improves each turn!)",
+   "text_zh": "当你出售本随从时，发现两张具有黑暗之赐的等级2的随从牌。（每回合都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135970",
+   "dbf": 135970,
+   "kind": "minion",
+   "name": "Timewarped Reflector",
+   "name_zh": "时空扭曲反射工程师",
+   "tier": 3,
+   "atk": 7,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "DBF_135971",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you cast a Tavern spell on a friendly minion, this casts it on the minion to the left of it.",
+   "text_zh": "在你对一个友方随从施放酒馆法术后，本随从对其左边的随从施放该法术。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135971",
+   "dbf": 135971,
+   "kind": "minion",
+   "name": "Timewarped Reflector",
+   "name_zh": "时空扭曲反射工程师",
+   "tier": 3,
+   "atk": 14,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_135970",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you cast a Tavern spell on a friendly minion, this casts it on the minion to the left of it twice.",
+   "text_zh": "在你对一个友方随从施放酒馆法术后，本随从对其左边的随从施放该法术，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135972",
+   "dbf": 135972,
+   "kind": "minion",
+   "name": "Timewarped Tickatus",
+   "name_zh": "时空扭曲提克特斯",
+   "tier": 5,
+   "atk": 6,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION",
+    "DEMON"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "DBF_135973",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (3): Discover a Tier 3 Darkmoon Prize.",
+   "text_zh": "发动（3）：发现一个等级3的暗月奖品。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135973",
+   "dbf": 135973,
+   "kind": "minion",
+   "name": "Timewarped Tickatus",
+   "name_zh": "时空扭曲提克特斯",
+   "tier": 5,
+   "atk": 12,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION",
+    "DEMON"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "DBF_135972",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (3): Discover two Tier 3 Darkmoon Prizes.",
+   "text_zh": "发动（3）：发现两个等级3的暗月奖品。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135974",
+   "dbf": 135974,
+   "kind": "tavern_spell",
+   "name": "Timewarped Fuel",
+   "name_zh": "时空扭曲梦魇供能",
+   "tier": 5,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Discover two Tier 6 minions with Dark Gifts.",
+   "text_zh": "发现两张具有黑暗之赐的等级6的随从牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135975",
+   "dbf": 135975,
+   "kind": "tavern_spell",
+   "name": "Timewarped Rite of Atrocity",
+   "name_zh": "时空扭曲暴行祭礼",
+   "tier": 5,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Choose a minion to get a plain copy of. Then choose a Dark Gift to give it.",
+   "text_zh": "选择个随从，获取一张该随从的原始版复制。然后选择并使其获得一项黑暗之赐。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135976",
+   "dbf": 135976,
+   "kind": "tavern_spell",
+   "name": "Timewarped Story",
+   "name_zh": "时空扭曲故事",
+   "tier": 5,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Give a minion every Bonus Keyword.",
+   "text_zh": "使一个随从获得每种额外关键词。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135977",
+   "dbf": 135977,
+   "kind": "minion",
+   "name": "Merciless Warden",
+   "name_zh": "无情的看守",
+   "tier": 6,
+   "atk": 5,
+   "hp": 11,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "AVENGE"
+   ],
+   "golden": "DBF_135978",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Avenge (4): Deal damage equal to this minion's Attack to the highest-Health enemy minion.",
+   "text_zh": "复仇（4）：对生命值最高的敌方随从造成等同于本随从攻击力的伤害。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135978",
+   "dbf": 135978,
+   "kind": "minion",
+   "name": "Merciless Warden",
+   "name_zh": "无情的看守",
+   "tier": 6,
+   "atk": 10,
+   "hp": 22,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "AVENGE"
+   ],
+   "golden": "",
+   "normal": "DBF_135977",
+   "pools": [],
+   "text": "Avenge (4): Deal damage equal to this minion's Attack to the highest-Health enemy minion, twice.",
+   "text_zh": "复仇（4）：对生命值最高的敌方随从造成等同于本随从攻击力的伤害，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135981",
+   "dbf": 135981,
+   "kind": "minion",
+   "name": "Faceless Necromancer",
+   "name_zh": "无面通灵师",
+   "tier": 3,
+   "atk": 5,
+   "hp": 1,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "REBORN"
+   ],
+   "golden": "DBF_135982",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Reborn Activate (0): Discard a card to give your left-most Aberration Reborn until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135982",
+   "dbf": 135982,
+   "kind": "minion",
+   "name": "Faceless Necromancer",
+   "name_zh": "无面通灵师",
+   "tier": 3,
+   "atk": 10,
+   "hp": 2,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "REBORN"
+   ],
+   "golden": "",
+   "normal": "DBF_135981",
+   "pools": [],
+   "text": "Reborn. Activate ( ): Discard a card to give your 2 left-most Aberrations Reborn until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135985",
+   "dbf": 135985,
+   "kind": "minion",
+   "name": "Ominous Ooze",
+   "name_zh": "噩兆软泥怪",
+   "tier": 5,
+   "atk": 5,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_135986",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Battlecry and Deathrattle: Get a Growing Ooze.",
+   "text_zh": "战吼，亡语：获取一张成长软泥怪。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135986",
+   "dbf": 135986,
+   "kind": "minion",
+   "name": "Ominous Ooze",
+   "name_zh": "噩兆软泥怪",
+   "tier": 5,
+   "atk": 10,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_135985",
+   "pools": [],
+   "text": "Battlecry and Deathrattle: Get 2 Growing Oozes.",
+   "text_zh": "战吼，亡语：获取2张成长软泥怪。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135987",
+   "dbf": 135987,
+   "kind": "minion",
+   "name": "Timewarped Replicator",
+   "name_zh": "时空扭曲复制者",
+   "tier": 5,
+   "atk": 12,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_135988",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Discard your 2 right-most cards to summon a Timewarped Replicator.",
+   "text_zh": "亡语：弃掉你最右边的2张牌以召唤一个时空扭曲复制者。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135988",
+   "dbf": 135988,
+   "kind": "minion",
+   "name": "Timewarped Replicator",
+   "name_zh": "时空扭曲复制者",
+   "tier": 5,
+   "atk": 24,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_135987",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Discard your 2 right-most cards to summon a Golden Timewarped Replicator.",
+   "text_zh": "亡语：弃掉你最右边的2张牌以召唤一个金色时空扭曲复制者。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135989",
+   "dbf": 135989,
+   "kind": "minion",
+   "name": "Timewarped Cutlassier",
+   "name_zh": "时空扭曲刀客",
+   "tier": 3,
+   "atk": 6,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "DBF_135990",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Mission: Add 15 cards to your hand for your Tavern spells to give an extra +5/+5 this game. (15 left!)",
+   "text_zh": "使命：将15张牌置入你的手牌，即可使你的酒馆法术在本局对战中使随从额外获得+5/+5。（还剩15张！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_135990",
+   "dbf": 135990,
+   "kind": "minion",
+   "name": "Timewarped Cutlassier",
+   "name_zh": "时空扭曲刀客",
+   "tier": 3,
+   "atk": 12,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_135989",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Mission: Add 15 cards to your hand for your Tavern spells to give an extra +10/+10 this game. (15 left!)",
+   "text_zh": "使命：将15张牌置入你的手牌，即可使你的酒馆法术在本局对战中使随从额外获得+10/+10。（还剩15张！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136015",
+   "dbf": 136015,
+   "kind": "tavern_spell",
+   "name": "Dragonstorm",
+   "name_zh": "巨龙风暴",
+   "tier": 6,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "spell"
+   ],
+   "text": "Give your Dragons \"At the end of your turn, gain +2/+2.\"",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136016",
+   "dbf": 136016,
+   "kind": "minion",
+   "name": "Timewarped Graverobber",
+   "name_zh": "时空扭曲盗墓贼",
+   "tier": 3,
+   "atk": 4,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136017",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Destroy another friendly minion to gain \"Deathrattle: Summon that minion\" until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136017",
+   "dbf": 136017,
+   "kind": "minion",
+   "name": "Timewarped Graverobber",
+   "name_zh": "时空扭曲盗墓贼",
+   "tier": 3,
+   "atk": 8,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136016",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate ( ): Destroy another friendly minion to gain \"Deathrattle: Summon 2 copies of that minion\" until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136018",
+   "dbf": 136018,
+   "kind": "minion",
+   "name": "Timewarped Mirror Mage",
+   "name_zh": "时空扭曲镜像法师",
+   "tier": 5,
+   "atk": 9,
+   "hp": 9,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "DBF_136019",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Get a plain copy of a random friendly minion (except Timewarped minions).",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136019",
+   "dbf": 136019,
+   "kind": "minion",
+   "name": "Timewarped Mirror Mage",
+   "name_zh": "时空扭曲镜像法师",
+   "tier": 5,
+   "atk": 18,
+   "hp": 18,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136018",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate ( ): Get 2 plain copies of a random friendly minion (except Timewarped minions).",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136022",
+   "dbf": 136022,
+   "kind": "minion",
+   "name": "Timewarped Nightmare",
+   "name_zh": "时空扭曲梦魇",
+   "tier": 5,
+   "atk": 8,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136023",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give a different friendly Undead \"Deathrattle: Summon a Timewarped Nightmare.\"",
+   "text_zh": "亡语：使一个不同的友方亡灵获得“亡语：召唤一个时空扭曲梦魇”。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136023",
+   "dbf": 136023,
+   "kind": "minion",
+   "name": "Timewarped Nightmare",
+   "name_zh": "时空扭曲梦魇",
+   "tier": 5,
+   "atk": 16,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136022",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give a different friendly Undead \"Deathrattle: Summon a Golden Timewarped Nightmare.\"",
+   "text_zh": "亡语：使一个不同的友方亡灵获得“亡语：召唤一个金色时空扭曲梦魇”。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136024",
+   "dbf": 136024,
+   "kind": "minion",
+   "name": "Timewarped Sabercat",
+   "name_zh": "时空扭曲刃豹",
+   "tier": 5,
+   "atk": 10,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136025",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +1 Attack this game.",
+   "text_zh": "每当一个友方亡语随从死亡，在本局对战中，你的酒馆法术使随从额外获得+1攻击力。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136025",
+   "dbf": 136025,
+   "kind": "minion",
+   "name": "Timewarped Sabercat",
+   "name_zh": "时空扭曲刃豹",
+   "tier": 5,
+   "atk": 20,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136024",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever a friendly Deathrattle minion dies, your Tavern spells give an extra +2 Attack this game.",
+   "text_zh": "每当一个友方亡语随从死亡，在本局对战中，你的酒馆法术使随从额外获得+2攻击力。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136053",
+   "dbf": 136053,
+   "kind": "minion",
+   "name": "Temple Keeper",
+   "name_zh": "神殿守卫",
+   "tier": 4,
+   "atk": 3,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "DBF_136054",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Activate (0): Give another minion 2 random Bonus Keywords until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136054",
+   "dbf": 136054,
+   "kind": "minion",
+   "name": "Temple Keeper",
+   "name_zh": "神殿守卫",
+   "tier": 4,
+   "atk": 6,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136053",
+   "pools": [],
+   "text": "Activate (4): Give another minion random Bonus Keywords until next turn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136057",
+   "dbf": 136057,
+   "kind": "tavern_spell",
+   "name": "Power of Snake Eyes",
+   "name_zh": "蛇眼之力",
+   "tier": 3,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Casts When Bought Make 'Lucky Roll' your second Hero Power.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136058",
+   "dbf": 136058,
+   "kind": "tavern_spell",
+   "name": "Power of Clocksworth",
+   "name_zh": "克劳沃斯之力",
+   "tier": 3,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Casts When Bought Make 'Double Time' your second Hero Power.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136060",
+   "dbf": 136060,
+   "kind": "tavern_spell",
+   "name": "Power of Buttons",
+   "name_zh": "扣子之力",
+   "tier": 3,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 2,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Casts When Bought Make 'Growing Collection' your second Hero Power.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136061",
+   "dbf": 136061,
+   "kind": "tavern_spell",
+   "name": "Power of Murozond",
+   "name_zh": "姆诺兹多之力",
+   "tier": 3,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 2,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Casts When Bought Make 'Alternate Timeline' your second Hero Power.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136062",
+   "dbf": 136062,
+   "kind": "tavern_spell",
+   "name": "Power of Zerek",
+   "name_zh": "泽里克之力",
+   "tier": 3,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 2,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Casts When Bought Make 'Cloning Gallery' your second Hero Power.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136063",
+   "dbf": 136063,
+   "kind": "tavern_spell",
+   "name": "Timewarped Piggy Bank",
+   "name_zh": "时空扭曲招财小猪",
+   "tier": 3,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Gain 2 Gold. (Improves each turn!)",
+   "text_zh": "获得2枚铸币。（每回合都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136064",
+   "dbf": 136064,
+   "kind": "minion",
+   "name": "Timewarped Morchie",
+   "name_zh": "时空扭曲米罗克",
+   "tier": 3,
+   "atk": 3,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "DBF_136065",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (4): Discover a 2-Cost minion from the Minor Timewarp.",
+   "text_zh": "发动（4）：发现一张来自小型时空扭曲的消耗为（2）的随从牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136065",
+   "dbf": 136065,
+   "kind": "minion",
+   "name": "Timewarped Morchie",
+   "name_zh": "时空扭曲米罗克",
+   "tier": 3,
+   "atk": 6,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "DBF_136064",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (4): Discover two 2-Cost minions from the Minor Timewarp.",
+   "text_zh": "发动（4）：发现两张来自小型时空扭曲的消耗为（2）的随从牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136067",
+   "dbf": 136067,
+   "kind": "minion",
+   "name": "Timewarped Murozond",
+   "name_zh": "时空扭曲姆诺兹多",
+   "tier": 5,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "DBF_136069",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Discover a 2-Cost card from the Major Timewarp.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136069",
+   "dbf": 136069,
+   "kind": "minion",
+   "name": "Timewarped Murozond",
+   "name_zh": "时空扭曲姆诺兹多",
+   "tier": 5,
+   "atk": 16,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "DBF_136067",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate ( ): Discover two 2-Cost cards from the Major Timewarp.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136070",
+   "dbf": 136070,
+   "kind": "tavern_spell",
+   "name": "Tumultuous Growth",
+   "name_zh": "剧烈生长",
+   "tier": 4,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 2,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "spell"
+   ],
+   "text": "Choose a minion. Cast 2 random Tavern spells (targeting it if possible).",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136099",
+   "dbf": 136099,
+   "kind": "hero",
+   "name": "Vanessa the Ringleader",
+   "name_zh": "大头目梵妮莎",
+   "tier": 0,
+   "atk": 0,
+   "hp": 30,
+   "armor": 15,
+   "cost": 0,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "hero"
+   ],
+   "text": "",
+   "text_zh": "",
+   "reachable": true,
+   "hero_power": "DBF_136100",
+   "buddy": ""
+  },
+  {
+   "id": "DBF_136100",
+   "dbf": 136100,
+   "kind": "hero_power",
+   "name": "Strategic Edge",
+   "name_zh": "战术利刃",
+   "tier": 0,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 2,
+   "races": [],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "",
+   "pools": [],
+   "text": "Discover a Tier 1 minion. (Improved by each minion you've bought this turn!)",
+   "text_zh": "发现一个等级1的随从。（在本回合中你每购买一个随从都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136104",
+   "dbf": 136104,
+   "kind": "tavern_spell",
+   "name": "Goldrinn's Blessing",
+   "name_zh": "戈德林的祝福",
+   "tier": 4,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 1,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "spell"
+   ],
+   "text": "Your Beasts have +1/+1 this game (wherever they are).",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136106",
+   "dbf": 136106,
+   "kind": "minion",
+   "name": "Cunning Chameleon",
+   "name_zh": "狡诈的变色龙",
+   "tier": 4,
+   "atk": 9,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE",
+    "DISCOVER"
+   ],
+   "golden": "DBF_136107",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Activate (2): Discover a Deathrattle minion. Copy its Deathrattle until next turn.",
+   "text_zh": "发动（2）：发现一张亡语随从牌。直到下回合，复制其亡语。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136107",
+   "dbf": 136107,
+   "kind": "minion",
+   "name": "Cunning Chameleon",
+   "name_zh": "狡诈的变色龙",
+   "tier": 4,
+   "atk": 18,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE",
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "DBF_136106",
+   "pools": [],
+   "text": "Activate (2): Discover 2 Deathrattle minions. Copy their Deathrattles until next turn.",
+   "text_zh": "发动（2）：发现2张亡语随从牌。直到下回合，复制其亡语。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136108",
+   "dbf": 136108,
+   "kind": "minion",
+   "name": "Great Wolf Cub",
+   "name_zh": "巨狼幼崽",
+   "tier": 3,
+   "atk": 4,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "DBF_136109",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Battlecry: Get a Goldrinn's Blessing.",
+   "text_zh": "战吼：获取一张戈德林的祝福。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136109",
+   "dbf": 136109,
+   "kind": "minion",
+   "name": "Great Wolf Cub",
+   "name_zh": "巨狼幼崽",
+   "tier": 3,
+   "atk": 8,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "",
+   "normal": "DBF_136108",
+   "pools": [],
+   "text": "Battlecry: Get 2 Goldrinn's Blessings.",
+   "text_zh": "战吼：获取2张戈德林的祝福。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136110",
+   "dbf": 136110,
+   "kind": "minion",
+   "name": "Ribbiting Magician",
+   "name_zh": "蛙鸣魔法师",
+   "tier": 5,
+   "atk": 4,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "AVENGE"
+   ],
+   "golden": "DBF_136111",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Avenge (4): Your Tavern spells give an extra +1/+2 this game.",
+   "text_zh": "复仇（4）：你的酒馆法术在本局对战中使随从额外获得+1/+2。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136111",
+   "dbf": 136111,
+   "kind": "minion",
+   "name": "Ribbiting Magician",
+   "name_zh": "蛙鸣魔法师",
+   "tier": 5,
+   "atk": 8,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "AVENGE"
+   ],
+   "golden": "",
+   "normal": "DBF_136110",
+   "pools": [],
+   "text": "Avenge (4): Your Tavern spells give an extra +2/+4 this game.",
+   "text_zh": "复仇（4）：你的酒馆法术在本局对战中使随从额外获得+2/+4。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136112",
+   "dbf": 136112,
+   "kind": "minion",
+   "name": "Loti, Devilsaur Form",
+   "name_zh": "罗缇，魔暴龙形态",
+   "tier": 5,
+   "atk": 10,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "DBF_136113",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Mission: Once this deals 60 damage, get a random Tier 7 minion. (60 left!)",
+   "text_zh": "使命：一旦本随从造成60点伤害，随机获取一张等级7的随从牌。（还剩60点！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136113",
+   "dbf": 136113,
+   "kind": "minion",
+   "name": "Loti, Devilsaur Form",
+   "name_zh": "罗缇，魔暴龙形态",
+   "tier": 5,
+   "atk": 20,
+   "hp": 20,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_136112",
+   "pools": [],
+   "text": "Mission: Once this deals 60 damage, get two random Tier 7 minions. (60 left!)",
+   "text_zh": "使命：一旦本随从造成60点伤害，随机获取两张等级7的随从牌。（还剩60点！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136123",
+   "dbf": 136123,
+   "kind": "minion",
+   "name": "Young Mukla",
+   "name_zh": "年轻的穆克拉",
+   "tier": 2,
+   "atk": 1,
+   "hp": 1,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "DBF_136124",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Battlecry: Get 2 Tavern Dish Bananas.",
+   "text_zh": "战吼：获取2张香蕉果盘。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136124",
+   "dbf": 136124,
+   "kind": "minion",
+   "name": "Young Mukla",
+   "name_zh": "年轻的穆克拉",
+   "tier": 2,
+   "atk": 2,
+   "hp": 2,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "",
+   "normal": "DBF_136123",
+   "pools": [],
+   "text": "Battlecry: Get 4 Tavern Dish Bananas.",
+   "text_zh": "战吼：获取4张香蕉果盘。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136125",
+   "dbf": 136125,
+   "kind": "minion",
+   "name": "Flying Monkey",
+   "name_zh": "飞猴",
+   "tier": 3,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136126",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Deathrattle: Get 2 Tavern Dish Bananas.",
+   "text_zh": "亡语：获取2张香蕉果盘。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136126",
+   "dbf": 136126,
+   "kind": "minion",
+   "name": "Flying Monkey",
+   "name_zh": "飞猴",
+   "tier": 3,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136125",
+   "pools": [],
+   "text": "Deathrattle: Get 4 Tavern Dish Bananas.",
+   "text_zh": "亡语：获取4张香蕉果盘。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136127",
+   "dbf": 136127,
+   "kind": "minion",
+   "name": "Great Direwolf",
+   "name_zh": "巨硕恐狼",
+   "tier": 4,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BACON_RALLY"
+   ],
+   "golden": "DBF_136128",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Rally: Get a Goldrinn's Blessing.",
+   "text_zh": "进击：获取一张戈德林的祝福。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136128",
+   "dbf": 136128,
+   "kind": "minion",
+   "name": "Great Direwolf",
+   "name_zh": "巨硕恐狼",
+   "tier": 4,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BACON_RALLY"
+   ],
+   "golden": "",
+   "normal": "DBF_136127",
+   "pools": [],
+   "text": "Rally: Get 2 Goldrinn's Blessings.",
+   "text_zh": "进击：获取2张戈德林的祝福。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136129",
+   "dbf": 136129,
+   "kind": "minion",
+   "name": "Elder Moonbeast",
+   "name_zh": "年迈的枭兽",
+   "tier": 6,
+   "atk": 9,
+   "hp": 9,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [],
+   "golden": "DBF_136130",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever you cast a spell on this, give your Beasts +2/+2 this game (wherever they are).",
+   "text_zh": "每当你对本随从施放法术，使你的野兽在本局对战中获得+2/+2（无论它们在哪）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136130",
+   "dbf": 136130,
+   "kind": "minion",
+   "name": "Elder Moonbeast",
+   "name_zh": "年迈的枭兽",
+   "tier": 6,
+   "atk": 18,
+   "hp": 18,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136129",
+   "pools": [],
+   "text": "Whenever you cast a spell on this, give your Beasts +4/+4 this game (wherever they are).",
+   "text_zh": "每当你对本随从施放法术，使你的野兽在本局对战中获得+4/+4（无论它们在哪）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136133",
+   "dbf": 136133,
+   "kind": "minion",
+   "name": "Timewarped Endurer",
+   "name_zh": "时空扭曲坚忍野猪",
+   "tier": 5,
+   "atk": 5,
+   "hp": 9,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "RESILIENT"
+   ],
+   "golden": "DBF_136134",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you play a Blood Gem on a minion, give it Resilient until next turn. (3 times per turn.)",
+   "text_zh": "在你对随从使用鲜血宝石后，直到下回合，使其获得坚韧。（每回合限3次。）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136134",
+   "dbf": 136134,
+   "kind": "minion",
+   "name": "Timewarped Endurer",
+   "name_zh": "时空扭曲坚忍野猪",
+   "tier": 5,
+   "atk": 10,
+   "hp": 18,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "RESILIENT"
+   ],
+   "golden": "",
+   "normal": "DBF_136133",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you play a Blood Gem on a minion, give it Resilient until next turn. (6 times per turn.)",
+   "text_zh": "在你对随从使用鲜血宝石后，直到下回合，使其获得坚韧。（每回合限6次。）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136135",
+   "dbf": 136135,
+   "kind": "minion",
+   "name": "Timewarped Gem Smuggler",
+   "name_zh": "时空扭曲宝石走私商",
+   "tier": 5,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "DBF_136136",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Activate (0): This plays 2 Blood Gems on all your other minions.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136136",
+   "dbf": 136136,
+   "kind": "minion",
+   "name": "Timewarped Gem Smuggler",
+   "name_zh": "时空扭曲宝石走私商",
+   "tier": 5,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "QUILBOAR"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "",
+   "normal": "DBF_136135",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Activate ( ): This plays 4 Blood Gems on all your other minions.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136137",
+   "dbf": 136137,
+   "kind": "minion",
+   "name": "Timewarped Phalanx",
+   "name_zh": "时空扭曲混编战团",
+   "tier": 5,
+   "atk": 5,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136138",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give a friendly minion of each type +2/+2 permanently. Improves after you play a minion with no type.",
+   "text_zh": "亡语：使每个类型的各一个友方随从永久获得+2/+2。在你使用没有类型的随从牌后提升此效果。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136138",
+   "dbf": 136138,
+   "kind": "minion",
+   "name": "Timewarped Phalanx",
+   "name_zh": "时空扭曲混编战团",
+   "tier": 5,
+   "atk": 10,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136137",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give a friendly minion of each type +4/+4 permanently. Improves after you play a minion with no type.",
+   "text_zh": "亡语：使每个类型的各一个友方随从永久获得+4/+4。在你使用没有类型的随从牌后提升此效果。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136139",
+   "dbf": 136139,
+   "kind": "minion",
+   "name": "Timewarped Amalgadon",
+   "name_zh": "时空扭曲融合巨怪",
+   "tier": 5,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "DEATHRATTLE",
+    "DIVINE_SHIELD",
+    "TAUNT",
+    "VENOMOUS",
+    "WINDFURY"
+   ],
+   "golden": "DBF_136140",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Divine Shield, Taunt, Windfury, Venomous Deathrattle: Summon two 1/1 Plants.",
+   "text_zh": "圣盾。嘲讽。风怒。烈毒。亡语：召唤两个1/1的植物。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136140",
+   "dbf": 136140,
+   "kind": "minion",
+   "name": "Timewarped Amalgadon",
+   "name_zh": "时空扭曲融合巨怪",
+   "tier": 5,
+   "atk": 16,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "DEATHRATTLE",
+    "DIVINE_SHIELD",
+    "TAUNT",
+    "VENOMOUS",
+    "WINDFURY"
+   ],
+   "golden": "",
+   "normal": "DBF_136139",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Divine Shield, Taunt, Windfury, Venomous Deathrattle: Summon four 1/1 Plants.",
+   "text_zh": "圣盾。嘲讽。风怒。烈毒。亡语：召唤四个1/1的植物。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136141",
+   "dbf": 136141,
+   "kind": "minion",
+   "name": "Timewarped Ball of Minions",
+   "name_zh": "时空扭曲随从滚球",
+   "tier": 5,
+   "atk": 10,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [],
+   "golden": "DBF_136142",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (3): Give a different friendly minion this minion's stats.",
+   "text_zh": "发动（3）：使一个不同的友方随从获得本随从的属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136142",
+   "dbf": 136142,
+   "kind": "minion",
+   "name": "Timewarped Ball of Minions",
+   "name_zh": "时空扭曲随从滚球",
+   "tier": 5,
+   "atk": 20,
+   "hp": 20,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136141",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (3): Give a different friendly minion double this minion's stats.",
+   "text_zh": "发动（3）：使一个不同的友方随从获得本随从的双倍属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136143",
+   "dbf": 136143,
+   "kind": "minion",
+   "name": "Timewarped Tour Group",
+   "name_zh": "时空扭曲融合独行团",
+   "tier": 5,
+   "atk": 6,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [],
+   "golden": "DBF_136144",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you play a card, give friendly minions of its Tier or higher +2/+2.",
+   "text_zh": "每当你使用一张牌时，使等级与其相同或更高的友方随从获得+2/+2。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136144",
+   "dbf": 136144,
+   "kind": "minion",
+   "name": "Timewarped Tour Group",
+   "name_zh": "时空扭曲融合独行团",
+   "tier": 5,
+   "atk": 12,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136143",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you play a card, give friendly minions of its Tier or higher +4/+4.",
+   "text_zh": "每当你使用一张牌时，使等级与其相同或更高的友方随从获得+4/+4。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136149",
+   "dbf": 136149,
+   "kind": "minion",
+   "name": "Timewarped Holmes",
+   "name_zh": "时空扭曲福尔摩斯",
+   "tier": 3,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [],
+   "golden": "DBF_136150",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Guess which minion is in your next opponent's warband to get a copy of it.",
+   "text_zh": "发动（0）：猜中来自你下一个对手战队的随从，获取一张该随从的复制。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136150",
+   "dbf": 136150,
+   "kind": "minion",
+   "name": "Timewarped Holmes",
+   "name_zh": "时空扭曲福尔摩斯",
+   "tier": 3,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136149",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Guess which minion is in your next opponent's warband to get 2 copies of it.",
+   "text_zh": "发动（0）：猜中来自你下一个对手战队的随从，获取一张该随从的2张复制。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136151",
+   "dbf": 136151,
+   "kind": "minion",
+   "name": "Timewarped Amalgam of the Deep",
+   "name_zh": "时空扭曲深海融合怪",
+   "tier": 3,
+   "atk": 5,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "DBF_136152",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (1): Choose another friendly minion. Discover a minion of the same type.",
+   "text_zh": "发动（1）：选择另一个友方随从，发现一张相同类型的随从牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136152",
+   "dbf": 136152,
+   "kind": "minion",
+   "name": "Timewarped Amalgam of the Deep",
+   "name_zh": "时空扭曲深海融合怪",
+   "tier": 3,
+   "atk": 10,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ALL"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "DBF_136151",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (1): Choose another friendly minion. Discover 2 minions of the same type.",
+   "text_zh": "发动（1）：选择另一个友方随从，发现2张相同类型的随从牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136159",
+   "dbf": 136159,
+   "kind": "minion",
+   "name": "Patron Gatherer",
+   "name_zh": "聚集的奴隶主",
+   "tier": 1,
+   "atk": 2,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "DBF_136160",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Mission: Fill your warband to give your minions +2/+1 permanently.",
+   "text_zh": "使命：填满你的战队，即可使你的随从永久获得+2/+1。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136160",
+   "dbf": 136160,
+   "kind": "minion",
+   "name": "Patron Gatherer",
+   "name_zh": "聚集的奴隶主",
+   "tier": 1,
+   "atk": 4,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_136159",
+   "pools": [],
+   "text": "Mission: Fill your warband to give your minions +4/+2 permanently.",
+   "text_zh": "使命：填满你的战队，即可使你的随从永久获得+4/+2。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136214",
+   "dbf": 136214,
+   "kind": "minion",
+   "name": "U'cha the Mighty",
+   "name_zh": "强大的尤尔查",
+   "tier": 4,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136215",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Deathrattle: Summon a 2/2 Monkey. (Improved by each Tavern spell you've cast this game!)",
+   "text_zh": "亡语：召唤一只2/2的猿猴。（在本局对战中你每施放一个酒馆法术都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136215",
+   "dbf": 136215,
+   "kind": "minion",
+   "name": "U'cha the Mighty",
+   "name_zh": "强大的尤尔查",
+   "tier": 4,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136214",
+   "pools": [],
+   "text": "Deathrattle: Summon a 4/4 Monkey. (Improved by each Tavern spell you've cast this game!)",
+   "text_zh": "亡语：召唤一只4/4的猿猴。（在本局对战中你每施放一个酒馆法术都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136216",
+   "dbf": 136216,
+   "kind": "minion",
+   "name": "Monkey",
+   "name_zh": "猿猴",
+   "tier": 1,
+   "atk": 1,
+   "hp": 1,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [],
+   "golden": "DBF_136217",
+   "normal": "",
+   "pools": [],
+   "text": "",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136217",
+   "dbf": 136217,
+   "kind": "minion",
+   "name": "Monkey",
+   "name_zh": "猿猴",
+   "tier": 1,
+   "atk": 2,
+   "hp": 2,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136216",
+   "pools": [],
+   "text": "",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136228",
+   "dbf": 136228,
+   "kind": "minion",
+   "name": "Timewarped Rylak",
+   "name_zh": "时空扭曲双头飞龙",
+   "tier": 3,
+   "atk": 6,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE",
+    "TAUNT"
+   ],
+   "golden": "DBF_136229",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Taunt Deathrattle: Trigger the Battlecries of adjacent minions.",
+   "text_zh": "嘲讽。亡语：触发相邻随从的战吼。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136229",
+   "dbf": 136229,
+   "kind": "minion",
+   "name": "Timewarped Rylak",
+   "name_zh": "时空扭曲双头飞龙",
+   "tier": 3,
+   "atk": 12,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE",
+    "TAUNT"
+   ],
+   "golden": "",
+   "normal": "DBF_136228",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Taunt Deathrattle: Trigger the Battlecries of adjacent minions twice.",
+   "text_zh": "嘲讽。亡语：触发相邻随从的战吼，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136230",
+   "dbf": 136230,
+   "kind": "minion",
+   "name": "Timewarped Fruit Vendor",
+   "name_zh": "时空扭曲水果商贩",
+   "tier": 3,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [],
+   "golden": "DBF_136231",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Get 3 Tavern Dish Bananas.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136231",
+   "dbf": 136231,
+   "kind": "minion",
+   "name": "Timewarped Fruit Vendor",
+   "name_zh": "时空扭曲水果商贩",
+   "tier": 3,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136230",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (6): Get Tavern Dish Bananas.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136232",
+   "dbf": 136232,
+   "kind": "minion",
+   "name": "Timewarped Cub",
+   "name_zh": "时空扭曲巨狼幼崽",
+   "tier": 3,
+   "atk": 8,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136233",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Get a Goldrinn's Blessing.",
+   "text_zh": "亡语：获取一张戈德林的祝福。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136233",
+   "dbf": 136233,
+   "kind": "minion",
+   "name": "Timewarped Cub",
+   "name_zh": "时空扭曲巨狼幼崽",
+   "tier": 3,
+   "atk": 16,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136232",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Get 2 Goldrinn's Blessings.",
+   "text_zh": "亡语：获取2张戈德林的祝福。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136236",
+   "dbf": 136236,
+   "kind": "hero",
+   "name": "Eternus",
+   "name_zh": "伊特努丝",
+   "tier": 0,
+   "atk": 0,
+   "hp": 30,
+   "armor": 18,
+   "cost": 0,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "hero"
+   ],
+   "text": "",
+   "text_zh": "",
+   "reachable": true,
+   "hero_power": "DBF_136237",
+   "buddy": ""
+  },
+  {
+   "id": "DBF_136237",
+   "dbf": 136237,
+   "kind": "hero_power",
+   "name": "Dawn of the Infinite",
+   "name_zh": "永恒黎明",
+   "tier": 0,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 0,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [],
+   "text": "Skip your first turn to visit the Major Timewarp instead. Lock cards you buy until you spend 45 Gold. (45 left!)",
+   "text_zh": "跳过你的第一回合，改为前往大型时空扭曲。锁定你在其中购买的牌，直到你花掉45枚铸币才可以使用。（还剩45枚！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136238",
+   "dbf": 136238,
+   "kind": "minion",
+   "name": "Timewarped Cage Gnawer",
+   "name_zh": "时空扭曲啮笼鼠",
+   "tier": 5,
+   "atk": 4,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [],
+   "golden": "DBF_136239",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever another friendly Beast attacks, cast Goldrinn's Blessing.",
+   "text_zh": "每当另一只友方野兽攻击时，施放戈德林的祝福。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136239",
+   "dbf": 136239,
+   "kind": "minion",
+   "name": "Timewarped Cage Gnawer",
+   "name_zh": "时空扭曲啮笼鼠",
+   "tier": 5,
+   "atk": 8,
+   "hp": 24,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136238",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever another friendly Beast attacks, cast Goldrinn's Blessing twice.",
+   "text_zh": "每当另一只友方野兽攻击时，施放戈德林的祝福，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136260",
+   "dbf": 136260,
+   "kind": "minion",
+   "name": "Cut-rate Crewman",
+   "name_zh": "廉价船员",
+   "tier": 1,
+   "atk": 2,
+   "hp": 2,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "TAUNT"
+   ],
+   "golden": "DBF_136261",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Taunt This costs (2).",
+   "text_zh": "嘲讽。本随从消耗的铸币为（2）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136261",
+   "dbf": 136261,
+   "kind": "minion",
+   "name": "Cut-rate Crewman",
+   "name_zh": "廉价船员",
+   "tier": 1,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "TAUNT"
+   ],
+   "golden": "",
+   "normal": "DBF_136260",
+   "pools": [],
+   "text": "Taunt This costs (2).",
+   "text_zh": "嘲讽。本随从消耗的铸币为（2）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136262",
+   "dbf": 136262,
+   "kind": "minion",
+   "name": "Ambitious Cannoneer",
+   "name_zh": "豪壮的火炮手",
+   "tier": 2,
+   "atk": 1,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "DBF_136263",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Mission: End your turn with this at 7 Attack or higher to increase your maximum Gold by 1.",
+   "text_zh": "使命：在你的回合结束时本随从具有7点或以上攻击力，即可使你的铸币上限提高1枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136263",
+   "dbf": 136263,
+   "kind": "minion",
+   "name": "Ambitious Cannoneer",
+   "name_zh": "豪壮的火炮手",
+   "tier": 2,
+   "atk": 2,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "MISSION"
+   ],
+   "golden": "",
+   "normal": "DBF_136262",
+   "pools": [],
+   "text": "Mission: End your turn with this at 7 Attack or higher to increase your maximum Gold by 2.",
+   "text_zh": "使命：在你的回合结束时本随从具有7点或以上攻击力，即可使你的铸币上限提高2枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136264",
+   "dbf": 136264,
+   "kind": "minion",
+   "name": "Timewarped Necromancer",
+   "name_zh": "时空扭曲通灵师",
+   "tier": 3,
+   "atk": 4,
+   "hp": 2,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "REBORN"
+   ],
+   "golden": "DBF_136265",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Reborn Activate (0): Discard a card to give your left-most Aberration Reborn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136265",
+   "dbf": 136265,
+   "kind": "minion",
+   "name": "Timewarped Necromancer",
+   "name_zh": "时空扭曲通灵师",
+   "tier": 3,
+   "atk": 8,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "REBORN"
+   ],
+   "golden": "",
+   "normal": "DBF_136264",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Reborn Activate ( ): Discard a card to give your 2 left-most Aberrations Reborn.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136266",
+   "dbf": 136266,
+   "kind": "minion",
+   "name": "Timewarped Soldier",
+   "name_zh": "时空扭曲士兵",
+   "tier": 3,
+   "atk": 4,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_136267",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever this gains stats, also give the stats to your Deity.",
+   "text_zh": "每当本随从获得属性值，使你的神明获得等量属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136267",
+   "dbf": 136267,
+   "kind": "minion",
+   "name": "Timewarped Soldier",
+   "name_zh": "时空扭曲士兵",
+   "tier": 3,
+   "atk": 8,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136266",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever this gains stats, also give double the stats to your Deity.",
+   "text_zh": "每当本随从获得属性值，使你的神明获得双倍的属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136268",
+   "dbf": 136268,
+   "kind": "minion",
+   "name": "Timewarped Willbreaker",
+   "name_zh": "时空扭曲摧心怪",
+   "tier": 3,
+   "atk": 3,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_136269",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (1): Get 3 random Tavern spells. After you cast one, discard the others.",
+   "text_zh": "发动（1）：随机获取3张酒馆法术牌，在你施放其中一个后，弃掉其余的。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136269",
+   "dbf": 136269,
+   "kind": "minion",
+   "name": "Timewarped Willbreaker",
+   "name_zh": "时空扭曲摧心怪",
+   "tier": 3,
+   "atk": 6,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136268",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (1): Get 6 random Tavern spells. After you cast two, discard the others.",
+   "text_zh": "发动（1）：随机获取6张酒馆法术牌，在你施放其中一个后，弃掉其余的。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136270",
+   "dbf": 136270,
+   "kind": "minion",
+   "name": "Timewarped Duke",
+   "name_zh": "时空扭曲公爵",
+   "tier": 3,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_136271",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Has +4/+4 for each card you've discarded this game (wherever this is).",
+   "text_zh": "在本局对战中，你每弃掉一张牌，便拥有+4/+4（无论本随从在哪）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136271",
+   "dbf": 136271,
+   "kind": "minion",
+   "name": "Timewarped Duke",
+   "name_zh": "时空扭曲公爵",
+   "tier": 3,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136270",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Has +8/+8 for each card you've discarded this game (wherever this is).",
+   "text_zh": "在本局对战中，你每弃掉一张牌，便拥有+8/+8（无论本随从在哪）。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136272",
+   "dbf": 136272,
+   "kind": "minion",
+   "name": "Timewarped Rot",
+   "name_zh": "时空扭曲腐质",
+   "tier": 3,
+   "atk": 5,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_136273",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you cast a spell on this, get a Growing Ooze. (2 times per turn.)",
+   "text_zh": "在你对本随从施放法术后，获取一张成长软泥怪。（每回合限2次。）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136273",
+   "dbf": 136273,
+   "kind": "minion",
+   "name": "Timewarped Rot",
+   "name_zh": "时空扭曲腐质",
+   "tier": 3,
+   "atk": 10,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136272",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you cast a spell on this, get 2 Growing Oozes. (2 times per turn.)",
+   "text_zh": "在你对本随从施放法术后，获取2张成长软泥怪。（每回合限2次。）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136274",
+   "dbf": 136274,
+   "kind": "minion",
+   "name": "Timewarped Tumor",
+   "name_zh": "时空扭曲增生体",
+   "tier": 3,
+   "atk": 2,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_136275",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you discard a minion, gain its Bonus Keywords and stats.",
+   "text_zh": "每当你弃掉一张随从牌，获得其额外关键词和属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136275",
+   "dbf": 136275,
+   "kind": "minion",
+   "name": "Timewarped Tumor",
+   "name_zh": "时空扭曲增生体",
+   "tier": 3,
+   "atk": 4,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136274",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you discard a minion, gain its Bonus Keywords and double its stats.",
+   "text_zh": "每当你弃掉一张随从牌，获得其额外关键词和双倍属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136276",
+   "dbf": 136276,
+   "kind": "minion",
+   "name": "Timewarped Recyclebot",
+   "name_zh": "时空扭曲清理机器人",
+   "tier": 3,
+   "atk": 8,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "MAGNETIC"
+   ],
+   "golden": "DBF_136277",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "When you sell this, get a Magnetic Satellite with this minion's Bonus Keywords and stats.",
+   "text_zh": "当你出售本随从，获取一张具有本随从额外关键词和属性值的磁力卫星。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136277",
+   "dbf": 136277,
+   "kind": "minion",
+   "name": "Timewarped Recyclebot",
+   "name_zh": "时空扭曲清理机器人",
+   "tier": 3,
+   "atk": 16,
+   "hp": 20,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "MAGNETIC"
+   ],
+   "golden": "",
+   "normal": "DBF_136276",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "When you sell this, get 2 Magnetic Satellites with this minion's Bonus Keywords and stats.",
+   "text_zh": "当你出售本随从，获取2张具有本随从额外关键词和属性值的磁力卫星。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136278",
+   "dbf": 136278,
+   "kind": "minion",
+   "name": "Timewarped Breakout",
+   "name_zh": "时空扭曲爆破手",
+   "tier": 3,
+   "atk": 5,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136279",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry, Deathrattle, and Rally: Get a Lockbox. If you already have one, it opens 1 turn sooner instead.",
+   "text_zh": "战吼，亡语，进击：获取一张上锁宝箱。如果你已有宝箱，改为使其提前1回合打开。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136279",
+   "dbf": 136279,
+   "kind": "minion",
+   "name": "Timewarped Breakout",
+   "name_zh": "时空扭曲爆破手",
+   "tier": 3,
+   "atk": 10,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136278",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry, Deathrattle, and Rally: Get a Lockbox. If you already have one, it opens 2 turns sooner instead.",
+   "text_zh": "战吼，亡语，进击：获取一张上锁宝箱。如果你已有宝箱，改为使其提前2回合打开。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136280",
+   "dbf": 136280,
+   "kind": "minion",
+   "name": "Timewarped K'Thir",
+   "name_zh": "时空扭曲克熙尔",
+   "tier": 5,
+   "atk": 6,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_136281",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Discard all cards in your hand. Give your minions +5/+5 for each discarded.",
+   "text_zh": "发动（0）：弃掉你的所有手牌。每弃掉一张，使你的随从获得+5/+5。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136281",
+   "dbf": 136281,
+   "kind": "minion",
+   "name": "Timewarped K'Thir",
+   "name_zh": "时空扭曲克熙尔",
+   "tier": 5,
+   "atk": 12,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136280",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Discard all cards in your hand. Give your minions +10/+10 for each discarded.",
+   "text_zh": "发动（0）：弃掉你的所有手牌。每弃掉一张，使你的随从获得+10/+10。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136284",
+   "dbf": 136284,
+   "kind": "minion",
+   "name": "Timewarped Converter",
+   "name_zh": "时空扭曲转化者",
+   "tier": 5,
+   "atk": 7,
+   "hp": 5,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136285",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give your Deity +4/+4. (Improved by each card you've discarded this game!)",
+   "text_zh": "亡语：使你的神明获得+4/+4。（在本局对战中你每弃掉一张牌都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136285",
+   "dbf": 136285,
+   "kind": "minion",
+   "name": "Timewarped Converter",
+   "name_zh": "时空扭曲转化者",
+   "tier": 5,
+   "atk": 14,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136284",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give your Deity +8/+8. (Improved by each card you've discarded this game!)",
+   "text_zh": "亡语：使你的神明获得+8/+8。（在本局对战中你每弃掉一张牌都会提升！）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136286",
+   "dbf": 136286,
+   "kind": "minion",
+   "name": "Timewarped Voidpriest",
+   "name_zh": "时空扭曲虚空祭神师",
+   "tier": 5,
+   "atk": 4,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "DBF_136287",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you discard a card, get a copy of it. (3 times per turn.)",
+   "text_zh": "在你弃掉一张牌后，获取一张该牌的复制。（每回合限3次。）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136287",
+   "dbf": 136287,
+   "kind": "minion",
+   "name": "Timewarped Voidpriest",
+   "name_zh": "时空扭曲虚空祭神师",
+   "tier": 5,
+   "atk": 8,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136286",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you discard a card, get a copy of it. (6 times per turn.)",
+   "text_zh": "在你弃掉一张牌后，获取一张该牌的复制。（每回合限6次。）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136290",
+   "dbf": 136290,
+   "kind": "minion",
+   "name": "Timewarped Spawn of N'Zoth",
+   "name_zh": "时空扭曲恩佐斯的子嗣",
+   "tier": 5,
+   "atk": 7,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136291",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give this minion's maximum stats to your Deity.",
+   "text_zh": "亡语：使你的神明获得本随从的最大属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136291",
+   "dbf": 136291,
+   "kind": "minion",
+   "name": "Timewarped Spawn of N'Zoth",
+   "name_zh": "时空扭曲恩佐斯的子嗣",
+   "tier": 5,
+   "atk": 14,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136290",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Deathrattle: Give double this minion's maximum stats to your Deity.",
+   "text_zh": "亡语：使你的神明获得本随从的双倍最大属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136292",
+   "dbf": 136292,
+   "kind": "minion",
+   "name": "Timewarped Bronze Gatekeeper",
+   "name_zh": "时空扭曲青铜门卫",
+   "tier": 5,
+   "atk": 1,
+   "hp": 20,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "MAGNETIC",
+    "RESILIENT"
+   ],
+   "golden": "DBF_136293",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Magnetic Resilient",
+   "text_zh": "磁力。坚韧",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136293",
+   "dbf": 136293,
+   "kind": "minion",
+   "name": "Timewarped Bronze Gatekeeper",
+   "name_zh": "时空扭曲青铜门卫",
+   "tier": 5,
+   "atk": 2,
+   "hp": 40,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "MAGNETIC",
+    "RESILIENT"
+   ],
+   "golden": "",
+   "normal": "DBF_136292",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Magnetic Resilient",
+   "text_zh": "磁力。坚韧",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136294",
+   "dbf": 136294,
+   "kind": "minion",
+   "name": "Timewarped Clunker",
+   "name_zh": "时空扭曲废铁残械",
+   "tier": 5,
+   "atk": 6,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "MAGNETIC"
+   ],
+   "golden": "DBF_136295",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (2): Discover 3 Magnetic Mechs.",
+   "text_zh": "发动（2）：发现3张磁力机械牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136295",
+   "dbf": 136295,
+   "kind": "minion",
+   "name": "Timewarped Clunker",
+   "name_zh": "时空扭曲废铁残械",
+   "tier": 5,
+   "atk": 12,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DISCOVER",
+    "MAGNETIC"
+   ],
+   "golden": "",
+   "normal": "DBF_136294",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (2): Discover 6 Magnetic Mechs.",
+   "text_zh": "发动（2）：发现6张磁力机械牌。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136296",
+   "dbf": 136296,
+   "kind": "minion",
+   "name": "Timewarped Sanctifier",
+   "name_zh": "时空扭曲圣洁庇护机",
+   "tier": 5,
+   "atk": 7,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "DBF_136297",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "At the end of your turn, cast Sanctify. Repeat for each friendly minion with Divine Shield.",
+   "text_zh": "在你的回合结束时，施放圣洁庇护。每有一个友方圣盾随从，重复一次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136297",
+   "dbf": 136297,
+   "kind": "minion",
+   "name": "Timewarped Sanctifier",
+   "name_zh": "时空扭曲圣洁庇护机",
+   "tier": 5,
+   "atk": 14,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "",
+   "normal": "DBF_136296",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "At the end of your turn, cast Sanctify twice. Repeat for each friendly minion with Divine Shield.",
+   "text_zh": "在你的回合结束时，施放圣洁庇护，触发两次。每有一个友方圣盾随从，重复一次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136298",
+   "dbf": 136298,
+   "kind": "minion",
+   "name": "Timewarped Bubblebot",
+   "name_zh": "时空扭曲泡泡机器人",
+   "tier": 5,
+   "atk": 3,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "START_OF_COMBAT"
+   ],
+   "golden": "DBF_136299",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Start of Combat: Give adjacent minions Divine Shield. If any already have it, it takes 2 more hits to break.",
+   "text_zh": "战斗开始时：使相邻的随从获得圣盾。如果相邻随从已有圣盾，该圣盾多承受2次伤害才会破灭。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136299",
+   "dbf": 136299,
+   "kind": "minion",
+   "name": "Timewarped Bubblebot",
+   "name_zh": "时空扭曲泡泡机器人",
+   "tier": 5,
+   "atk": 6,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MECHANICAL"
+   ],
+   "keywords": [
+    "DIVINE_SHIELD",
+    "START_OF_COMBAT"
+   ],
+   "golden": "",
+   "normal": "DBF_136298",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Start of Combat: Give adjacent minions Divine Shield. If any already have it, it takes 3 more hits to break.",
+   "text_zh": "战斗开始时：使相邻的随从获得圣盾。如果相邻随从已有圣盾，该圣盾多承受3次伤害才会破灭。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136300",
+   "dbf": 136300,
+   "kind": "minion",
+   "name": "Timewarped Concierge",
+   "name_zh": "时空扭曲前台礼宾",
+   "tier": 5,
+   "atk": 5,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "DBF_136301",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Tavern spells that give stats cost (1) less.",
+   "text_zh": "使随从获得属性值的酒馆法术消耗的铸币减少（1）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136301",
+   "dbf": 136301,
+   "kind": "minion",
+   "name": "Timewarped Concierge",
+   "name_zh": "时空扭曲前台礼宾",
+   "tier": 5,
+   "atk": 10,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136300",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Tavern spells that give stats cost (2) less.",
+   "text_zh": "使随从获得属性值的酒馆法术消耗的铸币减少（2）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136302",
+   "dbf": 136302,
+   "kind": "minion",
+   "name": "Timewarped Deliverer",
+   "name_zh": "时空扭曲投递员",
+   "tier": 5,
+   "atk": 4,
+   "hp": 9,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "DBF_136303",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (2): Discover a Golden Tier 4 minion.",
+   "text_zh": "发动（2）：发现一个等级4的金色随从。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136303",
+   "dbf": 136303,
+   "kind": "minion",
+   "name": "Timewarped Deliverer",
+   "name_zh": "时空扭曲投递员",
+   "tier": 5,
+   "atk": 8,
+   "hp": 18,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "DBF_136302",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (2): Discover two Golden Tier 4 minions.",
+   "text_zh": "发动（2）：发现两个等级4的金色随从。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136304",
+   "dbf": 136304,
+   "kind": "minion",
+   "name": "Timewarped Looter",
+   "name_zh": "时空扭曲失落之城掠夺者",
+   "tier": 5,
+   "atk": 6,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "DBF_136305",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever the Tavern would offer a minion from Tier 2 or below, it offers a Bounty instead.",
+   "text_zh": "每当酒馆即将提供等级2或以下的随从，改为提供悬赏令。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136305",
+   "dbf": 136305,
+   "kind": "minion",
+   "name": "Timewarped Looter",
+   "name_zh": "时空扭曲失落之城掠夺者",
+   "tier": 5,
+   "atk": 12,
+   "hp": 20,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "PIRATE"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136304",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever the Tavern would offer a minion from Tier 3 or below, it offers a Bounty instead.",
+   "text_zh": "每当酒馆即将提供等级3或以下的随从，改为提供悬赏令。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136308",
+   "dbf": 136308,
+   "kind": "minion",
+   "name": "Timewarped Eye of Go'rath",
+   "name_zh": "时空扭曲苟拉斯之眼",
+   "tier": 5,
+   "atk": 1,
+   "hp": 1,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "START_OF_COMBAT"
+   ],
+   "golden": "DBF_136309",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Start of Combat: Gain the stats of your Deity.",
+   "text_zh": "战斗开始时：获得你的神明的属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136309",
+   "dbf": 136309,
+   "kind": "minion",
+   "name": "Timewarped Eye of Go'rath",
+   "name_zh": "时空扭曲苟拉斯之眼",
+   "tier": 5,
+   "atk": 2,
+   "hp": 2,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "START_OF_COMBAT"
+   ],
+   "golden": "",
+   "normal": "DBF_136308",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Start of Combat: Gain double the stats of your Deity.",
+   "text_zh": "战斗开始时：获得你的神明的双倍属性值。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136310",
+   "dbf": 136310,
+   "kind": "minion",
+   "name": "Timewarped Sweet Tooth",
+   "name_zh": "时空扭曲甜食狂",
+   "tier": 5,
+   "atk": 8,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136311",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Deathrattle: Get a Corrupted Coin.",
+   "text_zh": "战吼，亡语：获取一张腐蚀的铸币。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136311",
+   "dbf": 136311,
+   "kind": "minion",
+   "name": "Timewarped Sweet Tooth",
+   "name_zh": "时空扭曲甜食狂",
+   "tier": 5,
+   "atk": 16,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136310",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Deathrattle: Get 2 Corrupted Coins.",
+   "text_zh": "战吼，亡语：获取2张腐蚀的铸币。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136340",
+   "dbf": 136340,
+   "kind": "tavern_spell",
+   "name": "Timewarped Wisdomball",
+   "name_zh": "时空扭曲智慧之球",
+   "tier": 5,
+   "atk": 0,
+   "hp": 0,
+   "armor": 0,
+   "cost": 2,
+   "races": [],
+   "keywords": [],
+   "golden": "",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Your Refreshes this turn will occasionally be helpful.",
+   "text_zh": "在本回合中，你的刷新有时为有用的刷新。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136342",
+   "dbf": 136342,
+   "kind": "minion",
+   "name": "Timewarped Mycologist",
+   "name_zh": "时空扭曲真菌学家",
+   "tier": 3,
+   "atk": 5,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "DBF_136343",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (1): Discover a Tavern spell and get a 1/1 Murloc to teach that spell.",
+   "text_zh": "发动（1）：发现一张酒馆法术牌，获取一张1/1的鱼人并教会它该法术。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136343",
+   "dbf": 136343,
+   "kind": "minion",
+   "name": "Timewarped Mycologist",
+   "name_zh": "时空扭曲真菌学家",
+   "tier": 3,
+   "atk": 10,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "MURLOC"
+   ],
+   "keywords": [
+    "DISCOVER"
+   ],
+   "golden": "",
+   "normal": "DBF_136342",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (1): Discover a Tavern spell and get a 1/1 Murloc to teach that spell, twice.",
+   "text_zh": "发动（1）：发现一张酒馆法术牌，获取一张1/1的鱼人并教会它该法术。触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136344",
+   "dbf": 136344,
+   "kind": "minion",
+   "name": "Sickly Ooze",
+   "name_zh": "粘稠软泥怪",
+   "tier": 3,
+   "atk": 2,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "BACON_RALLY"
+   ],
+   "golden": "DBF_136345",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Rally: Get a Growing Ooze.",
+   "text_zh": "进击：获取一张成长软泥怪。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136345",
+   "dbf": 136345,
+   "kind": "minion",
+   "name": "Sickly Ooze",
+   "name_zh": "粘稠软泥怪",
+   "tier": 3,
+   "atk": 4,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [
+    "BACON_RALLY"
+   ],
+   "golden": "",
+   "normal": "DBF_136344",
+   "pools": [],
+   "text": "Rally: Get 2 Growing Oozes.",
+   "text_zh": "进击：获取2张成长软泥怪。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136346",
+   "dbf": 136346,
+   "kind": "minion",
+   "name": "Eclectic Musician",
+   "name_zh": "多面乐师",
+   "tier": 5,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "DBF_136347",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "At the end of your turn, give a friendly minion of each type +3/+3 and improve this.",
+   "text_zh": "在你的回合结束时，使每个类型的各一个友方随从获得+3/+3并提升此效果。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136347",
+   "dbf": 136347,
+   "kind": "minion",
+   "name": "Eclectic Musician",
+   "name_zh": "多面乐师",
+   "tier": 5,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [],
+   "keywords": [
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "",
+   "normal": "DBF_136346",
+   "pools": [],
+   "text": "At the end of your turn, give a friendly minion of each type +6/+6 and improve this.",
+   "text_zh": "在你的回合结束时，使每个类型的各一个友方随从获得+6/+6并提升此效果。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136388",
+   "dbf": 136388,
+   "kind": "minion",
+   "name": "Timewarped Assistant",
+   "name_zh": "时空扭曲实验室助理",
+   "tier": 3,
+   "atk": 5,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "BATTLECRY"
+   ],
+   "golden": "DBF_136389",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Rally: Add a Fodder to your next 3 Refreshes.",
+   "text_zh": "战吼，进击：在你的下3次刷新中各添加一个恶魔饲料。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136389",
+   "dbf": 136389,
+   "kind": "minion",
+   "name": "Timewarped Assistant",
+   "name_zh": "时空扭曲实验室助理",
+   "tier": 3,
+   "atk": 10,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "BATTLECRY"
+   ],
+   "golden": "",
+   "normal": "DBF_136388",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry and Rally: Add 2 Fodders to your next 3 Refreshes.",
+   "text_zh": "战吼，进击：在你的下3次刷新中各添加2个恶魔饲料。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136405",
+   "dbf": 136405,
+   "kind": "minion",
+   "name": "Timewarped Mount",
+   "name_zh": "时空扭曲越时坐骑",
+   "tier": 5,
+   "atk": 5,
+   "hp": 7,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136406",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry, Deathrattle, and Rally: Get a Dragonstorm.",
+   "text_zh": "战吼，亡语，进击：随机获取一张巨龙风暴。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136406",
+   "dbf": 136406,
+   "kind": "minion",
+   "name": "Timewarped Mount",
+   "name_zh": "时空扭曲越时坐骑",
+   "tier": 5,
+   "atk": 10,
+   "hp": 14,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "BATTLECRY",
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136405",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry, Deathrattle, and Rally: Get 2 Dragonstorms.",
+   "text_zh": "战吼，亡语，进击：随机获取2张巨龙风暴。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136407",
+   "dbf": 136407,
+   "kind": "minion",
+   "name": "Timewarped Engineer",
+   "name_zh": "时空扭曲高效机师",
+   "tier": 5,
+   "atk": 8,
+   "hp": 10,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [],
+   "golden": "DBF_136408",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (3): Trigger all friendly end of turn effects.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136408",
+   "dbf": 136408,
+   "kind": "minion",
+   "name": "Timewarped Engineer",
+   "name_zh": "时空扭曲高效机师",
+   "tier": 5,
+   "atk": 16,
+   "hp": 20,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136407",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate ( ): Trigger all friendly end of turn effects twice.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136409",
+   "dbf": 136409,
+   "kind": "minion",
+   "name": "Timewarped Future Fighter",
+   "name_zh": "时空扭曲未来的斗士",
+   "tier": 5,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "DBF_136410",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry minions in the Tavern cost (1) less.",
+   "text_zh": "酒馆中战吼随从消耗的铸币减少（1）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136410",
+   "dbf": 136410,
+   "kind": "minion",
+   "name": "Timewarped Future Fighter",
+   "name_zh": "时空扭曲未来的斗士",
+   "tier": 5,
+   "atk": 12,
+   "hp": 12,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BATTLECRY"
+   ],
+   "golden": "",
+   "normal": "DBF_136409",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Battlecry minions in the Tavern cost (2) less.",
+   "text_zh": "酒馆中战吼随从消耗的铸币减少（2）枚。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136429",
+   "dbf": 136429,
+   "kind": "minion",
+   "name": "Timewarped Huhuran",
+   "name_zh": "时空扭曲哈霍兰",
+   "tier": 5,
+   "atk": 8,
+   "hp": 9,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST",
+    "UNDEAD"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "DEATHRATTLE"
+   ],
+   "golden": "DBF_136430",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you play a Deathrattle or Rally minion, trigger its Deathrattles and Rallies.",
+   "text_zh": "每当你使用一张亡语或进击随从牌，触发其亡语和进击效果。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136430",
+   "dbf": 136430,
+   "kind": "minion",
+   "name": "Timewarped Huhuran",
+   "name_zh": "时空扭曲哈霍兰",
+   "tier": 5,
+   "atk": 16,
+   "hp": 18,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "BEAST",
+    "UNDEAD"
+   ],
+   "keywords": [
+    "BACON_RALLY",
+    "DEATHRATTLE"
+   ],
+   "golden": "",
+   "normal": "DBF_136429",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Whenever you play a Deathrattle or Rally minion, trigger its Deathrattles and Rallies twice.",
+   "text_zh": "每当你使用一张亡语或进击随从牌，触发其亡语和进击效果，触发两次。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136433",
+   "dbf": 136433,
+   "kind": "minion",
+   "name": "Timewarped Mosher",
+   "name_zh": "时空扭曲摇滚堕落者",
+   "tier": 5,
+   "atk": 10,
+   "hp": 11,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "RESILIENT"
+   ],
+   "golden": "DBF_136434",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Resilient Activate (1): Give another Demon +15 Health and Resilient.",
+   "text_zh": "坚韧。发动（1）：使另一个恶魔获得+15生命值和坚韧。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136434",
+   "dbf": 136434,
+   "kind": "minion",
+   "name": "Timewarped Mosher",
+   "name_zh": "时空扭曲摇滚堕落者",
+   "tier": 5,
+   "atk": 20,
+   "hp": 22,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [
+    "RESILIENT"
+   ],
+   "golden": "",
+   "normal": "DBF_136433",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Resilient Activate (1): Give another Demon +30 Health and Resilient.",
+   "text_zh": "坚韧。发动（1）：使另一个恶魔获得+30生命值和坚韧。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136435",
+   "dbf": 136435,
+   "kind": "minion",
+   "name": "Timewarped Terrorguard",
+   "name_zh": "时空扭曲恐惧卫士",
+   "tier": 5,
+   "atk": 7,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [],
+   "golden": "DBF_136436",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you cast a Tavern spell, add 2 Fodders to your next Refresh.",
+   "text_zh": "在你施放一个酒馆法术后，在你的下一次刷新中添加2个恶魔饲料。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136436",
+   "dbf": 136436,
+   "kind": "minion",
+   "name": "Timewarped Terrorguard",
+   "name_zh": "时空扭曲恐惧卫士",
+   "tier": 5,
+   "atk": 14,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136435",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "After you cast a Tavern spell, add 4 Fodders to your next Refresh.",
+   "text_zh": "在你施放一个酒馆法术后，在你的下一次刷新中添加4个恶魔饲料。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136443",
+   "dbf": 136443,
+   "kind": "minion",
+   "name": "Timewarped Picky Eater",
+   "name_zh": "时空扭曲挑食魔犬",
+   "tier": 3,
+   "atk": 3,
+   "hp": 3,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [],
+   "golden": "DBF_136444",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Choose a minion in the Tavern. Consume it to gain its Bonus Keywords and stats.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136444",
+   "dbf": 136444,
+   "kind": "minion",
+   "name": "Timewarped Picky Eater",
+   "name_zh": "时空扭曲挑食魔犬",
+   "tier": 3,
+   "atk": 6,
+   "hp": 6,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DEMON"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136443",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate ( ): Choose a minion in the Tavern. Consume it to gain its Bonus Keywords and double its stats.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136445",
+   "dbf": 136445,
+   "kind": "minion",
+   "name": "Timewarped Reverber Drake",
+   "name_zh": "时空扭曲混响幼龙",
+   "tier": 3,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [],
+   "golden": "DBF_136446",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate (0): Cast Echoing Roar on this and another friendly minion.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136446",
+   "dbf": 136446,
+   "kind": "minion",
+   "name": "Timewarped Reverber Drake",
+   "name_zh": "时空扭曲混响幼龙",
+   "tier": 3,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136445",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "Activate ( ): Cast Echoing Roar on this and another friendly minion twice.",
+   "text_zh": "",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136447",
+   "dbf": 136447,
+   "kind": "minion",
+   "name": "Timewarped Traverser",
+   "name_zh": "时空扭曲暮光截击飞龙",
+   "tier": 3,
+   "atk": 6,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "DBF_136448",
+   "normal": "",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "At the end of your turn, get a random Chromadrake and trigger its Battlecry.",
+   "text_zh": "在你的回合结束时，随机获取一张多彩幼龙并触发其战吼。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136448",
+   "dbf": 136448,
+   "kind": "minion",
+   "name": "Timewarped Traverser",
+   "name_zh": "时空扭曲暮光截击飞龙",
+   "tier": 3,
+   "atk": 12,
+   "hp": 16,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "DRAGON"
+   ],
+   "keywords": [
+    "BATTLECRY",
+    "END_OF_TURN_TRIGGER"
+   ],
+   "golden": "",
+   "normal": "DBF_136447",
+   "pools": [
+    "timewarp"
+   ],
+   "text": "At the end of your turn, get 2 random Chromadrakes and trigger their Battlecries.",
+   "text_zh": "在你的回合结束时，随机获取2张多彩幼龙并触发其战吼。",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136591",
+   "dbf": 136591,
+   "kind": "minion",
+   "name": "Ossifier",
+   "name_zh": "化骨亡灵",
+   "tier": 4,
+   "atk": 4,
+   "hp": 4,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [],
+   "golden": "DBF_136592",
+   "normal": "",
+   "pools": [
+    "minion"
+   ],
+   "text": "Whenever you cast a spell on this, summon a 1/1 Skeleton. (3 times per turn.)",
+   "text_zh": "每当你对本随从施放法术，召唤一个1/1的骷髅（每回合限3次。）",
+   "reachable": true
+  },
+  {
+   "id": "DBF_136592",
+   "dbf": 136592,
+   "kind": "minion",
+   "name": "Ossifier",
+   "name_zh": "化骨亡灵",
+   "tier": 4,
+   "atk": 8,
+   "hp": 8,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "UNDEAD"
+   ],
+   "keywords": [],
+   "golden": "",
+   "normal": "DBF_136591",
+   "pools": [],
+   "text": "Whenever you cast a spell on this, summon two 1/1 Skeletons. (3 times per turn.)",
+   "text_zh": "每当你对本随从施放法术，召唤两个1/1的骷髅（每回合限3次。）",
+   "reachable": true
+  }
+ ],
+ "cards": {
+  "TB_BaconShop_HP_038": {
+   "text": "At the start of each turn, get 2 Tavern Dish Bananas and give everyone else one.",
+   "text_zh": "在每个回合开始时，获取2张香蕉果盘，并使其他所有人获得一张。"
+  },
+  "BGS_018": {
+   "atk": 5,
+   "hp": 5,
+   "tier": 6,
+   "text": "Deathrattle: Your Beasts have +5/+5 this game (wherever they are).",
+   "text_zh": "亡语：在本局对战中，你的野兽拥有+5/+5（无论它们在哪）。"
+  },
+  "TB_BaconUps_085": {
+   "atk": 10,
+   "hp": 10,
+   "tier": 6,
+   "text": "Deathrattle: Your Beasts have +10/+10 this game (wherever they are).",
+   "text_zh": "亡语：在本局对战中，你的野兽拥有+10/+10（无论它们在哪）。"
+  },
+  "TB_BaconUps_099": {
+   "tier": 2
+  },
+  "BGS_078": {
+   "atk": 4,
+   "hp": 3,
+   "tier": 3
+  },
+  "TB_BaconUps_135": {
+   "atk": 8,
+   "hp": 6,
+   "tier": 3
+  },
+  "BGS_121": {
+   "tier": 5,
+   "text": "Taunt Deathrattle: Get a random Elemental.",
+   "text_zh": "嘲讽。亡语：随机获取一张元素牌。",
+   "keywords_remove": [
+    "BATTLECRY"
+   ]
+  },
+  "TB_BaconUps_165": {
+   "tier": 5,
+   "text": "Taunt Deathrattle: Get 2 random Elementals.",
+   "text_zh": "嘲讽。亡语：随机获取2张元素牌。",
+   "keywords_remove": [
+    "BATTLECRY"
+   ]
+  },
+  "BG22_HERO_002p": {
+   "text": "Once you have space each combat, summon a copy of your highest-Attack minion. (Unlocks on Turn 7.)",
+   "text_zh": "一旦你在战斗中有空位，召唤你攻击力最高的随从的一个复制。（第7回合解锁。）"
+  },
+  "BG22_HERO_003p": {
+   "text": "Once you have space each combat, summon a copy of your highest-Health minion. (Unlocks on Turn 7.)",
+   "text_zh": "一旦你在战斗中有空位，召唤你生命值最高的随从的一个复制。（第7回合解锁。）"
+  },
+  "BG23_017": {
+   "text": "Battlecry and Deathrattle: Your Blood Gems give an extra +1/+1 this game.",
+   "text_zh": "战吼，亡语：在本局对战中，你的鲜血宝石使随从额外获得+1/+1。"
+  },
+  "BG23_017_G": {
+   "text": "Battlecry and Deathrattle: Your Blood Gems give an extra +2/+2 this game.",
+   "text_zh": "战吼，亡语：在本局对战中，你的鲜血宝石使随从额外获得+2/+2。"
+  },
+  "BG23_HERO_201p": {
+   "text": "Once you have space each combat, summon a 2/2 Tentacle with Taunt. (Gains +1/+1 after you sell a minion!)",
+   "text_zh": ""
+  },
+  "BG22_402": {
+   "text": "Venomous. Start of Combat: For each of your minion types, gain +5/+5 and a random Bonus Keyword.",
+   "text_zh": "烈毒。战斗开始时：你每有一个随从类型，获得+5/+5和一个随机额外关键词。"
+  },
+  "BG22_402_G": {
+   "text": "Venomous. Start of Combat: For each of your minion types, gain +5/+5 and a random Bonus Keyword, twice.",
+   "text_zh": "烈毒。战斗开始时：你每有一个随从类型，获得+5/+5和一个随机额外关键词，触发两次。"
+  },
+  "BG24_003": {
+   "hp": 12,
+   "text": "At the end of your turn, give your Dragons +2/+2 and improve this.",
+   "text_zh": ""
+  },
+  "BG24_003_G": {
+   "hp": 24
+  },
+  "BG25_016": {
+   "text": "Divine Shield, Windfury Rally: Remove all Bonus Keywords from the target.",
+   "text_zh": "圣盾。风怒。进击：移除目标的所有额外关键词。"
+  },
+  "BG25_016_G": {
+   "text": "Divine Shield, Windfury Rally: Remove all Bonus Keywords from the target.",
+   "text_zh": "圣盾。风怒。进击：移除目标的所有额外关键词。"
+  },
+  "BG_BOT_911": {
+   "tier": 2
+  },
+  "BG25_032": {
+   "hp": 2,
+   "text": "Whenever a card is added to your hand, give another friendly Pirate +2/+2.",
+   "text_zh": "每当一张卡牌被置入你的手牌，使另一个友方海盗获得+2/+2。"
+  },
+  "BG25_032_G": {
+   "hp": 4,
+   "text": "Whenever a card is added to your hand, give another friendly Pirate +2/+2, twice.",
+   "text_zh": "每当一张卡牌被置入你的手牌，使另一个友方海盗获得+2/+2，触发两次。"
+  },
+  "BG25_HERO_103p": {
+   "text": "Choose a friendly minion. Start of Combat: Destroy it. Once you have space, resummon an exact copy.",
+   "text_zh": "选择一个友方随从。战斗开始时：将其消灭。一旦你有空位，重新召唤一个完全相同的复制。"
+  },
+  "BG26_800_G": {
+   "text": "Deathrattle: Summon four 0/1 Cublings with Taunt.",
+   "text_zh": "亡语：召唤四只0/1并具有嘲讽的豹宝宝。"
+  },
+  "BG26_523": {
+   "hp": 8,
+   "tier": 6,
+   "text": "After your hero takes damage, give your Demons +2/+2. At the end of your turn, improve this.",
+   "text_zh": "在你的英雄受到伤害后，使你的恶魔获得+2/+2。在你的回合结束时，提升此效果。"
+  },
+  "BG26_523_G": {
+   "hp": 16,
+   "tier": 6,
+   "text": "After your hero takes damage, give your Demons +4/+4. At the end of your turn, improve this.",
+   "text_zh": "在你的英雄受到伤害后，使你的恶魔获得+4/+4。在你的回合结束时，提升此效果。"
+  },
+  "BG28_814": {
+   "cost": 2,
+   "text": "Give a friendly minion \"At the end of your turn, gain +3/+3.\"",
+   "text_zh": "使一个友方随从获得“在你的回合结束时，获得+3/+3。”"
+  },
+  "BG28_595": {
+   "tier": 5
+  },
+  "BG28_595_G": {
+   "tier": 5
+  },
+  "BG27_556": {
+   "text": "Once you have space each combat, summon the highest- Attack Murloc from your hand for this combat only.",
+   "text_zh": "每场战斗中，一旦你有空位，召唤你手牌中攻击力最高的鱼人，其登场仅限本场战斗。"
+  },
+  "BG27_556_G": {
+   "text": "Once you have space each combat, summon the 2 highest- Attack Murlocs from your hand for this combat only.",
+   "text_zh": "每场战斗中，一旦你有空位，召唤你手牌中攻击力最高的2个鱼人，其登场仅限本场战斗。"
+  },
+  "BG30_MagicItem_801": {
+   "cost": 1
+  },
+  "BG30_MagicItem_821": {
+   "cost": 0
+  },
+  "BG30_MagicItem_962": {
+   "cost": 5
+  },
+  "BG30_MagicItem_411": {
+   "cost": 0
+  },
+  "BG30_MagicItem_442": {
+   "cost": 7
+  },
+  "BG30_103": {
+   "text": "Mission: Once this minion survives combat, get a Triple Reward.",
+   "text_zh": "使命：一旦本随从在战斗中存活，获取一份三连奖励。",
+   "keywords_add": [
+    "MISSION"
+   ]
+  },
+  "BG30_103_G": {
+   "text": "Mission: Once this minion survives combat, get 2 Triple Rewards.",
+   "text_zh": "使命：一旦本随从在战斗中存活，获取2份三连奖励。",
+   "keywords_add": [
+    "MISSION"
+   ]
+  },
+  "BG30_124": {
+   "tier": 5,
+   "text": "Whenever you summon an Undead, gain +2/+2 permanently. (+6/+6 if it doesn't fit!)",
+   "text_zh": "每当你召唤一个亡灵，永久获得+2/+2。（如果放不下，改为+6/+6！）"
+  },
+  "BG30_124_G": {
+   "tier": 5,
+   "text": "Whenever you summon an Undead, gain +4/+4 permanently. (+12/+12 if it doesn't fit!)",
+   "text_zh": "每当你召唤一个亡灵，永久获得+4/+4。（如果放不下，改为+12/+12！）"
+  },
+  "BG30_129": {
+   "tier": 6,
+   "text": "Whenever you would summon an excess minion, give your minions +2/+2 permanently.",
+   "text_zh": "每当你即将召唤放不下的随从，使你的随从永久获得+2/+2。"
+  },
+  "BG30_129_G": {
+   "tier": 6,
+   "text": "Whenever you would summon an excess minion, give your minions +4/+4 permanently.",
+   "text_zh": "每当你即将召唤放不下的随从，使你的随从永久获得+4/+4。"
+  },
+  "BG30_MagicItem_914t": {
+   "cost": 0
+  },
+  "BG31_148": {
+   "text": "Battlecry: Give your other minions +3/+2. Repeat for each different Bonus Keyword in your warband.",
+   "text_zh": ""
+  },
+  "BG31_301": {
+   "tier": 5,
+   "text": "Activate (1): Trigger another friendly minion's end of turn effects.",
+   "text_zh": "",
+   "keywords_remove": [
+    "BATTLECRY"
+   ]
+  },
+  "BG31_301_G": {
+   "tier": 5
+  },
+  "BG31_149": {
+   "hp": 2
+  },
+  "BG31_149_G": {
+   "hp": 4
+  },
+  "BG31_871_G": {
+   "text": "After you cast a Tavern spell, another friendly Demon consumes a minion in the Tavern to gain double its stats.",
+   "text_zh": ""
+  },
+  "BG32_235": {
+   "atk": 2,
+   "hp": 4,
+   "tier": 3,
+   "text": "At the end of your turn, give adjacent minions +2 Attack. Repeat for each friendly Golden minion.",
+   "text_zh": "在你的回合结束时，使相邻的随从获得+2攻击力。每有一个友方金色随从，重复一次。"
+  },
+  "BG32_235_G": {
+   "atk": 4,
+   "hp": 8,
+   "tier": 3,
+   "text": "At the end of your turn, give adjacent minions +4 Attack. Repeat for each friendly Golden minion.",
+   "text_zh": "在你的回合结束时，使相邻的随从获得+4攻击力。每有一个友方金色随从，重复一次。"
+  },
+  "BG32_MagicItem_808": {
+   "cost": 3
+  },
+  "BG32_860": {
+   "atk": 3,
+   "hp": 3,
+   "tier": 2
+  },
+  "BG32_860_G": {
+   "atk": 6,
+   "hp": 6,
+   "tier": 2
+  },
+  "BG32_237": {
+   "atk": 4,
+   "hp": 5,
+   "tier": 3,
+   "text": "Choose One - Your Tavern spells give an extra +2 Attack this game; or +2 Health.",
+   "text_zh": "抉择：在本局对战中，你的酒馆法术使随从额外获得+2攻击力；或者+2生命值。"
+  },
+  "BG32_237_G": {
+   "atk": 8,
+   "hp": 10,
+   "tier": 3,
+   "text": "Choose One - Your Tavern spells give an extra +4 Attack this game; or +4 Health.",
+   "text_zh": "抉择：在本局对战中，你的酒馆法术使随从额外获得+4攻击力；或者+4生命值。"
+  },
+  "BG32_821": {
+   "atk": 8,
+   "hp": 7,
+   "tier": 6
+  },
+  "BG32_821_G": {
+   "atk": 16,
+   "hp": 14,
+   "tier": 6
+  },
+  "BG32_891": {
+   "atk": 4,
+   "tier": 4
+  },
+  "BG32_891_G": {
+   "atk": 8,
+   "tier": 4
+  },
+  "BG32_892": {
+   "atk": 5,
+   "hp": 5,
+   "tier": 5
+  },
+  "BG32_892_G": {
+   "atk": 10,
+   "hp": 10,
+   "tier": 5
+  },
+  "BG32_MagicItem_361t": {
+   "cost": 1
+  },
+  "BG32_MagicItem_278": {
+   "cost": 0
+  },
+  "BG32_MagicItem_284": {
+   "cost": 0
+  },
+  "BG32_MagicItem_892": {
+   "cost": 4
+  },
+  "BG32_237t": {
+   "text": "Your Tavern spells give an extra +2 Attack this game.",
+   "text_zh": "在本局对战中，你的酒馆法术使随从额外获得+2攻击力。"
+  },
+  "BG32_237_Gt": {
+   "text": "Your Tavern spells give an extra +4 Attack this game.",
+   "text_zh": "在本局对战中，你的酒馆法术使随从额外获得+4攻击力。"
+  },
+  "BG32_237t2": {
+   "text": "Your Tavern spells give an extra +2 Health this game.",
+   "text_zh": "在本局对战中，你的酒馆法术使随从额外获得+2生命值。"
+  },
+  "BG32_237_Gt2": {
+   "text": "Your Tavern spells give an extra +4 Health this game.",
+   "text_zh": "在本局对战中，你的酒馆法术使随从额外获得+4生命值。"
+  },
+  "BG33_893": {
+   "hp": 7,
+   "text": "After you play a card from Tier 3 or below, give your Murlocs +4/+4.",
+   "text_zh": "在你使用一张等级3或以下的牌后，使你的鱼人获得+4/+4。"
+  },
+  "BG33_893_G": {
+   "hp": 14,
+   "text": "After you play a card from Tier 3 or below, give your Murlocs +8/+8.",
+   "text_zh": "在你使用一张等级3或以下的牌后，使你的鱼人获得+8/+8。"
+  },
+  "BG33_884": {
+   "text": "Whenever a friendly Rally minion attacks, this plays 3 Blood Gems on all your minions.",
+   "text_zh": "每当一个友方进击随从攻击，本随从对你的所有随从各使用3张鲜血宝石。"
+  },
+  "BG33_884_G": {
+   "text": "Whenever a friendly Rally minion attacks, this plays 6 Blood Gems on all your minions.",
+   "text_zh": "每当一个友方进击随从攻击，本随从对你的所有随从各使用6张鲜血宝石。"
+  },
+  "BG33_817": {
+   "tier": 4,
+   "text": "Give your minions with Divine Shield +4 Attack.",
+   "text_zh": "使你具有圣盾的随从获得+4 攻击力。"
+  },
+  "BG33_826": {
+   "atk": 6,
+   "hp": 6,
+   "tier": 6,
+   "text": "Whenever you cast a Tavern spell, give your Pirates +3/+2.",
+   "text_zh": "每当你释放一个酒馆法术，使你的海盗获得+3/+2。"
+  },
+  "BG33_826_G": {
+   "atk": 12,
+   "hp": 12,
+   "tier": 6,
+   "text": "Whenever you cast a Tavern spell, give your Pirates +3/+2 twice.",
+   "text_zh": "每当你施放一个酒馆法术，使你的海盗获得+3/+2，触发两次。"
+  },
+  "BG22_HERO_000p_Alt": {
+   "text": "Remove a minion in the Tavern. Once you have space next combat, fire it at a random enemy minion.",
+   "text_zh": "移除一个酒馆中的随从。下场战斗中，一旦你有空位，随机对一个敌方随从发射该随从。"
+  },
+  "BGDUO33_140_G": {
+   "text": "At the end of your turn, you and your teammate each get a random Tier 1 card.",
+   "text_zh": "在你的回合结束时，你和你的队友各随机获取一张等级1的牌。"
+  },
+  "BG33_809": {
+   "hp": 1,
+   "tier": 4
+  },
+  "BG33_809_G": {
+   "hp": 2,
+   "tier": 4
+  },
+  "BGDUO33_150_G": {
+   "text": "After your teammate sells a minion, gain its stats. (Once per turn.)",
+   "text_zh": "在你的队友出售一个随从后，获得该随从的属性值。（每回合一次。）"
+  },
+  "BG34_Giant_001": {
+   "atk": 6,
+   "hp": 4
+  },
+  "BG34_HeroPowerSpell_006": {
+   "cost": 1
+  },
+  "BG34_HeroPowerSpell_015": {
+   "cost": 1
+  },
+  "BG34_Giant_032": {
+   "text": "After you play an Elemental, give minions in the Tavern +5/+5 this game.",
+   "text_zh": "在你使用一张元素牌后，使酒馆中的随从在本局对战中获得+5/+5。"
+  },
+  "BG34_PreMadeChamp_013": {
+   "text": "After you spend 7 Gold, give minions in the Tavern +3/+3 this game. (7 Gold left!)",
+   "text_zh": "在你花掉7枚铸币后，使酒馆中的随从在本局对战中获得+3/+3。（还剩7枚！）"
+  },
+  "BG34_PreMadeChamp_022": {
+   "text": "At the end of your turn, cast Azerite Empowerment twice.",
+   "text_zh": "在你的回合结束时，施放艾泽里特强化，触发两次。",
+   "keywords_remove": [
+    "AVENGE"
+   ]
+  },
+  "BG34_PreMadeChamp_076": {
+   "text": "Activate (0): Get 5 Blood Gems. They also count as Tavern spells.",
+   "text_zh": ""
+  },
+  "BG34_Giant_066": {
+   "text": "The Tavern always offers 1 extra Tavern spell. Your Tavern spells give an extra +2/+2.",
+   "text_zh": "酒馆总会额外提供1张酒馆法术牌。你的酒馆法术使随从额外获得+2/+2。"
+  },
+  "BG34_175": {
+   "atk": 5,
+   "hp": 5,
+   "tier": 5
+  },
+  "BG34_175_G": {
+   "atk": 10,
+   "hp": 10,
+   "tier": 5
+  },
+  "BG34_950": {
+   "text": "Activate (0): Give the next minion you buy this turn +20/+20 and double its stats.",
+   "text_zh": ""
+  },
+  "BG34_950_G": {
+   "text": "Activate (0): Give the next minion you buy this turn +20/+20 and triple its stats.",
+   "text_zh": "发动（0）：使你在本回合中购买的下一个随从获得+20/+20并使其属性值变为三倍。"
+  },
+  "BG34_Giant_202": {
+   "hp": 3,
+   "text": "After you trigger a Deathrattle, gain +4/+3 permanently.",
+   "text_zh": "在你触发一个亡语后，永久获得+4/+3。"
+  },
+  "BG34_Giant_205": {
+   "atk": 13,
+   "hp": 13,
+   "text": "At end of turn, give a friendly minion of each type +3/+3. (Improved by each Tavern spell you've cast this turn!)",
+   "text_zh": "在回合结束时，使每个类型的各一个友方随从获得+3/+3。（在本回合中，你每施放过一个酒馆法术都会提升！）"
+  },
+  "BG34_Giant_209": {
+   "text": "At the end of your turn, cast Repair Job on adjacent Mechs.",
+   "text_zh": "在你的回合结束时，对相邻的机械施放维修作业。"
+  },
+  "BG34_Giant_202_G": {
+   "hp": 6,
+   "text": "After you trigger a Deathrattle, gain +8/+6 permanently.",
+   "text_zh": "在你触发一个亡语后，永久获得+8/+6。"
+  },
+  "BG34_Giant_209_G": {
+   "text": "At the end of your turn, cast Repair Job on adjacent Mechs twice.",
+   "text_zh": "在你的回合结束时，对相邻的机械施放维修作业，触发两次。"
+  },
+  "BG34_Giant_001_G": {
+   "atk": 12,
+   "hp": 8
+  },
+  "BG34_Giant_066_G": {
+   "text": "The Tavern always offers 2 extra Tavern spells. Your Tavern spells give an extra +4/+4.",
+   "text_zh": "酒馆总会额外提供2张酒馆法术牌。你的酒馆法术使随从额外获得+4/+4。"
+  },
+  "BG34_PreMadeChamp_022_G": {
+   "text": "At the end of your turn, cast Azerite Empowerment four times.",
+   "text_zh": "在你的回合结束时，施放艾泽里特强化，触发四次。",
+   "keywords_remove": [
+    "AVENGE"
+   ]
+  },
+  "BG34_Giant_032_G": {
+   "text": "After you play an Elemental, give minions in the Tavern +10/+10 this game.",
+   "text_zh": "在你使用一张元素牌后，使酒馆中的随从在本局对战中获得+10/+10。"
+  },
+  "BG34_Giant_205_G": {
+   "atk": 26,
+   "hp": 26,
+   "text": "At end of turn, give a friendly minion of each type +6/+6. (Improved by each Tavern spell you've cast this turn!)",
+   "text_zh": "在回合结束时，使每个类型的各一个友方随从获得+6/+6。（在本回合中，你每施放过一个酒馆法术都会提升！）"
+  },
+  "BG34_Giant_305_G": {
+   "text": "Avenge (5): Get 2 Blood Gems. Your Blood Gems give an extra +2/+2 this game.",
+   "text_zh": "复仇（5）：获取2张鲜血宝石。在本局对战中，你的鲜血宝石使随从额外获得+2/+2。"
+  },
+  "BG34_Giant_300": {
+   "hp": 6,
+   "text": "After your hero takes damage, rewind it and give your Demons +2 Health.",
+   "text_zh": "在你的英雄受到伤害后，回溯该伤害并使你的恶魔获得+2生命值。"
+  },
+  "BG34_Giant_300_G": {
+   "hp": 12
+  },
+  "BG34_Giant_581": {
+   "text": "Whenever a friendly Beast dies, gain +2/+3 permanently.",
+   "text_zh": "每当一只友方野兽死亡，永久获得+2/+3。"
+  },
+  "BG34_Giant_581_G": {
+   "text": "Whenever a friendly Beast dies, gain +4/+6 permanently.",
+   "text_zh": "每当一只友方野兽死亡，永久获得+4/+6。"
+  },
+  "BG34_Giant_583": {
+   "text": "Activate (0): Consume another friendly minion to gain its stats and 3 Gold.",
+   "text_zh": ""
+  },
+  "BG34_Giant_319": {
+   "text": "At the end of your turn, give your minions +1/+1. After you play a card from Tier 3 or below, improve this.",
+   "text_zh": "在你的回合结束时，使你的随从获得+1/+1。在你使用一张等级3或以下的牌后提升此效果。"
+  },
+  "BG34_Giant_319_G": {
+   "text": "At the end of your turn, give your minions +2/+2. After you play a card from Tier 3 or below, improve this.",
+   "text_zh": "在你的回合结束时，使你的随从获得+2/+2。在你使用一张等级3或以下的牌后提升此效果。"
+  },
+  "BG34_PreMadeChamp_078": {
+   "text": "Activate (0): Discard a card for this to play 4 Blood Gems on all your minions.",
+   "text_zh": ""
+  },
+  "BG34_Giant_604": {
+   "text": "Activate (1): Increase your maximum Gold by 1.",
+   "text_zh": "发动（1）：你的铸币上限提高1枚。"
+  },
+  "BG34_Giant_604_G": {
+   "text": "Activate (1): Increase your maximum Gold by 2.",
+   "text_zh": "发动（1）：你的铸币上限提高2枚。"
+  },
+  "BG34_Giant_362": {
+   "atk": 12,
+   "hp": 12,
+   "text": "Deathrattle: Cast Goldrinn's Blessing twice.",
+   "text_zh": "亡语：施放戈德林的祝福，触发两次。"
+  },
+  "BG34_Giant_362_G": {
+   "atk": 24,
+   "hp": 24,
+   "text": "Deathrattle: Cast Goldrinn's Blessing four times.",
+   "text_zh": "亡语：施放戈德林的祝福，触发四次。"
+  },
+  "BG34_Giant_680": {
+   "text": "Also damages adjacent minions. Rally: If you control another Golden minion, gain Divine Shield.",
+   "text_zh": "同时对其攻击目标相邻的随从造成伤害。进击：如果你控制着其他金色随从，获得圣盾。"
+  },
+  "BG34_Giant_680_G": {
+   "text": "Also damages adjacent minions. Rally: If you control another Golden minion, gain Divine Shield.",
+   "text_zh": "同时对其攻击目标相邻的随从造成伤害。进击：如果你控制着其他金色随从，获得圣盾。"
+  },
+  "BG35_814": {
+   "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+   "text_zh": "使命：一旦本随从的攻击力达到6点，永久获得圣盾。",
+   "keywords_add": [
+    "MISSION"
+   ]
+  },
+  "BG35_814_G": {
+   "text": "Mission: Once this reaches 6 Attack, gain Divine Shield permanently.",
+   "text_zh": "使命：一旦本随从的攻击力达到6点，永久获得圣盾。",
+   "keywords_add": [
+    "MISSION"
+   ]
+  },
+  "BGFYM_005": {
+   "text": "Whenever you discard a card, give your Deity +1/+1 and improve this.",
+   "text_zh": "每当你弃掉一张牌，使你的神明获得+1/+1并提升此效果。"
+  },
+  "BGFYM_005_G": {
+   "text": "Whenever you discard a card, give your Deity +2/+2 and improve this.",
+   "text_zh": "每当你弃掉一张牌，使你的神明获得+2/+2并提升此效果。"
+  },
+  "BG35_602": {
+   "hp": 8,
+   "text": "Whenever you summon a Beast, give it +2 Attack and improve this permanently.",
+   "text_zh": "每当你召唤野兽时，使其获得+2攻击力并永久提升此效果。"
+  },
+  "BG35_602_G": {
+   "hp": 16
+  },
+  "BG35_MagicItem_732": {
+   "cost": 7
+  },
+  "BG35_MagicItem_306": {
+   "cost": 3
+  },
+  "BG35_MagicItem_150": {
+   "cost": 0
+  },
+  "BG36_098": {
+   "text": "When you sell this, get a 1/1 Tentacle.",
+   "text_zh": "当你出售本随从时，获取一张1/1的触手。"
+  },
+  "BG36_098_G": {
+   "text": "When you sell this, get two 1/1 Tentacles.",
+   "text_zh": "当你出售本随从时，获取两张1/1的触手。"
+  },
+  "BG36_100": {
+   "text": "When you sell this, get 2 random Tavern spells. When you cast one, discard the other.",
+   "text_zh": "当你出售本随从时，随机获取2张酒馆法术牌。当你施放其中一张时，弃掉另一张。"
+  },
+  "BG36_100_G": {
+   "text": "When you sell this, get 4 random Tavern spells. When you cast two, discard the others.",
+   "text_zh": "当你出售本随从时，随机获取4张酒馆法术牌。当你施放其中两张时，弃掉另两张。"
+  },
+  "BG36_854": {
+   "atk": 4,
+   "tier": 4,
+   "text": "Taunt Battlecry and Deathrattle: Get a Repair Job.",
+   "text_zh": "嘲讽。战吼，亡语：获取一张维修作业。",
+   "keywords_add": [
+    "BATTLECRY"
+   ]
+  },
+  "BG36_854_G": {
+   "atk": 8,
+   "tier": 4,
+   "text": "Taunt Battlecry and Deathrattle: Get 2 Repair Jobs.",
+   "text_zh": "嘲讽。战吼，亡语：获取2张维修作业。",
+   "keywords_add": [
+    "BATTLECRY"
+   ]
+  },
+  "BG36_762": {
+   "atk": 5,
+   "hp": 8,
+   "text": "Whenever you cast a spell on this, give minions in the Tavern +1/+1 this game.",
+   "text_zh": "每当你对本随从施放法术，使酒馆中的随从在本局对战中获得+1/+1。"
+  },
+  "BG36_762_G": {
+   "atk": 10,
+   "hp": 16,
+   "text": "Whenever you cast a spell on this, give minions in the Tavern +2/+2 this game.",
+   "text_zh": "每当你对本随从施放法术，使酒馆中的随从在本局对战中获得+2/+2。"
+  },
+  "BG36_344": {
+   "atk": 8,
+   "hp": 8,
+   "text": "After you Discover a card, give your other Pirates +2/+2. (Improved by Golden minions you played this game!)",
+   "text_zh": "在你发现一张牌后，使你的其他海盗获得+2/+2。（在本局对战中你每使用过一张金色随从牌都会提升！）"
+  },
+  "BG36_344_G": {
+   "atk": 16,
+   "hp": 16,
+   "text": "After you Discover a card, give your other Pirates +4/+4. (Improved by Golden minions you played this game!)",
+   "text_zh": "在你发现一张牌后，使你的其他海盗获得+4/+4。（在本局对战中你每使用过一张金色随从牌都会提升！）"
+  },
+  "BG36_763": {
+   "text": "Mission: Once this deals 35 damage, get a Golden Touch. (35 left!)",
+   "text_zh": "使命：一旦本随从造成35点伤害，获取一张点金之触。（还剩35点！）",
+   "keywords_add": [
+    "MISSION"
+   ]
+  },
+  "BG36_763_G": {
+   "text": "Mission: Once this deals 35 damage, get two Golden Touches. (35 left!)",
+   "text_zh": "使命：一旦本随从造成35点伤害，获取两张点金之触。（还剩35点！）",
+   "keywords_add": [
+    "MISSION"
+   ]
+  },
+  "BG36_MagicItem_800": {
+   "cost": 1
+  },
+  "BG36_113": {
+   "text": "Taunt, Reborn Deathrattle: Give your Deity +2/+1.",
+   "text_zh": "嘲讽。复生。亡语：使你的神明获得+2/+1。",
+   "keywords_add": [
+    "TAUNT"
+   ]
+  },
+  "BG36_113_G": {
+   "text": "Taunt, Reborn Deathrattle: Give your Deity +4/+2.",
+   "text_zh": "嘲讽。复生。亡语：使你的神明获得+4/+2。",
+   "keywords_add": [
+    "TAUNT"
+   ]
+  },
+  "BG36_116": {
+   "text": "Deathrattle: Summon a 1/1 Tentacle. Give your minions +1 Attack.",
+   "text_zh": "亡语：召唤一个1/1的触手。使你的随从获得+1攻击力。"
+  },
+  "BG36_116_G": {
+   "text": "Deathrattle: Summon two 1/1 Tentacles. Give your minions +2 Attack.",
+   "text_zh": "亡语：召唤两个1/1的触手。使你的随从获得+2攻击力。"
+  },
+  "BG36_MagicItem_307": {
+   "cost": 1
+  },
+  "BG36_MagicItem_390": {
+   "cost": 0
+  },
+  "BG36_MagicItem_409": {
+   "cost": 1
+  },
+  "BG36_MagicItem_414": {
+   "cost": 5
+  }
+ },
+ "pools": {
+  "minion": {
+   "add": [
+    "BG19_010",
+    "BG22_402",
+    "BG23_016",
+    "BG24_003",
+    "BG25_032",
+    "BG26_148",
+    "BG26_159",
+    "BG26_160",
+    "BG26_800",
+    "BG26_867",
+    "BG28_595",
+    "BG29_503",
+    "BG30_103",
+    "BG30_124",
+    "BG30_129",
+    "BG31_300",
+    "BG31_301",
+    "BG31_871",
+    "BG32_172",
+    "BG32_332",
+    "BG32_822",
+    "BG32_891",
+    "BG32_892",
+    "BG33_809",
+    "BG33_826",
+    "BG33_884",
+    "BG33_888",
+    "BG33_893",
+    "BG34_175",
+    "BG34_694",
+    "BG35_143",
+    "BG35_152",
+    "BG35_431",
+    "BG35_432",
+    "BG35_433",
+    "BGS_012",
+    "BGS_071",
+    "BGS_078",
+    "BGS_121",
+    "BG_CFM_315",
+    "BG_TTN_401"
+   ],
+   "remove": [
+    "BG21_004",
+    "BG23_357",
+    "BG25_008",
+    "BG25_009",
+    "BG26_135",
+    "BG26_152",
+    "BG26_175",
+    "BG27_023",
+    "BG28_633",
+    "BG28_741",
+    "BG29_816",
+    "BG29_888",
+    "BG30_121",
+    "BG30_125",
+    "BG31_320",
+    "BG31_323",
+    "BG31_326",
+    "BG31_327",
+    "BG31_801",
+    "BG31_803",
+    "BG31_809",
+    "BG31_810",
+    "BG31_812",
+    "BG32_111",
+    "BG32_231",
+    "BG32_324",
+    "BG32_341",
+    "BG32_880",
+    "BG33_155",
+    "BG33_318",
+    "BG33_430",
+    "BG33_828",
+    "BG33_830",
+    "BG33_891",
+    "BG34_170",
+    "BG34_170t",
+    "BG34_170t2",
+    "BG34_170t3",
+    "BG34_171",
+    "BG34_403",
+    "BG34_405",
+    "BG34_682",
+    "BG34_684",
+    "BG35_123",
+    "BG35_342",
+    "BG35_881",
+    "BG35_882",
+    "BG36_101",
+    "BG36_102",
+    "BG36_103",
+    "BG36_104",
+    "BG36_108",
+    "BG36_112",
+    "BG36_114",
+    "BG36_115",
+    "BG36_180",
+    "BG36_181",
+    "BG36_200",
+    "BG36_201",
+    "BG36_202",
+    "BG36_206",
+    "BG36_207",
+    "BG36_208",
+    "BG36_209",
+    "BG36_210",
+    "BG36_211",
+    "BG36_240",
+    "BG36_241",
+    "BG36_242",
+    "BG36_243",
+    "BG36_300",
+    "BG36_318",
+    "BG36_320",
+    "BG36_330",
+    "BG36_331",
+    "BG36_332",
+    "BG36_341",
+    "BG36_342",
+    "BG36_343",
+    "BG36_345",
+    "BG36_346",
+    "BG36_356",
+    "BG36_360t3",
+    "BG36_360t4",
+    "BG36_360t5",
+    "BG36_360t6",
+    "BG36_360t9",
+    "BG36_362",
+    "BG36_364",
+    "BG36_366",
+    "BG36_367",
+    "BG36_369",
+    "BG36_370",
+    "BG36_372",
+    "BG36_503",
+    "BG36_506",
+    "BG36_511",
+    "BG36_514",
+    "BG36_515",
+    "BG36_523",
+    "BG36_524",
+    "BG36_621",
+    "BG36_700",
+    "BG36_701",
+    "BG36_703",
+    "BG36_733",
+    "BG36_764",
+    "BG36_848",
+    "BG36_849",
+    "BG36_851",
+    "BG36_853",
+    "BGS_034",
+    "BGS_040",
+    "BGS_116"
+   ]
+  },
+  "tier7": {
+   "add": [],
+   "remove": []
+  },
+  "hero": {
+   "add": [],
+   "remove": []
+  },
+  "spell": {
+   "add": [],
+   "remove": [
+    "BG28_603",
+    "BG28_604",
+    "BG31_880",
+    "BG31_890",
+    "BG31_892",
+    "BG34_689",
+    "BG36_246",
+    "BG36_301t",
+    "BG36_371"
+   ]
+  },
+  "trinket": {
+   "add": [],
+   "remove": [
+    "BG30_MagicItem_301",
+    "BG30_MagicItem_406",
+    "BG30_MagicItem_943",
+    "BG32_MagicItem_283",
+    "BG32_MagicItem_860",
+    "BG32_MagicItem_860t",
+    "BG35_MagicItem_740",
+    "BG36_MagicItem_201",
+    "BG36_MagicItem_216",
+    "BG36_MagicItem_303",
+    "BG36_MagicItem_303t",
+    "BG36_MagicItem_308",
+    "BG36_MagicItem_363",
+    "BG36_MagicItem_372",
+    "BG36_MagicItem_402",
+    "BG36_MagicItem_423",
+    "BG36_MagicItem_423t",
+    "BG36_MagicItem_430",
+    "BG36_MagicItem_450",
+    "BG36_MagicItem_600",
+    "BG36_MagicItem_812"
+   ]
+  },
+  "timewarp": {
+   "add": [],
+   "remove": [
+    "BG34_Giant_012",
+    "BG34_Giant_012_G",
+    "BG34_Giant_015",
+    "BG34_Giant_015_G",
+    "BG34_Giant_029",
+    "BG34_Giant_029_G",
+    "BG34_Giant_034",
+    "BG34_Giant_034_G",
+    "BG34_Giant_040",
+    "BG34_Giant_040_G",
+    "BG34_Giant_088",
+    "BG34_Giant_088_G",
+    "BG34_Giant_091",
+    "BG34_Giant_091_G",
+    "BG34_Giant_309",
+    "BG34_Giant_309_G",
+    "BG34_Giant_330",
+    "BG34_Giant_330_G",
+    "BG34_Giant_332",
+    "BG34_Giant_332_G",
+    "BG34_Giant_582",
+    "BG34_Giant_582_G",
+    "BG34_Giant_599",
+    "BG34_Giant_599_G",
+    "BG34_Giant_654",
+    "BG34_Giant_654_G",
+    "BG34_Giant_674",
+    "BG34_Giant_674_G",
+    "BG34_Giant_675",
+    "BG34_Giant_675_G",
+    "BG34_Giant_683",
+    "BG34_Giant_683_G",
+    "BG34_Giant_686",
+    "BG34_Giant_686_G",
+    "BG34_Giant_687",
+    "BG34_Giant_687_G",
+    "BG34_HeroPowerSpell_016",
+    "BG34_PreMadeChamp_020",
+    "BG34_PreMadeChamp_020_G",
+    "BG34_PreMadeChamp_091",
+    "BG34_PreMadeChamp_091_G",
+    "BG34_Treasure_302",
+    "BG34_Treasure_608",
+    "BG34_Treasure_620",
+    "BG34_Treasure_625",
+    "BG34_Treasure_951"
+   ]
+  }
+ }
+}

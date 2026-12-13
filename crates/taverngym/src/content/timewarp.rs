@@ -23,12 +23,10 @@ const INVESTMENT: &str = "BG34_Treasure_300";
 
 /// Timewarp "Power of X" spells (a second Hero Power; Minor Timewarp only).
 fn is_power(d: &CardDef) -> bool {
-    d.id.starts_with("BG34_HeroPowerSpell_")
+    d.id.starts_with("BG34_HeroPowerSpell_") || d.id.starts_with("BG37_HeroPowerSpell_")
 }
 
 /// Card-specific offer conditions (Developer Insight).
-/// Not implemented on purpose: "Jungle King / Tamuzo only if you summoned a minion in the previous
-/// combat" -- they follow the Beast type rule alone.
 fn card_ok(c: &Ctx, side: Side, d: &CardDef) -> bool {
     let Some(pl) = c.player_ref(side) else {
         return false;
@@ -36,7 +34,36 @@ fn card_ok(c: &Ctx, side: Side, d: &CardDef) -> bool {
     let board = &c.boards[side];
     let hero = pl.hero.map(|h| db().get(h).id.as_str()).unwrap_or("");
     let has = |f: fn(&Minion) -> bool| board.iter().any(f);
+    let restricted = |powers: &[&str]| powers.iter().any(|hp| pl.has_power(hp));
     match d.id.as_str() {
+        "BG37_Giant_891" | "BG34_Giant_072"
+            if restricted(&[
+                "BG26_HERO_104p",
+                "TB_BaconShop_HP_046",
+                "BG31_HERO_005p",
+                "BG37_HERO_301p",
+                "BG34_HERO_004p",
+                "BG23_HERO_306p",
+            ]) =>
+        {
+            false
+        }
+        "BG37_Giant_402" => !restricted(&[
+            "BG26_HERO_104p",
+            "TB_BaconShop_HP_046",
+            "BG31_HERO_005p",
+            "BG23_HERO_306p",
+            "TB_BaconShop_HP_008",
+            "TB_BaconShop_HP_054",
+            "TB_BaconShop_HP_056",
+            "TB_BaconShop_HP_066",
+            "TB_BaconShop_HP_014",
+        ]),
+        "BG37_HeroPowerSpell_001" => !pl.has_power("BG34_HERO_002p"),
+        "BG34_HeroPowerSpell_017" => !c.g.lobby_races.intersects(Races::ABERRATION),
+        "BG34_Giant_595" | "BG34_PreMadeChamp_004" => pl.stats.last_combat_summons > 0,
+        "BG34_Treasure_902" => !pl.previous_warband.is_empty(),
+        "BG34_Treasure_966" => pl.previous_warband.len() >= 6,
         // Timewarped Skipper: not for heroes whose minions sell or cost differently.
         "BG34_Giant_072" => ![
             "TB_BaconShop_HERO_10",
@@ -215,7 +242,6 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
         return vec![];
     }
     let (cands, most) = eligible(c, side, major);
-    let experimental = c.g.cfg.experimental_mode;
 
     // Buckets: (minion?, costs 1?).
     let bucket = |d: &CardDef| (d.kind == CardKind::Minion, d.cost <= 1);
@@ -236,7 +262,7 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
             .copied()
             .filter(|d| d.kind == CardKind::Minion && d.tw_types.intersects(most))
             .filter(|d| !lead.iter().any(|x| x.cid == d.cid))
-            .filter(|d| !experimental || !is_starcraft(d) || !lead.iter().any(|x| is_starcraft(x)))
+            .filter(|d| !is_starcraft(d) || !lead.iter().any(|x| is_starcraft(x)))
             .collect();
         let Some(d) = draw(c, pool) else { break };
         lead.push(d);
@@ -246,9 +272,14 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
     let mut shapes = [(3usize, 0usize), (2, 1), (1, 2)];
     c.g.rng.shuffle(&mut shapes);
     let mut best: Vec<&CardDef> = vec![];
-    let needs_power = experimental && !major && cands.iter().any(|d| is_power(d));
+    // Make room for an eligible Power, which can cost either one or two Chronum.
+    let needs_power = !major && cands.iter().any(|d| is_power(d));
     for (m1, s1) in shapes {
-        if needs_power && s1 == 0 {
+        if needs_power
+            && !cands
+                .iter()
+                .any(|d| is_power(d) && if d.cost <= 1 { s1 > 0 } else { s1 < 2 })
+        {
             continue;
         }
         if cheap_lead > m1 || lead.len() - cheap_lead > 3 - m1 {
@@ -272,7 +303,7 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
             let (m, cheap) = bucket(d);
             room[usize::from(m)][usize::from(cheap)] > 0
                 && !picked.iter().any(|x| x.cid == d.cid)
-                && (!experimental || !is_starcraft(d) || !picked.iter().any(|x| is_starcraft(x)))
+                && (!is_starcraft(d) || !picked.iter().any(|x| is_starcraft(x)))
                 // At most one card of a type that isn't the most common one.
                 && (d.tw_types.intersects(most) || !d.tw_types.intersects(used))
         };
@@ -309,7 +340,10 @@ pub fn offer(c: &mut Ctx, side: Side, major: bool) -> Vec<(Item, i32)> {
         }
     }
     // (When no shape can be filled completely, the fullest one is offered.)
-    best.sort_by_key(|d| (d.cost, d.cid));
+    // Client choice indices list the two expensive offers first. Avoid card-ID
+    // ordering inside a price band: repeated live menus do not have that ordering.
+    c.g.rng.shuffle(&mut best);
+    best.sort_by_key(|d| std::cmp::Reverse(d.cost));
     best.into_iter()
         .map(|d| {
             let item = if d.kind == CardKind::Minion {
@@ -367,19 +401,19 @@ fn bought_inner(c: &mut Ctx, side: Side, item: Item) {
     let card = item.card();
     let name = &db().get(card).name;
     c.g.log(|| format!("p{p} takes {name} from the Timewarp"));
+    if c.g.turn == 1 && c.g.players[p].has_power("BG37_HERO_301p") {
+        if let Some(hid) = c.add_timewarp_purchase(side, item) {
+            super::hold_in_hand(c, side, hid, 45);
+        }
+        return;
+    }
     if !matches!(item, Item::Minion(_))
         && script(card).is_some_and(|s| s.has_flag(flag::CAST_ON_BUY))
     {
         c.cast_spell(side, card, 0, 0, 0);
         return;
     }
-    if c.g.cfg.experimental_mode {
-        c.add_timewarp_purchase(side, item);
-    } else if c.g.players[p].hand.len() >= c.g.cfg.hand_size {
-        c.g.players[p].hand_queue.push(item);
-    } else {
-        c.add_to_hand(side, item);
-    }
+    c.add_timewarp_purchase(side, item);
 }
 
 /// The StarCraft-themed assets; Ultralisk is currently outside the enabled offer pool.

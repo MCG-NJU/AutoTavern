@@ -16,6 +16,8 @@ mod beasts;
 mod buddies_a;
 mod buddies_b;
 mod buddies_c;
+#[cfg(test)]
+mod mission_test;
 pub use buddies_c::{makeshift_marked, makeshift_resynced, on_stat_gain, on_temp_stat_gain};
 mod darkmoon;
 mod demons;
@@ -43,9 +45,14 @@ mod murlocs;
 mod murlocs_p1;
 mod naga;
 mod neutral;
+mod new372_a;
+mod new372_b;
+mod new372_c;
+pub mod new372_d;
 mod pirates;
 mod pirates_p1;
 mod quests;
+mod release372;
 mod secrets;
 pub mod starcraft;
 mod trinkets_3702;
@@ -165,6 +172,7 @@ pub fn all_scripts() -> Vec<(&'static str, Script)> {
     v.extend(mechs_p1::scripts());
     v.extend(naga::scripts());
     v.extend(hero_powers::scripts());
+    v.extend(release372::scripts());
     v.extend(quests::scripts());
     v.extend(undead::scripts());
     v.extend(neutral::scripts());
@@ -203,6 +211,12 @@ pub fn all_scripts() -> Vec<(&'static str, Script)> {
     v.extend(tw_murlocs_mechs::scripts());
     v.extend(tw_quilboar_neutral::scripts());
     v.extend(tw_spells::scripts());
+    v.extend(new372_a::scripts());
+    v.extend(new372_b::scripts());
+    v.extend(new372_c::scripts());
+    v.extend(new372_d::scripts());
+    #[cfg(test)]
+    v.extend(mission_test::scripts());
     v
 }
 
@@ -337,7 +351,7 @@ pub fn on_discard(c: &mut Ctx, side: Side, card: CardId) {
         }
         // Corrupted Coin: increase max Gold by 2.
         "BG36_303" => c.add_max_gold(side, 2),
-        _ => {}
+        _ => new372_a::on_discard_372(c, side, card),
     }
 }
 
@@ -387,6 +401,7 @@ pub fn schedule(c: &mut Ctx, side: Side, s: Scheduled) {
 /// `start_of_turn` also runs in hand (flag TURN_IN_HAND).
 pub fn hand_start_of_turn(c: &mut Ctx, side: Side) {
     let Some(p) = c.owner[side] else { return };
+    release372::transform_scrolls(c, side);
     let lb = cid(LOCKBOX);
     // Lockboxes: count down, open at 0.
     let mut opened = 0;
@@ -956,7 +971,7 @@ pub fn after_discover(
             let prev = c.card_data(side, source);
             let Some(p) = c.player(side) else { return };
             if prev > 0 {
-                let old = CardId((prev - 1) as u16);
+                let old = CardId((prev - 1) as u32);
                 if let Some(i) = p.rewards.iter().position(|r| *r == old) {
                     p.rewards.remove(i);
                 }
@@ -1107,7 +1122,7 @@ pub fn after_discover(
                 m.doomed_turn = turn;
             }
         }
-        _ => {}
+        _ => new372_d::after_discover_372(c, side, source, card, hid),
     }
 }
 
@@ -1319,6 +1334,7 @@ pub fn has_trinket(c: &Ctx, side: Side, id: &str) -> bool {
 /// "Get a Lockbox. If you already have one, it opens N turns sooner instead."
 pub fn lockbox_or_hasten(c: &mut Ctx, side: Side, sooner: i32) {
     let Some(p) = c.owner[side] else { return };
+    release372::transform_scrolls(c, side);
     let lb = cid(LOCKBOX);
     let existing = c.g.players[p].hand.iter().position(|h| h.item.card() == lb);
     match existing {
@@ -1637,14 +1653,14 @@ pub fn buddy_power(c: &Ctx, side: Side, id: &str) -> i32 {
         .sum()
 }
 
-/// The Bonus Keywords.
+/// The Bonus Keywords (37.2: Resilient instead of Stealth).
 pub const BONUS_KWS: [Kw; 6] = [
     Kw::TAUNT,
     Kw::DIVINE_SHIELD,
     Kw::WINDFURY,
     Kw::REBORN,
     Kw::VENOMOUS,
-    Kw::STEALTH,
+    Kw::RESILIENT,
 ];
 
 /// Number of different Bonus Keywords in `side`'s warband.

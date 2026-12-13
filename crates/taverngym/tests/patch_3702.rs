@@ -125,10 +125,17 @@ fn kiri_batteries_have_two_independent_purchases_each_and_reset_next_turn() {
 fn stand_and_greater_kiri_keep_three_distinct_growing_instances() {
     let mut g = fixture(370203);
     let gauntlet = cid("BG36_MagicItem_414");
-    g.trinket_universe = vec![gauntlet];
+    // Shark Cannon (0) so that the menus open at all.
+    g.trinket_universe = vec![gauntlet, cid("BG32_MagicItem_232")];
     trinket(&mut g, "BG30_MagicItem_888");
     buy_trinket(&mut g, "BG36_MagicItem_412t2");
     assert_eq!(g.players[0].pending.len(), 2);
+    // Weighted Gauntlet costs 5 since 37.2, above what Kiri offers (4): the menus get it here.
+    for p in &mut g.players[0].pending {
+        if let Pending::Trinket { options, .. } = p {
+            *options = vec![gauntlet];
+        }
+    }
     choose_id(&mut g, "BG36_MagicItem_414");
     // The other Kiri menu was generated before either purchase and remains payable.
     choose_id(&mut g, "BG36_MagicItem_414");
@@ -199,7 +206,7 @@ fn losing_a_power_trinket_removes_held_auras_but_keeps_purchased_stats() {
 }
 
 #[test]
-fn ashen_and_living_nightmare_mix_asymmetric_bonuses_without_losing_purchase_stats() {
+fn ashen_and_living_nightmare_mix_bonuses_without_losing_purchase_stats() {
     let mut g = fixture(370205);
     set_board(&mut g, 0, &["BG32_873", "BG20_HERO_280_Buddy"]);
     g.with_recruit(0, |c| {
@@ -208,7 +215,7 @@ fn ashen_and_living_nightmare_mix_asymmetric_bonuses_without_losing_purchase_sta
     g.apply(0, Action::Buy(0)).unwrap(); // Living Nightmare triggers on a purchase.
     g.with_recruit(0, |c| c.refresh_shop(0));
     for m in g.players[0].shop.iter().filter_map(|s| s.item.as_minion()) {
-        assert_eq!((m.temp_atk, m.temp_hp), (3, 4));
+        assert_eq!((m.temp_atk, m.temp_hp), (3, 3));
     }
     let bought = g.players[0].shop[0].item.as_minion().unwrap().clone();
     g.apply(0, Action::Buy(0)).unwrap();
@@ -313,12 +320,13 @@ fn murcules_uses_random_hand_minion_and_golden_uses_six() {
 }
 
 #[test]
-fn nellies_real_discover_buffs_hooktusk_itself_without_creating_a_hand_card() {
+fn nellies_real_discover_triggers_hooktusk_without_creating_a_hand_card() {
     let mut g = fixture(370231);
     g.lobby_races = Races(g.lobby_races.0 | Races::PIRATE.0);
     trinket(&mut g, "BG30_MagicItem_801");
     set_board(&mut g, 0, &["BG34_Giant_074t", "BG36_344"]);
-    let before = (g.players[0].board[1].atk, g.players[0].board[1].hp);
+    // 37.2: Hooktusk buffs the other Pirates, here Nellie's Ship (a Beast and Pirate).
+    let before = (g.players[0].board[0].atk, g.players[0].board[0].hp);
     g.players[0].stats.golden_played = 2;
     g.with_recruit(0, |c| c.run_board_hook(0, |s| s.start_of_turn, 1, "turn"));
     assert!(matches!(
@@ -328,8 +336,8 @@ fn nellies_real_discover_buffs_hooktusk_itself_without_creating_a_hand_card() {
     g.apply(0, Action::Choose(0)).unwrap();
     assert!(g.players[0].hand.is_empty());
     assert_eq!(
-        (g.players[0].board[1].atk, g.players[0].board[1].hp),
-        (before.0 + 3, before.1 + 3)
+        (g.players[0].board[0].atk, g.players[0].board[0].hp),
+        (before.0 + 6, before.1 + 6)
     );
     assert_eq!(
         g.with_recruit(0, |c| c.turn_data(0, cid("BG30_MagicItem_801"))),
@@ -650,7 +658,7 @@ fn golden_last_one_repeats_on_one_target_group_and_does_not_keep_combat_improvem
             taverngym::combat::attack_now(&mut c, 0, eid);
             let mut gains: Vec<_> = (1..3).map(|i| c.boards[0][i].atk - initial[i]).collect();
             gains.sort();
-            assert_eq!(gains, [0, 30]);
+            assert_eq!(gains, [0, 8 + 16]);
             assert_eq!(c.boards[0][0].counter, 2);
             assert_eq!(c.g.players[0].board[0].counter, 0);
         }
@@ -683,10 +691,10 @@ fn last_one_recruit_improvement_survives_triple_and_turn_but_combat_growth_does_
         let eid = c.boards[0][0].eid;
         taverngym::combat::attack_now(&mut c, 0, eid);
         assert_eq!(c.boards[0][0].counter, 4);
-        assert_eq!(c.boards[0][0].atk, initial + 70);
+        assert_eq!(c.boards[0][0].atk, initial + 24 + 32);
     }
     assert_eq!(g.players[0].board[0].counter, 2);
-    assert_eq!(g.players[0].board[0].atk, initial + 70);
+    assert_eq!(g.players[0].board[0].atk, initial + 24 + 32);
     g.start_turn();
     assert_eq!(g.players[0].board[0].counter, 2);
     g.players[0].board[0].counter = i32::MAX;

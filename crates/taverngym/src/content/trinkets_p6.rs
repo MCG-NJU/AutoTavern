@@ -275,7 +275,7 @@ pub fn cube_turn_start(c: &mut Ctx, side: Side) {
         && p.cube_sources.is_empty()
         && legacy > 0
     {
-        p.cube_sources.push(CardId((legacy - 1) as u16));
+        p.cube_sources.push(CardId((legacy - 1) as u32));
     }
     let Some(p) = c.player(side) else { return };
     p.cube_sources

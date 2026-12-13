@@ -167,7 +167,7 @@ fn kthir_discards_actual_tavern_spells_and_leaves_the_goldenizer() {
 
 #[test]
 fn bought_ashen_stats_persist_but_frozen_tavern_stats_expire() {
-    for (corruptor, k) in [("BG32_873", 2), ("BG32_873_G", 4)] {
+    for (corruptor, k) in [("BG32_873", 1), ("BG32_873_G", 2)] {
         let mut g = fixture(4710);
         set_board(&mut g, 0, &[corruptor]);
         shop(&mut g, &["BG36_345", "BG36_345"]);
@@ -185,7 +185,7 @@ fn bought_ashen_stats_persist_but_frozen_tavern_stats_expire() {
             .item
             .as_minion()
             .unwrap();
-        assert_eq!((m.atk, m.max_hp), (base.0 + k / 2, base.1 + k));
+        assert_eq!((m.atk, m.max_hp), (base.0 + k, base.1 + k));
         assert_eq!((m.temp_atk, m.temp_hp), (0, 0));
         g.apply(0, Action::Freeze).unwrap();
         g.start_turn();
@@ -197,7 +197,7 @@ fn bought_ashen_stats_persist_but_frozen_tavern_stats_expire() {
             .item
             .as_minion()
             .unwrap();
-        assert_eq!((m.atk, m.max_hp), (base.0 + k / 2, base.1 + k));
+        assert_eq!((m.atk, m.max_hp), (base.0 + k, base.1 + k));
         let m = g.players[0]
             .shop
             .iter()
@@ -219,7 +219,7 @@ fn a_refreshed_tavern_minion_keeps_the_turn_bonus_when_bought() {
         c.refresh_shop(0);
     });
     let before = g.players[0].shop[0].item.as_minion().unwrap().clone();
-    assert_eq!((before.temp_atk, before.temp_hp), (1, 2));
+    assert_eq!((before.temp_atk, before.temp_hp), (1, 1));
     g.apply(0, Action::Buy(0)).unwrap();
     g.start_turn();
     let m = g.players[0]

@@ -120,7 +120,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 on_event: Some(|c, me, e| {
                     if hero_hit(me, e).is_some() {
                         c.rewind_hero_damage(me.side);
-                        c.add_tavern_turn_bonus(me.side, me.g(), 2 * me.g());
+                        c.add_tavern_turn_bonus(me.side, me.g(), me.g());
                     }
                 }),
                 listens: ev::HERO_DAMAGED,
@@ -165,17 +165,28 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Tichondrius: after your hero takes damage, give your Demons +4/+4 (+8/+8).
+        // Tichondrius: after your hero takes damage, give your Demons +2/+2 (+4/+4). At the end
+        // of your turn, improve this (37.2). The step of an improvement is the base, +1/+1
+        // (+2/+2), a guess until the client data is out; counter = improvements.
         (
             "BG26_523",
             Script {
                 on_event: Some(|c, me, e| {
                     if hero_hit(me, e).is_some() {
+                        let k = tichondrius(c.minion(me.eid).map_or(0, |m| m.counter), me.g());
                         for t in c.friendly_where(me.side, |m| m.is(Races::DEMON)) {
-                            c.buff(t, 4 * me.g(), 4 * me.g());
+                            c.buff(t, k, k);
                         }
                     }
                 }),
+                end_of_turn: Some(|c, me| {
+                    c.counter_perm(me.side, me.eid, 1);
+                }),
+                shown: Some(|_, sh| {
+                    let k = tichondrius(sh.counter(), sh.g());
+                    vec![k, k]
+                }),
+                flags: flag::IMPROVES,
                 listens: ev::HERO_DAMAGED,
                 ..E
             },
@@ -195,8 +206,8 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Devilish Distractor: whenever you cast a spell on this, minions in the Tavern +1/+2
-        // (+2/+4) this game.
+        // Devilish Distractor: whenever you cast a spell on this, minions in the Tavern +1/+1
+        // (+2/+2) this game (37.2; +1/+2 before).
         (
             "BG36_762",
             Script {
@@ -230,4 +241,9 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             },
         ),
     ]
+}
+
+/// Tichondrius's buff: +2/+2 (+4/+4), one more step per improvement.
+fn tichondrius(improvements: i32, g: i32) -> i32 {
+    improvements.saturating_add(2).saturating_mul(g)
 }

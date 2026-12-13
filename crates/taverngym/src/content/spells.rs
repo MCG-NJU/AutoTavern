@@ -29,8 +29,8 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             Script {
                 spell: Some(|c, me, _| c.add_player_effect(me.side, me.card, 1)),
                 // "After the Tavern is Refreshed this game, give a random minion in it +9/+9."
-                shown: Some(|c, sh| shown_spell_stats(c, sh, 9, 9)),
-                ..refresh_effect(|c, me, e| refresh_random_tavern_minion(c, me, e, 9, 9))
+                shown: Some(|c, sh| shown_spell_stats(c, sh, 10, 10)),
+                ..refresh_effect(|c, me, e| refresh_random_tavern_minion(c, me, e, 10, 10))
             },
         ),
         // Blood Gem Barrage: after the Tavern is Refreshed this game, give its minions +2/+2 worth
@@ -528,7 +528,7 @@ fn golden_touch(c: &mut Ctx, me: Me, _t: EntityId) {
 /// The Golden minion is a new card as far as "this turn" goes: it can be Activated again, and its
 /// per-turn allowance starts over at the Golden amount (Malchezaar: 4 Health Refreshes left,
 /// whatever the plain one had used). Its own progress follows the card's triple rule as a triple of
-/// one (`Script::on_merge`): Treasure Parrot's fired count starts again at 0 of 35, a count under
+/// one (`Script::on_merge`): Treasure Parrot's fired count starts again at 0 of 30, a count under
 /// way is kept.
 pub fn make_golden(m: &mut Minion) {
     let d = db();

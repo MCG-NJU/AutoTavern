@@ -4,12 +4,7 @@ use super::heroes::shown_left;
 use super::*;
 
 fn give_banana(c: &mut Ctx, side: Side) {
-    let card = if c.g.rng.chance(33, 100) {
-        "BG_TB_006"
-    } else {
-        "BG_EX1_014t"
-    };
-    c.give_card(side, cid(card));
+    c.give_card(side, cid("BG28_897"));
 }
 
 fn passive(s: Script) -> Script {
@@ -372,8 +367,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             "TB_BaconShop_HP_038",
             passive(Script {
                 start_of_turn: Some(|c, me| {
-                    // Official 26.6.2: each recipient's banana independently has a 33%
-                    // chance to be a Big Banana; both spells may target any minion.
+                    // 37.2 gives Tavern Dish Bananas to all living players.
                     for _ in 0..2 {
                         give_banana(c, me.side);
                     }
@@ -504,16 +498,8 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
         // turn so far (improves each turn).
         (
             "TB_BaconShop_HP_104",
-            Script {
-                hero_power: Some(|_, _, _| {}),
+            passive(Script {
                 end_of_turn: Some(|c, me| {
-                    let used = c
-                        .player_ref(me.side)
-                        .and_then(|p| p.power_of(me.card))
-                        .is_some_and(|h| h.uses_turn > 0);
-                    if !used {
-                        return;
-                    }
                     for _ in 0..c.g.turn {
                         if let Some(t) = c.random_friendly(me.side, |_| true) {
                             c.buff(t, 1, 1);
@@ -524,7 +510,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 // turn!)": one buff per turn so far, the first is not a repeat.
                 shown: Some(|c, _| vec![1, 1, c.g.turn.max(1) as i32 - 1]),
                 ..E
-            },
+            }),
         ),
         // Greybough: minions you summon during combat get +1/+2 and Taunt.
         (

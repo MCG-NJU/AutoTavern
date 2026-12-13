@@ -240,7 +240,7 @@ fn named_text(c: &Ctx, sh: &Shown) -> Option<(String, String)> {
         "BG33_890t" => {
             let (en, zh) = match sh.counter() {
                 n if n > 0 => {
-                    let spell = db().get(CardId((n - 1) as u16));
+                    let spell = db().get(CardId((n - 1) as u32));
                     (spell.name.as_str(), spell.name_zh.as_str())
                 }
                 _ => ("nothing yet", "（尚未学会法术）"),
@@ -561,6 +561,10 @@ pub fn minion_json(m: &Minion) -> Value {
         "triple_reward": m.triple_reward,
         "activate_cost": activate,
         "activations": m.activations,
+        // 37.2 Mission: {"progress", "goal", "done"}, or null without one.
+        "mission": m.mission_state().map(|(progress, goal)| {
+            json!({"progress": progress, "goal": goal, "done": m.mission_done})
+        }),
         "implemented": implemented(m.card),
     })
 }

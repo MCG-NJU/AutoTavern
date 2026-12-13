@@ -1,36 +1,28 @@
 # Timewarp
 
-The Timewarped Tavern is the global system of patch 34.2: on a visit, a player buys Timewarped
-cards with Chronum instead of Gold. The rules follow the official patch notes 34.2 and the
-Battlegrounds Developer Insight of 2025-12-01 (official forum topic 154893); card data comes from
-client 36.6.3.253932. Where those sources are silent, the simulator makes its own choice, marked
-"assumption" below. Code: `crates/taverngym/src/content/timewarp.rs`.
+Players spend Chronum on Timewarped cards during a visit. See the
+[37.2.2 notes](PATCH_37.2.2.md) for the data sources and
+[the offer logic](../crates/taverngym/src/content/timewarp.rs) for eligibility checks.
 
 ## When a visit happens
 
-- The global system is off by default (`timewarp_enabled = false`): the global systems of 36.6.3
-  are trinkets and Dark Gifts. When it is on, every player visits the Minor Timewarp on turn 6
-  and the Major Timewarp on turn 9 (`timewarp_turns`, default `[6, 9]`).
-- Two heroes visit whatever the setting (extra visits when the system is on): Morchie (Warped
-  Conflux: "On Turn 5, visit the Minor Timewarp") and Murozond, Unbounded (Alternate Timeline:
-  "On Turn 8, visit the Major Timewarp"). A player who gains one of these Hero Powers later still
-  visits on that turn, or not at all if that turn has already started (assumption).
+The default rules enable Minor visits on turn 6 and Major visits on turn 9.
+Hero powers can add visits. For example, Eternus visits the Major Timewarp on turn one
+and holds the purchase until the unlock condition is met.
 
 ## Card pool
 
-The Minor Timewarp offers the Tier 3 Timewarp cards, the Major Timewarp the Tier 5 ones:
+The table counts non-Golden entries before lobby, hero and warband restrictions.
 
-| | Minor | Major |
-| --- | --- | --- |
-| Minions | 48 | 62 |
-| Spells | 9 | 14 |
-| Second Hero Powers ("Power of ...") | 10 | none |
+| Type | Minor (Tier 3) | Major (Tier 5) |
+| --- | ---: | ---: |
+| Minions | 74 | 89 |
+| Spells | 10 | 18 |
+| Second Hero Powers | 14 | 0 |
 
-`tools/gen_carddb.py` takes the content pack's Timewarp assets without Naga (rotated out) and the
-temporarily banned Timewarped Vaelastrasz. The overlay `tools/overlays/36.6.3.json` keeps only
-the cards the client data marks as currently available (this smaller set, not the pack's larger
-list) and drops Timewarped Thief and Master Thief ("Discover a minion from your warband last
-game"): a simulated game has no previous game. Timewarped Investment stays in without the flag.
+Timewarped Thief needs at least six minions in the previous warband. Timewarped Master
+Thief needs at least one. Environments that carry over a completed game use the previous
+warband of the same seat. An isolated first game has no such history.
 
 Each pool card has three attributes from client tags (`CardDef` fields in
 `crates/taverngym/src/cards.rs`, stored in `data/cards.json`):
@@ -46,7 +38,7 @@ Each pool card has three attributes from client tags (`CardDef` fields in
 - It opens at the start of the turn, before the normal recruit phase, as a pending choice
   (`Pending::Timewarp`) with `timewarp_chronum` Chronum (default 2, from the 34.2 notes). The
   player takes a card or leaves; all other actions wait until the visit ends.
-- Cards cost Chronum only (1 or 2; 3 for Timewarped Secrecy), never Gold. "Casts When Bought"
+- Cards cost 1 to 3 Chronum. "Casts When Bought"
   spells are cast at once (a "Power of X" spell gives that Hero Power as a second one); other
   cards go to the hand, or wait for a free slot if it is full. The board, hand and Hero Power do
   not work inside the visit, so purchases trigger no "after you buy" effects.
@@ -89,8 +81,7 @@ three cost 1 Chronum and two cost 2 or more. They are filled in this order:
   simulator's choice, only in Minor visits of the global system, to save a Chronum for the Major.
 - Timewarped Chimera, Nalaa and Mythrax ("each type", "different types") need minions of three
   types in warband and hand (Developer Insight); the data has no tag, so they are listed by hand.
-- Timewarped Jungle King and Timewarped Tamuzo: the Developer Insight's condition "summoned a
-  minion in the previous combat" is not implemented; only the Beast rule applies (assumption).
+- Timewarped Jungle King and Timewarped Tamuzo require a summon in the previous combat.
 - Timeworn Candelabra (2-cost minion; Lesser: Minor, Greater: Major), Timewarped Beanstalk (1-cost
   card, Major) and Timewarped Revelation (1-cost and 2-cost minion, Minor) Discover by the visit's
   rules: only cards the player could be offered, two of three tied to the most common type when
@@ -108,11 +99,11 @@ for the next. `DebugCmd::OpenTimewarp { p, major }` (`src/debug.rs`) forces a vi
 
 | Field | Default | Meaning |
 | --- | --- | --- |
-| `timewarp_enabled` | `false` | Every player visits on `timewarp_turns` |
+| `timewarp_enabled` | `true` | Every player visits on `timewarp_turns` |
 | `timewarp_turns` | `[6, 9]` | Turns of the Minor and Major visits |
 | `timewarp_chronum` | `2` | Chronum received at each visit |
 | `timewarp_type_min` | `[2, 3]` | Minions needed to be "in" a type (Minor, Major) |
 
-Enable it through the rules config, e.g. `taverngym.BatchEnv(8, config={"timewarp_enabled": True})`.
+Disable scheduled visits with `taverngym.BatchEnv(8, config={"timewarp_enabled": False})`.
 `experimental_mode` (off by default) also turns visits on, with other opt-in systems, and keeps
 Chronum between visits; this page covers the default rules.

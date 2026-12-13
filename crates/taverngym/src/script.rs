@@ -269,6 +269,10 @@ pub struct Script {
     pub after_attack: Option<Fx>,
     /// After this board minion's stats changed (Scarlet Survivor).
     pub on_stats: Option<Fx>,
+    /// Mission (37.2): (goal, one-time reward). The card's hooks report progress with
+    /// `Ctx::mission_progress`; the reward runs once, when the progress reaches the goal,
+    /// and reads `me.golden` for the Golden numbers. The goal is the same on both forms.
+    pub mission: Option<(i32, Fx)>,
     /// Carry state into the golden made from `parts` (e.g. counter progress).
     pub on_merge: Option<fn(&mut crate::state::Minion, &[crate::state::Minion])>,
     /// The pick of a Discover this card offered, before it goes to the hand:
@@ -358,6 +362,7 @@ impl Script {
         on_merge: None,
         discover_pick: None,
         on_stats: None,
+        mission: None,
         after_attack: None,
         followup: None,
         offer_ok: None,
@@ -476,7 +481,7 @@ pub fn implemented(c: CardId) -> bool {
     static CACHE: OnceLock<Vec<bool>> = OnceLock::new();
     let cache = CACHE.get_or_init(|| {
         (0..db().len())
-            .map(|i| implemented_uncached(CardId(i as u16)))
+            .map(|i| implemented_uncached(CardId(i as u32)))
             .collect()
     });
     cache.get(c.idx()).copied().unwrap_or(false)
@@ -499,6 +504,7 @@ fn implemented_uncached(c: CardId) -> bool {
         .replace("Windfury", "")
         .replace("Venomous", "")
         .replace("Stealth", "")
+        .replace("Resilient", "")
         .replace("Magnetic", "")
         .replace([',', '.', ' '], "");
     stripped.is_empty()

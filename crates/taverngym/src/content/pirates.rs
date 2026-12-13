@@ -64,13 +64,13 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             "BG33_823",
             Script {
                 on_event: Some(|c, me, e| {
-                    gold_counter(c, me, e, 9, |c, me| {
+                    gold_counter(c, me, e, 10, |c, me| {
                         give_random_of(c, me.side, &BOUNTIES, me.g())
                     })
                 }),
                 listens: ev::GOLD_SPENT,
                 // "After you spend 9 Gold, get a random Bounty. (9 Gold left!)"
-                shown: Some(|_, sh| vec![9, (9 - sh.counter()).max(0)]),
+                shown: Some(|_, sh| vec![10, (10 - sh.counter()).max(0)]),
                 ..E
             },
         ),

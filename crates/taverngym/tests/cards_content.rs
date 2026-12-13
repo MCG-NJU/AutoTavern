@@ -345,7 +345,7 @@ fn timewarped_evolution_takes_spell_bonus_as_well_as_target_context() {
     g.apply(0, Action::Choose(0)).unwrap();
     assert_eq!(
         (g.players[0].board[0].atk, g.players[0].board[0].max_hp),
-        (33, 34)
+        (43, 44)
     );
 }
 
@@ -629,9 +629,9 @@ fn the_last_timewarp_purchase_still_pauses_board_card_added_listeners() {
             g.players[0].shop = vec![ShopSlot::new(sid, item)];
             g.apply(0, Action::Buy(0)).unwrap();
         }
-        let expected = if timewarp { 0 } else { 1 };
+        let expected = if timewarp { (0, 0) } else { (2, 3) };
         for (m, (a, h)) in g.players[0].board.iter().zip(before) {
-            assert_eq!((m.atk - a, m.max_hp - h), (expected, expected));
+            assert_eq!((m.atk - a, m.max_hp - h), expected);
         }
     }
 }

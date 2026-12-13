@@ -87,7 +87,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 deathrattle: Some(|c, me| {
                     let hand = hand_stats(c, me.side);
                     if let Some(&(hid, _, _)) = c.g.rng.pick(&hand) {
-                        c.buff(hid, 7 * me.g(), 7 * me.g());
+                        c.buff(hid, 10 * me.g(), 10 * me.g());
                         c.summon_from_hand(me.side, hid, me.pos);
                     }
                 }),
@@ -134,7 +134,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     };
                     if hit {
                         for t in c.friendly_where(me.side, |m| m.is(Races::MECH)) {
-                            c.buff(t, 3 * me.g(), 3 * me.g());
+                            c.buff(t, 6 * me.g(), 6 * me.g());
                         }
                     }
                 }),
@@ -175,19 +175,29 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         && *killer == me.eid
                         && let Some(&(hid, _, _)) = hand_stats(c, me.side).first()
                     {
-                        c.buff(hid, 4 * me.g(), 4 * me.g());
+                        c.buff(hid, 6 * me.g(), 6 * me.g());
                     }
                 }),
                 listens: ev::KILLED,
                 ..E
             },
         ),
-        // Timewarped Sensei: at the end of your turn, give adjacent Mechs +3/+3 (+6/+6).
+        // Timewarped Sensei: at the end of your turn, cast Repair Job on adjacent Mechs (twice)
+        // (37.2; +3/+3 before).
         (
             "BG34_Giant_209",
             Script {
                 end_of_turn: Some(|c, me| {
-                    buff_adjacent(c, me, |m| m.is(Races::MECH), 3 * me.g(), 3 * me.g());
+                    let mechs: Vec<EntityId> = c
+                        .neighbors(me.eid)
+                        .into_iter()
+                        .filter(|&n| c.minion(n).is_some_and(|m| m.alive() && m.is(Races::MECH)))
+                        .collect();
+                    for t in mechs {
+                        for _ in 0..me.g() {
+                            c.you_cast(me.side, cid("BG36_624"), 0, t, 0);
+                        }
+                    }
                 }),
                 ..E
             },
@@ -209,7 +219,8 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Timewarped Painter: at the end of your turn, give adjacent minions +3/+2 (+6/+4).
+        // Timewarped Painter: at the end of your turn, give your minions +1/+1 (+2/+2) (37.2;
+        // adjacent minions +3/+2 before).
         // After you play a card from Tier 3 or below, improve this (counter = improvements;
         // base x (1 + improvements)). Cards without a Tier (0) don't count.
         (
@@ -219,7 +230,9 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     let k = me
                         .g()
                         .saturating_add(c.minion(me.eid).map_or(0, |m| m.counter));
-                    buff_adjacent(c, me, |_| true, k.saturating_mul(3), k.saturating_mul(2));
+                    for t in c.friendly(me.side) {
+                        c.buff(t, k, k);
+                    }
                 }),
                 on_event: Some(|c, me, e| {
                     if let Event::CardPlayed { side, card, eid } = e
@@ -231,11 +244,11 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     }
                 }),
                 listens: ev::CARD_PLAYED,
-                // "At the end of your turn, give adjacent minions +3/+2. After you play a card
-                // from Tier 3 or below, improve this."
+                // "At the end of your turn, give your minions +1/+1. After you play a card from
+                // Tier 3 or below, improve this."
                 shown: Some(|_, sh| {
                     let k = sh.g().saturating_add(sh.counter());
-                    vec![k.saturating_mul(3), k.saturating_mul(2), 3]
+                    vec![k, k, 3]
                 }),
                 flags: flag::IMPROVES,
                 ..E
@@ -353,7 +366,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         let mut all = c.friendly(me.side);
                         all.extend(hand_stats(c, me.side).into_iter().map(|x| x.0));
                         for t in all {
-                            c.buff(t, 2 * me.g(), 2 * me.g());
+                            c.buff(t, 3 * me.g(), 2 * me.g());
                         }
                     }
                 }),

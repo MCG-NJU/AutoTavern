@@ -56,15 +56,15 @@ fn rewinder_and_archimonde_rewind_hero_damage() {
     assert_eq!(total_hp(&g), hp, "rewound");
     assert_eq!(
         stats(&g, 0),
-        vec![(5, 5), (5, 6), (2, 2)],
-        "Demons +1 Health"
+        vec![(6, 8), (5, 6), (2, 2)],
+        "Demons +2 Health"
     );
     assert_eq!(g.players[0].stats.spell_discount_next, 1);
-    // Golden: +2 Health, (2) less.
+    // Golden: +4 Health, (2) less.
     set_board(&mut g, 0, &["BG34_Giant_300_G", "BG34_Giant_596_G"]);
     g.with_recruit(0, |c| c.hero_damage(0, 3));
     assert_eq!(total_hp(&g), hp);
-    assert_eq!(stats(&g, 0), vec![(10, 10), (10, 12)]);
+    assert_eq!(stats(&g, 0), vec![(12, 16), (10, 12)]);
     assert_eq!(g.players[0].stats.spell_discount_next, 3);
 }
 
@@ -74,17 +74,17 @@ fn kiljaeden_offers_two_boosted_demons_and_upgrades_each_turn() {
     g.players[0].gold = 10;
     set_board(&mut g, 0, &["BG34_Giant_313"]);
     g.apply(0, Action::Refresh).unwrap();
-    assert_eq!(boosted_demons(&g, 7), 2);
+    assert_eq!(boosted_demons(&g, 11), 2);
     // Next turn: upgraded once, +14/+14.
     end_turn_all(&mut g);
     assert_eq!(g.players[0].board[0].counter, 1);
     g.players[0].gold = 10;
     g.apply(0, Action::Refresh).unwrap();
-    assert_eq!(boosted_demons(&g, 14), 2);
+    assert_eq!(boosted_demons(&g, 22), 2);
     // Golden: +14/+14 from the start.
     set_board(&mut g, 0, &["BG34_Giant_313_G"]);
     g.apply(0, Action::Refresh).unwrap();
-    assert_eq!(boosted_demons(&g, 14), 2);
+    assert_eq!(boosted_demons(&g, 22), 2);
 }
 
 #[test]
@@ -192,15 +192,15 @@ fn overfiend_buffs_demons_after_buying_a_card() {
     g.players[0].gold = 10;
     set_board(&mut g, 0, &["BG34_PreMadeChamp_011", IMP, SNAKE]);
     g.apply(0, Action::Buy(0)).unwrap();
-    assert_eq!(stats(&g, 0), vec![(11, 17), (5, 5), (2, 2)]);
+    assert_eq!(stats(&g, 0), vec![(10, 18), (6, 6), (2, 2)]);
     set_board(&mut g, 0, &["BG34_PreMadeChamp_011_G", IMP]);
     g.apply(0, Action::Buy(0)).unwrap();
-    assert_eq!(stats(&g, 0), vec![(22, 34), (9, 9)]);
+    assert_eq!(stats(&g, 0), vec![(20, 36), (11, 11)]);
 }
 
 #[test]
 fn imp_filtrator_buffs_the_tavern_per_8_gold_spent() {
-    for (id, v) in [("BG34_PreMadeChamp_013", 3), ("BG34_PreMadeChamp_013_G", 6)] {
+    for (id, v) in [("BG34_PreMadeChamp_013", 4), ("BG34_PreMadeChamp_013_G", 8)] {
         let mut g = game(9180);
         set_board(&mut g, 0, &[id]);
         g.players[0].gold = 20;
@@ -208,7 +208,7 @@ fn imp_filtrator_buffs_the_tavern_per_8_gold_spent() {
         assert!(!before.is_empty());
         g.with_recruit(0, |c| c.spend_gold(0, 5));
         assert_eq!(g.players[0].stats.tavern_atk, 0);
-        assert_eq!(g.players[0].board[0].counter, 5, "3 Gold left");
+        assert_eq!(g.players[0].board[0].counter, 5, "2 Gold left");
         g.with_recruit(0, |c| c.spend_gold(0, 11)); // 16 in all: twice
         let st = &g.players[0].stats;
         assert_eq!((st.tavern_atk, st.tavern_hp), (2 * v, 2 * v));

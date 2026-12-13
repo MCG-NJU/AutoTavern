@@ -1,0 +1,138 @@
+{
+ "_comment": "Hand-written 37.2 fixes the card library does not carry; applied after 37.2.json. Golden texts: the library leaves their numbers out and the patch notes list normal forms only, so these are the normal patch-note texts with the Golden amounts (double stats, same costs). Their Chinese texts are left empty (the old ones describe the 37.0.2 cards), except where only a number changed. new_cards: tokens the card library leaves out, from the patch notes (ids HSBG_<name> until the client data is out).",
+ "cards": {
+  "BGFYM_002t": {
+   "atk": 1,
+   "hp": 1,
+   "keywords_remove": [
+    "TAUNT"
+   ],
+   "text": "",
+   "text_zh": ""
+  },
+  "BG24_003_G": {
+   "text": "At the end of your turn, give your Dragons +4/+4 and improve this.",
+   "text_zh": ""
+  },
+  "BG31_148_G": {
+   "text": "Battlecry: Give your other minions +6/+4. Repeat for each different Bonus Keyword in your warband.",
+   "text_zh": ""
+  },
+  "BG31_301_G": {
+   "text": "Activate (1): Trigger another friendly minion's end of turn effects twice.",
+   "text_zh": ""
+  },
+  "BG34_Giant_583_G": {
+   "text": "Activate (0): Consume another friendly minion to gain double its stats and 6 Gold.",
+   "text_zh": ""
+  },
+  "BG34_PreMadeChamp_076_G": {
+   "text": "Activate (0): Get 10 Blood Gems. They also count as Tavern spells.",
+   "text_zh": ""
+  },
+  "BG34_PreMadeChamp_078_G": {
+   "text": "Activate (0): Discard a card for this to play 8 Blood Gems on all your minions.",
+   "text_zh": ""
+  },
+  "BG34_PreMadeChamp_013_G": {
+   "text": "After you spend 7 Gold, give minions in the Tavern +6/+6 this game. (7 Gold left!)",
+   "text_zh": ""
+  },
+  "BG35_602_G": {
+   "text": "Whenever you summon a Beast, give it +4 Attack and improve this permanently.",
+   "text_zh": "每当你召唤野兽时，使其获得+4攻击力并永久提升此效果。"
+  },
+  "BG34_Giant_300_G": {
+   "text": "After your hero takes damage, rewind it and give your Demons +4 Health.",
+   "text_zh": "在你的英雄受到伤害后，回溯该伤害并使你的恶魔获得+4生命值。"
+  },
+  "DBF_134588": {
+   "text": "After you spend 5 Gold, gain two random Bonus Keywords until next turn. (5 left!)",
+   "text_zh": ""
+  },
+  "DBF_135243": {
+   "text": "Activate (0): Destroy another friendly Undead to gain 4 Gold.",
+   "text_zh": ""
+  },
+  "DBF_135480": {
+   "text": "Activate (0): Choose a Tavern spell in your hand that gives stats. It gives an extra +6/+6.",
+   "text_zh": ""
+  },
+  "DBF_135905": {
+   "text": "Whenever you spend 5 Gold, this plays two Blood Gems on all your Quilboar. (5 Gold left!)",
+   "text_zh": ""
+  },
+  "DBF_135963": {
+   "text": "Activate (0): Sell a friendly minion to gain its Bonus Keywords and double its stats.",
+   "text_zh": ""
+  },
+  "DBF_135982": {
+   "text": "Reborn. Activate (0): Discard a card to give your 2 left-most Aberrations Reborn until next turn.",
+   "text_zh": ""
+  },
+  "DBF_136017": {
+   "text": "Activate (0): Destroy another friendly minion to gain \"Deathrattle: Summon 2 copies of that minion\" until next turn.",
+   "text_zh": ""
+  },
+  "DBF_136019": {
+   "text": "Activate (0): Get 2 plain copies of a random friendly minion (except Timewarped minions).",
+   "text_zh": ""
+  },
+  "DBF_136054": {
+   "text": "Activate (0): Give another minion 4 random Bonus Keywords until next turn.",
+   "text_zh": ""
+  },
+  "DBF_136069": {
+   "text": "Activate (0): Discover two 2-Cost cards from the Major Timewarp.",
+   "text_zh": ""
+  },
+  "DBF_136136": {
+   "text": "Battlecry and Activate (0): This plays 4 Blood Gems on all your other minions.",
+   "text_zh": ""
+  },
+  "DBF_136231": {
+   "text": "Activate (0): Get 6 Tavern Dish Bananas.",
+   "text_zh": ""
+  },
+  "DBF_136265": {
+   "text": "Reborn Activate (0): Discard a card to give your 2 left-most Aberrations Reborn.",
+   "text_zh": ""
+  },
+  "DBF_136408": {
+   "text": "Activate (3): Trigger all friendly end of turn effects twice.",
+   "text_zh": ""
+  },
+  "DBF_136444": {
+   "text": "Activate (0): Choose a minion in the Tavern. Consume it to gain its Bonus Keywords and double its stats.",
+   "text_zh": ""
+  },
+  "DBF_136446": {
+   "text": "Activate (0): Cast Echoing Roar on this and another friendly minion twice.",
+   "text_zh": ""
+  }
+ },
+ "new_cards": [
+  {
+   "dbf": 0,
+   "kind": "minion",
+   "name": "Growing Ooze",
+   "name_zh": "成长软泥怪",
+   "tier": 1,
+   "armor": 0,
+   "cost": 3,
+   "races": [
+    "ABERRATION"
+   ],
+   "keywords": [],
+   "pools": [],
+   "reachable": true,
+   "text_zh": "",
+   "id": "HSBG_GrowingOoze",
+   "atk": 2,
+   "hp": 1,
+   "golden": "",
+   "normal": "",
+   "text": "If you discard this, give your minions and Deity +2/+1. Improve future Growing Oozes. (Can't be tripled.)"
+  }
+ ]
+}

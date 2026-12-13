@@ -89,12 +89,12 @@ fn jungle_king_shows_its_improved_buff() {
     play_last(&mut g, 0);
     assert_eq!(
         board_text(&mut g, 0).as_deref(),
-        Some("Stealth After you summon a Beast, give it +8/+6. Improves after you cast a spell.")
+        Some("Stealth After you summon a Beast, give it +8/+8. Improves after you cast a spell.")
     );
     // The text is what the next Beast gets (a 1/1 Tabbycat).
     give(&mut g, 0, "BG_CFM_315t");
     play_last(&mut g, 0);
-    assert_eq!(stats(&g, 0)[1], (1 + 8, 1 + 6));
+    assert_eq!(stats(&g, 0)[1], (1 + 8, 1 + 8));
 
     set_board(&mut g, 0, &["BG34_PreMadeChamp_004_G"]);
     give(&mut g, 0, "BG28_810");
@@ -103,7 +103,7 @@ fn jungle_king_shows_its_improved_buff() {
     play_last(&mut g, 0);
     assert_eq!(
         board_text(&mut g, 0).as_deref(),
-        Some("Stealth After you summon a Beast, give it +24/+18. Improves after you cast a spell.")
+        Some("Stealth After you summon a Beast, give it +24/+24. Improves after you cast a spell.")
     );
 }
 
@@ -214,11 +214,11 @@ fn painter_shows_its_improvements() {
             give(&mut g, 0, ANNOY);
             play_last(&mut g, 0);
         }
-        let (a, h) = (9 * k, 6 * k);
+        let (a, h) = (3 * k, 3 * k);
         assert_eq!(
             board_text(&mut g, 1),
             Some(format!(
-                "At the end of your turn, give adjacent minions +{a}/+{h}. After you play a \
+                "At the end of your turn, give your minions +{a}/+{h}. After you play a \
                  card from Tier 3 or below, improve this."
             ))
         );
@@ -280,24 +280,24 @@ fn timewarp_spells_show_the_tavern_spell_bonus() {
     set_board(&mut g, 0, &[SKELETON, LUBBER]);
     assert_eq!(
         spell_text(&mut g, RAT).as_deref(),
-        Some("Give a minion +5/+4, then double its stats.")
+        Some("Give a minion +6/+5, then double its stats.")
     );
     assert_eq!(
         spell_text(&mut g, NEW_RECRUIT).as_deref(),
         Some(
-            "Give minions in the Tavern +5/+4 this game. The Tavern always has 7 cards this \
+            "Give minions in the Tavern +6/+5 this game. The Tavern always has 7 cards this \
              game."
         )
     );
-    // The Rat really gives that much: (1+5, 1+4), doubled.
+    // The Rat really gives that much: (1+6, 1+5), doubled.
     give(&mut g, 0, RAT);
     cast_on(&mut g, 0, 0);
-    assert_eq!(stats(&g, 0)[0], (12, 10));
+    assert_eq!(stats(&g, 0)[0], (14, 12));
     // So does the New Recruit ("this game" Tavern bonus).
     give(&mut g, 0, NEW_RECRUIT);
     play_last(&mut g, 0);
     let st = &g.players[0].stats;
-    assert_eq!((st.tavern_atk, st.tavern_hp), (5, 4));
+    assert_eq!((st.tavern_atk, st.tavern_hp), (6, 5));
 }
 
 #[test]
@@ -344,14 +344,14 @@ fn progress_counters_show_what_is_left() {
     assert_eq!(
         counter_text(&mut g, IMPFILTRATOR, 5).as_deref(),
         Some(
-            "After you spend 8 Gold, give minions in the Tavern +3/+3 this game. (3 Gold \
+            "After you spend 7 Gold, give minions in the Tavern +4/+4 this game. (2 Gold \
              left!)"
         )
     );
     assert_eq!(
-        counter_text(&mut g, "BG34_PreMadeChamp_013_G", 7).as_deref(),
+        counter_text(&mut g, "BG34_PreMadeChamp_013_G", 6).as_deref(),
         Some(
-            "After you spend 8 Gold, give minions in the Tavern +6/+6 this game. (1 Gold \
+            "After you spend 7 Gold, give minions in the Tavern +8/+8 this game. (1 Gold \
              left!)"
         )
     );
@@ -363,14 +363,14 @@ fn improved_amounts_follow_the_counter() {
     assert_eq!(
         counter_text(&mut g, "BG34_Giant_313_G", 1).as_deref(),
         Some(
-            "The Tavern offers two extra Demons with +21/+21 whenever it is Refreshed. \
+            "The Tavern offers two extra Demons with +33/+33 whenever it is Refreshed. \
              (Upgrades each turn!)"
         )
     );
     assert_eq!(
         counter_text(&mut g, KILJAEDEN, 2).as_deref(),
         Some(
-            "The Tavern offers two extra Demons with +21/+21 whenever it is Refreshed. \
+            "The Tavern offers two extra Demons with +33/+33 whenever it is Refreshed. \
              (Upgrades each turn!)"
         )
     );

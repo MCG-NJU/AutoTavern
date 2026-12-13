@@ -764,6 +764,6 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
 fn factory_copy(c: &mut Ctx, me: Me) {
     let v = c.card_data(me.side, me.card);
     if v > 0 {
-        c.give_card(me.side, CardId(v as u16));
+        c.give_card(me.side, CardId(v as u32));
     }
 }

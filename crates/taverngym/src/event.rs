@@ -167,6 +167,19 @@ pub enum Event {
         card: CardId,
         eid: EntityId,
     },
+    /// A minion on the board gained Bonus Keywords it didn't have (`kw`: the new ones; 37.2
+    /// "whenever a friendly minion gains a Bonus Keyword").
+    KeywordGained {
+        side: Side,
+        eid: EntityId,
+        kw: crate::types::Kw,
+    },
+    /// A summon onto a full board ("whenever you would summon an excess minion").
+    SummonFailed {
+        side: Side,
+        card: CardId,
+        races: Races,
+    },
 }
 
 /// Bit per event kind; scripts declare which kinds they listen to.
@@ -196,6 +209,8 @@ pub mod ev {
     pub const CONSUMED: u32 = 1 << 22;
     pub const DISCOVERED: u32 = 1 << 23;
     pub const ATTACK_DONE: u32 = 1 << 24;
+    pub const KEYWORD_GAINED: u32 = 1 << 25;
+    pub const SUMMON_FAILED: u32 = 1 << 26;
 }
 
 impl Event {
@@ -226,6 +241,8 @@ impl Event {
             Event::Consumed { .. } => ev::CONSUMED,
             Event::Discovered { .. } => ev::DISCOVERED,
             Event::AttackDone { .. } => ev::ATTACK_DONE,
+            Event::KeywordGained { .. } => ev::KEYWORD_GAINED,
+            Event::SummonFailed { .. } => ev::SUMMON_FAILED,
         }
     }
 
@@ -256,7 +273,9 @@ impl Event {
             | Event::GemPlayed { side, .. }
             | Event::Consumed { side, .. }
             | Event::Discovered { side, .. }
-            | Event::AttackDone { side, .. } => side,
+            | Event::AttackDone { side, .. }
+            | Event::KeywordGained { side, .. }
+            | Event::SummonFailed { side, .. } => side,
         }
     }
 }

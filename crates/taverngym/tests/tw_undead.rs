@@ -338,7 +338,7 @@ fn festergut_summons_and_gets_creations() {
 
 #[test]
 fn ghoul_acabra_buffs_after_deathrattles() {
-    for (id, a, h) in [(GHOUL, 3, 2), ("BG34_Giant_609_G", 6, 4)] {
+    for (id, a, h) in [(GHOUL, 4, 3), ("BG34_Giant_609_G", 8, 6)] {
         let mut g = game(12);
         set_board(&mut g, 0, &[id, GEIST, SKELETON]);
         let base = stats(&g, 0);
@@ -400,7 +400,7 @@ fn deadstomper_buffs_after_summons() {
 
 #[test]
 fn anubarak_after_you_play_an_undead() {
-    for (id, n) in [(ANUBARAK, 3), ("BG34_PreMadeChamp_083_G", 6)] {
+    for (id, n) in [(ANUBARAK, 5), ("BG34_PreMadeChamp_083_G", 10)] {
         let mut g = game(15);
         // Playing it doesn't count.
         give(&mut g, 0, id);

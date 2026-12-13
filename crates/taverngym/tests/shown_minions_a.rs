@@ -140,7 +140,7 @@ fn leviathan_shows_its_improved_attack() {
     );
     assert_eq!(v["me"]["board"][1]["live_text"], serde_json::Value::Null);
 
-    // Golden: +6, then +12 after one summon.
+    // Golden: +4, then +8 after one summon.
     set_board(&mut g, &["BG35_602_G"]);
     give(&mut g, "BG26_800");
     play_last(&mut g);
@@ -183,8 +183,8 @@ fn felboar_and_faceless_converter_count_spells() {
     assert_eq!(
         board_text(&mut g, 0),
         txt(
-            "After you cast 3 spells, consume a minion in the Tavern to gain its stats. \
-             (2 left!)"
+            "After you cast 4 spells, consume a minion in the Tavern to gain its stats. \
+             (3 left!)"
         )
     );
     assert_eq!(
@@ -201,15 +201,15 @@ fn felboar_and_faceless_converter_count_spells() {
              this game!)"
         )
     );
-    for _ in 0..2 {
+    for _ in 0..3 {
         give(&mut g, "BG28_897");
         cast_on(&mut g, 3);
     }
-    assert_eq!(board_text(&mut g, 0), None, "it fired: 3 left again");
+    assert_eq!(board_text(&mut g, 0), None, "it fired: 4 left again");
     assert_eq!(
         board_text(&mut g, 1),
         txt(
-            "Deathrattle: Give your Deity +8/+4. (Improved by each Tavern spell you've cast \
+            "Deathrattle: Give your Deity +10/+5. (Improved by each Tavern spell you've cast \
              this game!)"
         )
     );
@@ -452,7 +452,7 @@ fn counters_on_the_minion_and_on_the_player_scale_the_amounts() {
     );
     assert_eq!(
         board_text(&mut g, 2),
-        txt("Whenever you discard a card, give your Deity +4/+2 and improve this.")
+        txt("Whenever you discard a card, give your Deity +2/+2 and improve this.")
     );
     assert_eq!(
         board_text(&mut g, 3),

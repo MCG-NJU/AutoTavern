@@ -191,15 +191,15 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
             Script {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::CardAdded { side, .. } if *side == me.side) {
-                        buff_deity(c, me.side, 4 * me.g(), 5 * me.g());
+                        buff_deity(c, me.side, 5 * me.g(), 5 * me.g());
                     }
                 }),
                 listens: ev::CARD_ADDED,
                 ..E
             },
         ),
-        // Harbinger Aph'lass: whenever you discard a card, give your Deity +2/+1 (+4/+2) and
-        // improve this (each improvement adds the base again).
+        // Harbinger Aph'lass: whenever you discard a card, give your Deity +1/+1 (+2/+2) and
+        // improve this (each improvement adds the base again; 37.2, +2/+1 before).
         (
             "BGFYM_005",
             Script {
@@ -210,15 +210,15 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     let k = me
                         .g()
                         .saturating_add(c.minion(me.eid).map_or(0, |m| m.counter));
-                    buff_deity(c, me.side, 2 * k, k);
+                    buff_deity(c, me.side, k, k);
                     c.counter_perm(me.side, me.eid, me.g());
                 }),
                 listens: ev::DISCARDED,
                 flags: flag::IMPROVES,
-                // "Whenever you discard a card, give your Deity +2/+1 and improve this."
+                // "Whenever you discard a card, give your Deity +1/+1 and improve this."
                 shown: Some(|_, sh| {
                     let k = sh.g().saturating_add(sh.counter());
-                    vec![2 * k, k]
+                    vec![k, k]
                 }),
                 ..E
             },

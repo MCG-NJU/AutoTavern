@@ -163,7 +163,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 on_event: Some(|c, me, e| {
                     if matches!(e, Event::CardAdded { side, .. } if *side == me.side) {
                         for _ in 0..me.g() {
-                            buff_pirates(c, me.side, 1, 1);
+                            buff_pirates(c, me.side, 2, 3);
                         }
                     }
                 }),
@@ -185,14 +185,17 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Timewarped Collector: also damages adjacent minions. Rally: if you control 4 Golden
-        // minions, gain Divine Shield (same golden text). "4" = at least 4, itself included.
+        // Timewarped Collector: also damages adjacent minions. Rally: if you control another
+        // Golden minion, gain Divine Shield (same golden text; 37.2, 4 Golden minions before).
         (
             "BG34_Giant_680",
             Script {
                 innate: Kw::CLEAVE,
                 rally: Some(|c, me, _| {
-                    if c.friendly_where(me.side, |m| m.golden).len() >= 4 {
+                    if c.friendly_where(me.side, |m| m.golden)
+                        .iter()
+                        .any(|&e| e != me.eid)
+                    {
                         c.give_kw(me.eid, Kw::DIVINE_SHIELD);
                     }
                 }),
@@ -211,13 +214,16 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Timewarped Prismscale: Avenge (2): get 1 (2) Azerite Empowerment(s).
+        // Timewarped Prismscale: at the end of your turn, cast Azerite Empowerment twice (four
+        // times) (37.2; Avenge (2): get one before).
         (
             "BG34_PreMadeChamp_022",
             Script {
-                avenge: Some((2, 2, |c, me| {
-                    give_n(c, me.side, AZERITE_EMPOWERMENT, me.g() as usize)
-                })),
+                end_of_turn: Some(|c, me| {
+                    for _ in 0..2 * me.g() {
+                        c.you_cast(me.side, cid(AZERITE_EMPOWERMENT), 0, 0, 0);
+                    }
+                }),
                 ..E
             },
         ),
@@ -234,7 +240,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                         && db().get(*card).tier >= 4
                     {
                         for _ in 0..me.g() {
-                            buff_pirates(c, me.side, 3, 2);
+                            buff_pirates(c, me.side, 5, 4);
                         }
                     }
                 }),

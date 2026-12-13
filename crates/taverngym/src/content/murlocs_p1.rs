@@ -227,7 +227,7 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                     let Some(n) = c.minion(me.eid).map(|m| m.counter).filter(|n| *n > 0) else {
                         return;
                     };
-                    let spell = crate::cards::CardId((n - 1) as u16);
+                    let spell = crate::cards::CardId((n - 1) as u32);
                     let sc = script(spell);
                     let spec = effect_target_spec(spell).unwrap_or(TargetSpec::None);
                     let target = if spec == TargetSpec::None {

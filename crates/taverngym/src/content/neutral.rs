@@ -11,18 +11,18 @@ fn spell_stats(c: &mut Ctx, side: Side, a: i32, h: i32) {
 
 pub fn scripts() -> Vec<(&'static str, Script)> {
     vec![
-        // Intrepid Botanist: Choose One - Tavern spells give an extra +1 (+2) Attack this
-        // game; or +1 (+2) Health.
+        // Intrepid Botanist: Choose One - Tavern spells give an extra +2 (+4) Attack this
+        // game; or +2 (+4) Health (37.2; +1 (+2) before).
         (
             "BG32_237",
             Script {
                 choose_one: true,
                 battlecry: Some(|c, me, _| {
                     if me.opt_a() {
-                        spell_stats(c, me.side, me.g(), 0);
+                        spell_stats(c, me.side, 2 * me.g(), 0);
                     }
                     if me.opt_b() {
-                        spell_stats(c, me.side, 0, me.g());
+                        spell_stats(c, me.side, 0, 2 * me.g());
                     }
                 }),
                 ..E
@@ -88,14 +88,16 @@ pub fn scripts() -> Vec<(&'static str, Script)> {
                 ..E
             },
         ),
-        // Sin'dorei Straight Shot: Rally: remove Reborn and Taunt from the target.
+        // Sin'dorei Straight Shot: Rally: remove all Bonus Keywords from the target (37.2;
+        // Reborn and Taunt before).
         (
             "BG25_016",
             Script {
                 rally: Some(|c, _, t| {
                     if let Some(m) = c.minion_mut(t) {
-                        m.remove(Kw::REBORN);
-                        m.remove(Kw::TAUNT);
+                        for k in [Kw::TAUNT, Kw::REBORN, Kw::RESILIENT] {
+                            m.remove(k);
+                        }
                     }
                 }),
                 ..E

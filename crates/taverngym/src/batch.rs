@@ -344,7 +344,9 @@ impl BatchEnv {
             }
         }
         if e.finished.iter().all(|x| *x) {
-            *e = self.fresh(gi, e.index + 1);
+            let mut next = self.fresh(gi, e.index + 1);
+            next.game.inherit_warbands(&e.game);
+            *e = next;
         }
     }
 
@@ -363,7 +365,23 @@ impl BatchEnv {
         if i >= self.episodes.len() {
             return Err(format!("game {i} out of range"));
         }
-        let e: Episode = serde_json::from_str(json).map_err(|e| e.to_string())?;
+        // As `Game::from_json`: a save in the old CardId layout has its ids moved.
+        #[derive(Deserialize)]
+        struct Head {
+            game: GameHead,
+        }
+        #[derive(Deserialize)]
+        struct GameHead {
+            #[serde(default)]
+            card_table: u64,
+        }
+        let head: Head = serde_json::from_str(json).map_err(|e| e.to_string())?;
+        let legacy = crate::cards::db().is_legacy_table(head.game.card_table);
+        let mut e: Episode = crate::cards::with_legacy_ids(legacy, || serde_json::from_str(json))
+            .map_err(|e| e.to_string())?;
+        if legacy && head.game.card_table != 0 {
+            e.game.card_table = crate::cards::db().fingerprint;
+        }
         e.game.check_loaded()?;
         if e.finished.len() != self.controlled.len() {
             return Err(format!(

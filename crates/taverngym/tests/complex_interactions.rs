@@ -468,21 +468,12 @@ fn timewarp_triples_keep_improvement_growth_but_reset_ordinary_progress() {
 }
 
 #[test]
-fn mukla_uses_independent_big_banana_rolls_for_every_living_recipient() {
+fn mukla_gives_tavern_dish_bananas_to_every_living_recipient() {
     use taverngym::script::{Me, script};
     let mut kinds = std::collections::HashSet::new();
     for seed in 17021..17041 {
         let mut g = game(seed);
-        let mut rng = g.rng.clone();
-        let expected: Vec<CardId> = (0..9)
-            .map(|_| {
-                cid(if rng.chance(33, 100) {
-                    "BG_TB_006"
-                } else {
-                    "BG_EX1_014t"
-                })
-            })
-            .collect();
+        let expected = vec![cid("BG28_897"); 9];
         let power = cid("TB_BaconShop_HP_038");
         g.with_recruit(0, |c| {
             script(power).unwrap().start_of_turn.unwrap()(
@@ -508,7 +499,7 @@ fn mukla_uses_independent_big_banana_rolls_for_every_living_recipient() {
         assert!(g.players.iter().skip(1).all(|p| p.hand.len() == 1));
         kinds.extend(actual);
     }
-    assert_eq!(kinds.len(), 2);
+    assert_eq!(kinds.len(), 1);
 }
 
 #[test]
@@ -660,17 +651,18 @@ fn timewarp_saurolisks_count_repeated_deathrattles_permanently_for_the_owner() {
     set_board(
         &mut g,
         0,
-        &["BG34_Giant_202", "BG34_Giant_202_G", "BGS_018", "BG25_354"],
+        &["BG34_Giant_202", "BG34_Giant_202_G", "BG28_300", "BG25_354"],
     );
     let before = stats(&g, 0);
     let mut c = combat_ctx(&mut g);
     let dying = c.boards[0][2].eid;
     c.destroy(dying);
     c.resolve_deaths();
-    assert_eq!(c.g.players[0].board[0].atk, before[0].0 + 6);
-    assert_eq!(c.g.players[0].board[0].max_hp, before[0].1 + 4);
-    assert_eq!(c.g.players[0].board[1].atk, before[1].0 + 12);
-    assert_eq!(c.g.players[0].board[1].max_hp, before[1].1 + 8);
+    // 37.2: +4/+3 (+8/+6) per Deathrattle, twice with Titus.
+    assert_eq!(c.g.players[0].board[0].atk, before[0].0 + 10);
+    assert_eq!(c.g.players[0].board[0].max_hp, before[0].1 + 8);
+    assert_eq!(c.g.players[0].board[1].atk, before[1].0 + 20);
+    assert_eq!(c.g.players[0].board[1].max_hp, before[1].1 + 16);
     let after = c.g.players[0].board[0].atk;
     c.emit(taverngym::event::Event::DeathrattleTriggered {
         side: 1,
@@ -799,14 +791,12 @@ fn timewarp_offers_recognize_gained_deathrattles_and_unlocked_primary_powers() {
     g.players[0].set_hero_power(0, cid("TB_BaconShop_HP_065t2"));
     set_board(&mut g, 0, &["BG31_177", "BG31_177", "BG31_177"]);
     g.players[0].board[0].gained_dr.push(cid("BGS_018"));
+    // Timewarped Whirl-O-Tron, the Major card that needs a (gained) Deathrattle, left the
+    // Timewarp in 37.2, so only the unlocked Hero Power (Lei) is left to check.
+    assert!(!db().get(cid("BG34_Giant_599")).pools.timewarp);
     g.with_recruit(0, |c| {
-        let options = taverngym::content::timewarp::discover_minions(c, 0, true, 2, 500);
-        assert!(options.contains(&cid("BG34_Giant_599")));
         let minor = taverngym::content::timewarp::discover_minions(c, 0, false, 2, 500);
         assert!(minor.contains(&cid("BG34_Giant_602")));
-        c.boards[0][0].gained_dr.clear();
-        let options = taverngym::content::timewarp::discover_minions(c, 0, true, 2, 500);
-        assert!(!options.contains(&cid("BG34_Giant_599")));
     });
 }
 
